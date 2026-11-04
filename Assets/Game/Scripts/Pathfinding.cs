@@ -21,8 +21,7 @@ public class Pathfinding
 
     public List<Vector2Int> FindPath(Vector2Int start, Vector2Int goal)
     {
-        if (_map == null) return null;
-        if (!_map.InBounds(start) || !_map.InBounds(goal)) return null;
+        if (_map == null || !_map.InBounds(start) || !_map.InBounds(goal)) return null;
         if (start == goal) return new List<Vector2Int> { start };
 
         var gScore = new Dictionary<Vector2Int, int>();
@@ -47,16 +46,13 @@ public class Pathfinding
             Vector2Int current = open[bestIndex];
             open.RemoveAt(bestIndex);
 
-            if (current == goal)
-                return ReconstructPath(cameFrom, current);
-
+            if (current == goal) return ReconstructPath(cameFrom, current);
             closed.Add(current);
 
             for (int d = 0; d < Directions.Length; d++)
             {
                 Vector2Int neighbor = current + Directions[d];
-                if (!_map.InBounds(neighbor)) continue;
-                if (closed.Contains(neighbor)) continue;
+                if (!_map.InBounds(neighbor) || closed.Contains(neighbor)) continue;
 
                 int step = StepCost(neighbor);
                 if (step < 0) continue;
@@ -70,14 +66,16 @@ public class Pathfinding
                 }
             }
         }
-
         return null;
     }
 
     private int StepCost(Vector2Int pos)
     {
-        TileData tile = _map.GetTile(pos);
-        if (!tile.IsWalkable) return -1;
+        // Неразрушимые стены карты блокируют путь (-1)
+        if (MapManager.Instance != null && MapManager.Instance.IsSolid(pos)) return -1;
+        
+        // Здания (даже блокирующие) считаются проходимыми для A*,
+        // чтобы враг знал маршрут. В Enemy.FollowPath он упрется в здание и начнет его ломать.
         return WalkCost;
     }
 

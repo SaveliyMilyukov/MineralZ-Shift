@@ -4,30 +4,34 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [Header("Input")]
-    [SerializeField] private KeyCode digKey = KeyCode.Space;
     [SerializeField] private int digMouseButton = 0;
-    [SerializeField] private float digCooldown = 0.25f; // Задержка между ударами при зажатии
+    [SerializeField] private float digCooldown = 0.25f;
+    [SerializeField] private float digRadius = 2.5f;
+
+    [Header("Line Renderer Visuals")]
+    [SerializeField] private LineRenderer rayLine; 
 
     [Header("Dig Highlight")]
     [SerializeField] private SpriteRenderer digHighlight;
-    [SerializeField] private Color inRangeColor = new Color(0.3f, 1f, 0.3f, 0.5f);
-    [SerializeField] private Color outOfRangeColor = new Color(1f, 0.3f, 0.3f, 0.35f);
-    [SerializeField] private Color invalidColor = new Color(1f, 1f, 1f, 0.15f);
+    [SerializeField] private Color validColor = new Color(0.3f, 1f, 0.3f, 0.5f);
+    [SerializeField] private Color invalidColor = new Color(1f, 0.3f, 0.3f, 0.35f);
 
     private PlayerCharacter _character;
+    private PlayerBuilder _builder;
     private Camera _camera;
     private float _digTimer = 0f;
 
     void Awake()
     {
         _character = GetComponent<PlayerCharacter>();
+        _builder = GetComponent<PlayerBuilder>();
         _camera = Camera.main;
     }
 
     void Update()
     {
         HandleMovementInput();
-        HandleDigInput();
+        HandleActionInput();
     }
 
     private void HandleMovementInput()
@@ -40,84 +44,108 @@ public class PlayerController : MonoBehaviour
         _character.SetMoveInput(new Vector2(x, y));
     }
 
-    private void HandleDigInput()
+    private void HandleActionInput()
     {
         if (_camera == null || MapManager.Instance == null) return;
 
         Vector3 mouseWorld = _camera.ScreenToWorldPoint(Input.mousePosition);
         mouseWorld.z = 0f;
-        Vector2Int cursorCell = MapManager.Instance.WorldToGrid(mouseWorld);
 
-        UpdateHighlight(cursorCell);
-
-        bool digHeld = Input.GetKey(digKey) || Input.GetMouseButton(digMouseButton);
-        bool digPressed = Input.GetKeyDown(digKey) || Input.GetMouseButtonDown(digMouseButton);
-
-        if (digPressed)
+        bool isBuilding = _builder != null && _builder.CurrentSelection != null;
+        if (isBuilding)
         {
-            // При первом клике сбрасываем таймер, чтобы удар прошел мгновенно
-            _digTimer = 0f; 
+            if (digHighlight != null) digHighlight.enabled = false;
+            if (rayLine != null) rayLine.enabled = false;
+            return;
         }
 
-        if (digHeld)
+        Vector2Int hitCell = UpdateRayAndGetHitCell(mouseWorld);
+        UpdateHighlight(hitCell);
+
+        // Взаимодействие с воротами (ПКМ)
+        if (Input.GetMouseButtonDown(1) && hitCell.x != -999)
+        {
+            Building b = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuilding(hitCell) : null;
+            if (b is Gate gate)
+            {
+                gate.Toggle();
+                return;
+            }
+        }
+
+        // Копание (ЛКМ)
+        bool digHeld = Input.GetMouseButton(digMouseButton);
+        if (Input.GetMouseButtonDown(digMouseButton)) _digTimer = 0f;
+
+        if (digHeld && hitCell.x != -999)
         {
             _digTimer -= Time.deltaTime;
             if (_digTimer <= 0f)
             {
                 _digTimer = digCooldown;
-                Vector2Int target = ResolveDigTarget(cursorCell);
-                _character.TryDigAt(target);
+                _character.TryDigAt(hitCell);
             }
         }
         else
         {
-            _digTimer = 0f; // Сбрасываем, если кнопку отпустили
+            _digTimer = 0f;
         }
     }
 
-    private Vector2Int ResolveDigTarget(Vector2Int cursorCell)
+    private Vector2Int UpdateRayAndGetHitCell(Vector3 mouseWorld)
     {
-        TileData cursorTile = MapManager.Instance.GetTile(cursorCell);
-        if (cursorTile.IsDestructible && _character.CanReach(cursorCell))
-            return cursorCell;
+        Vector2 playerPos = transform.position;
+        Vector2 dir = ((Vector2)mouseWorld - playerPos).normalized;
+        
+        Vector2Int hitCell = new Vector2Int(-999, -999);
 
-        Vector2Int playerCell = _character.GridPosition;
-        Vector2Int delta = cursorCell - playerCell;
-        int steps = Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y));
-        if (steps <= 0) return cursorCell;
-
-        for (int i = 1; i <= steps; i++)
+        for (float d = 0.2f; d <= digRadius; d += 0.1f)
         {
-            float t = (float)i / steps;
-            Vector2Int cell = new Vector2Int(
-                Mathf.RoundToInt(Mathf.Lerp(playerCell.x, cursorCell.x, t)),
-                Mathf.RoundToInt(Mathf.Lerp(playerCell.y, cursorCell.y, t))
-            );
-
-            if (cell == playerCell) continue;
-            if (!_character.CanReach(cell)) break;
-
-            TileData tile = MapManager.Instance.GetTile(cell);
-            if (tile.IsDestructible) return cell;
-            if (!tile.IsWalkable) break;
+            Vector2 p = playerPos + dir * d;
+            Vector2Int cell = MapManager.Instance.WorldToGrid(p);
+            
+            // Луч останавливается на стенах и на ЛЮБЫХ зданиях (включая открытые ворота)
+            if (MapManager.Instance.IsSolid(cell) || (BuildingManager.Instance != null && BuildingManager.Instance.IsOccupied(cell)))
+            {
+                hitCell = cell;
+                break;
+            }
         }
 
-        return cursorCell;
+        // Визуализация через LineRenderer
+        if (rayLine != null)
+        {
+            rayLine.enabled = true;
+            rayLine.SetPosition(0, playerPos);
+            
+            if (hitCell.x != -999)
+                rayLine.SetPosition(1, MapManager.Instance.GridToWorld(hitCell));
+            else
+                rayLine.SetPosition(1, playerPos + dir * digRadius);
+        }
+
+        return hitCell;
     }
 
     private void UpdateHighlight(Vector2Int cell)
     {
         if (digHighlight == null) return;
-        if (MapManager.Instance == null) return;
 
-        digHighlight.transform.position = MapManager.Instance.GridToWorld(cell);
+        if (cell.x != -999)
+        {
+            digHighlight.enabled = true;
+            digHighlight.transform.position = MapManager.Instance.GridToWorld(cell);
 
-        TileData tile = MapManager.Instance.GetTile(cell);
-        if (!tile.IsDestructible)
-            digHighlight.color = invalidColor;
-        else if (_character.CanReach(cell))
-            digHighlight.color = inRangeColor;
+            TileData tile = MapManager.Instance.GetTile(cell);
+            // Если это стена или жила - зеленый, если это здание (например, ворота) - красный
+            if (tile.IsDestructible || tile.IsVein)
+                digHighlight.color = validColor;
+            else
+                digHighlight.color = invalidColor;
+        }
         else
-            digHighlight.color = outOfRangeColor;
+        {
+            digHighlight.enabled = false;
+        }
     }
 }

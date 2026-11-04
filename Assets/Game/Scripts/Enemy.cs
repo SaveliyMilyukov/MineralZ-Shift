@@ -14,6 +14,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     [SerializeField] protected float attackRange = 1.0f;
     [SerializeField] protected float repathInterval = 0.3f;
     [SerializeField] protected float waypointThreshold = 0.2f;
+    [SerializeField] protected float targetScanInterval = 1f;
 
     public event Action<Enemy> OnDeath;
 
@@ -25,6 +26,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     protected int pathIndex;
     protected float attackTimer;
     protected float repathTimer;
+    protected float targetScanTimer;
     protected Vector2Int lastTargetGridPos;
     protected Rigidbody2D rb;
     protected Vector2 moveInput;
@@ -36,8 +38,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     {
         get
         {
-            if (MapManager.Instance != null)
-                return MapManager.Instance.WorldToGrid(transform.position);
+            if (MapManager.Instance != null) return MapManager.Instance.WorldToGrid(transform.position);
             return new Vector2Int(Mathf.RoundToInt(transform.position.x), Mathf.RoundToInt(transform.position.y));
         }
     }
@@ -47,30 +48,35 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         rb = GetComponent<Rigidbody2D>();
     }
 
-    public virtual void Initialize(Transform target)
+    public virtual void Initialize(Transform defaultTarget)
     {
-        this.target = target;
-        this.targetDamageable = target != null ? target.GetComponent<IDamageable>() : null;
+        this.target = defaultTarget;
+        this.targetDamageable = defaultTarget != null ? defaultTarget.GetComponent<IDamageable>() : null;
         currentHealth = maxHealth;
 
         if (pathfinding == null && MapManager.Instance != null)
             pathfinding = new Pathfinding(MapManager.Instance);
 
-        if (target != null && MapManager.Instance != null)
-            lastTargetGridPos = MapManager.Instance.WorldToGrid(target.position);
-
-        Repath();
+        FindClosestTarget();
     }
 
     protected virtual void Update()
     {
         if (!IsAlive) return;
-        if (target == null) { moveInput = Vector2.zero; return; }
-        if (targetDamageable != null && !targetDamageable.IsAlive) { moveInput = Vector2.zero; return; }
         if (MapManager.Instance == null) { moveInput = Vector2.zero; return; }
 
         attackTimer -= Time.deltaTime;
         repathTimer -= Time.deltaTime;
+        targetScanTimer -= Time.deltaTime;
+
+        // Поиск цели раз в секунду или если цель умерла/пропала
+        if (targetScanTimer <= 0f || target == null || (targetDamageable != null && !targetDamageable.IsAlive))
+        {
+            targetScanTimer = targetScanInterval;
+            FindClosestTarget();
+        }
+
+        if (target == null) { moveInput = Vector2.zero; return; }
 
         float dist = Vector2.Distance(transform.position, target.position);
         if (dist <= attackRange)
@@ -90,6 +96,32 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         FollowPath();
     }
 
+    protected virtual void FindClosestTarget()
+    {
+        // 1. Ищем ближайшего игрока
+        PlayerCharacter player = FindFirstObjectByType<PlayerCharacter>();
+        float minDist = (player != null && player.IsAlive) ? Vector2.Distance(transform.position, player.transform.position) : float.MaxValue;
+        Transform bestTarget = (player != null && player.IsAlive) ? player.transform : null;
+        IDamageable bestDamageable = player;
+
+        // 2. Ищем ближайшее здание
+        Building[] buildings = FindObjectsByType<Building>(FindObjectsSortMode.None);
+        foreach (var b in buildings)
+        {
+            if (!b.IsAlive) continue;
+            float d = Vector2.Distance(transform.position, b.transform.position);
+            if (d < minDist)
+            {
+                minDist = d;
+                bestTarget = b.transform;
+                bestDamageable = b;
+            }
+        }
+
+        target = bestTarget;
+        targetDamageable = bestDamageable;
+    }
+
     protected virtual void FixedUpdate()
     {
         if (!IsAlive) { rb.velocity = Vector2.zero; return; }
@@ -102,8 +134,21 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         if (pathIndex >= currentPath.Count) { moveInput = Vector2.zero; return; }
 
         Vector2Int nextCell = currentPath[pathIndex];
-        Vector3 nextWorld = MapManager.Instance.GridToWorld(nextCell);
 
+        if (MapManager.Instance.IsSolid(nextCell))
+        {
+            moveInput = Vector2.zero;
+            return;
+        }
+
+        if (BuildingManager.Instance != null && BuildingManager.Instance.IsBlockingPath(nextCell))
+        {
+            moveInput = Vector2.zero;
+            AttackBuilding(nextCell);
+            return;
+        }
+
+        Vector3 nextWorld = MapManager.Instance.GridToWorld(nextCell);
         Vector2 dir = nextWorld - transform.position;
         float mag = dir.magnitude;
 
@@ -131,15 +176,20 @@ public abstract class Enemy : MonoBehaviour, IDamageable
             pathIndex = 1;
     }
 
+    protected virtual void AttackBuilding(Vector2Int pos)
+    {
+        if (attackTimer > 0f) return;
+        attackTimer = attackCooldown;
+        
+        Building b = BuildingManager.Instance.GetBuilding(pos);
+        if (b != null) b.TakeDamage(attackDamage);
+    }
+
     public virtual void TakeDamage(int amount)
     {
         if (!IsAlive) return;
         currentHealth -= amount;
-        if (currentHealth <= 0)
-        {
-            currentHealth = 0;
-            Die();
-        }
+        if (currentHealth <= 0) { currentHealth = 0; Die(); }
     }
 
     protected virtual void Die()
