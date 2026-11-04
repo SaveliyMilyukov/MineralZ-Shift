@@ -4,11 +4,12 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(CircleCollider2D))]
-public abstract class Enemy : MonoBehaviour, IDamageable
+public class Enemy : MonoBehaviour, IDamageable
 {
     [Header("Stats")]
     [SerializeField] protected float moveSpeed = 2.5f;
     [SerializeField] protected int maxHealth = 3;
+    [SerializeField] protected int currentHealth;
     [SerializeField] protected int attackDamage = 1;
     [SerializeField] protected float attackCooldown = 1f;
     [SerializeField] protected float attackRange = 1.0f;
@@ -18,7 +19,6 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     public event Action<Enemy> OnDeath;
 
-    protected int currentHealth;
     protected Transform target;
     protected IDamageable targetDamageable;
     protected Pathfinding pathfinding;
@@ -30,6 +30,8 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     protected Vector2Int lastTargetGridPos;
     protected Rigidbody2D rb;
     protected Vector2 moveInput;
+    
+    protected WorldStatusBar _statusBar;
 
     public bool IsAlive => currentHealth > 0;
     public Transform Target => target;
@@ -46,6 +48,12 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        
+        _statusBar = GetComponentInChildren<WorldStatusBar>();
+        if (_statusBar == null)
+            _statusBar = gameObject.AddComponent<WorldStatusBar>();
+        
+        _statusBar.Initialize();
     }
 
     public virtual void Initialize(Transform defaultTarget)
@@ -65,11 +73,12 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         if (!IsAlive) return;
         if (MapManager.Instance == null) { moveInput = Vector2.zero; return; }
 
+        _statusBar?.UpdateBars(currentHealth, maxHealth, 0, 0, 0, 0);
+
         attackTimer -= Time.deltaTime;
         repathTimer -= Time.deltaTime;
         targetScanTimer -= Time.deltaTime;
 
-        // Поиск цели раз в секунду или если цель умерла/пропала
         if (targetScanTimer <= 0f || target == null || (targetDamageable != null && !targetDamageable.IsAlive))
         {
             targetScanTimer = targetScanInterval;
@@ -98,13 +107,11 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     protected virtual void FindClosestTarget()
     {
-        // 1. Ищем ближайшего игрока
         PlayerCharacter player = FindFirstObjectByType<PlayerCharacter>();
         float minDist = (player != null && player.IsAlive) ? Vector2.Distance(transform.position, player.transform.position) : float.MaxValue;
         Transform bestTarget = (player != null && player.IsAlive) ? player.transform : null;
         IDamageable bestDamageable = player;
 
-        // 2. Ищем ближайшее здание
         Building[] buildings = FindObjectsByType<Building>(FindObjectsSortMode.None);
         foreach (var b in buildings)
         {
@@ -124,8 +131,8 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     protected virtual void FixedUpdate()
     {
-        if (!IsAlive) { rb.velocity = Vector2.zero; return; }
-        rb.velocity = moveInput * moveSpeed;
+        if (!IsAlive) return;
+        rb.MovePosition(rb.position + moveInput * moveSpeed * Time.fixedDeltaTime);
     }
 
     protected virtual void FollowPath()
@@ -141,11 +148,16 @@ public abstract class Enemy : MonoBehaviour, IDamageable
             return;
         }
 
-        if (BuildingManager.Instance != null && BuildingManager.Instance.IsBlockingPath(nextCell))
+        // Если на клетке стоит здание, проверяем, блокирует ли оно путь (например, открытые ворота не блокируют)
+        if (BuildingManager.Instance != null)
         {
-            moveInput = Vector2.zero;
-            AttackBuilding(nextCell);
-            return;
+            Building b = BuildingManager.Instance.GetBuilding(nextCell);
+            if (b != null && b.IsBlockingPath)
+            {
+                moveInput = Vector2.zero;
+                AttackBuilding(nextCell);
+                return;
+            }
         }
 
         Vector3 nextWorld = MapManager.Instance.GridToWorld(nextCell);
@@ -201,5 +213,5 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     protected virtual void DropLoot() { }
 
-    protected abstract void TryAttack();
+    protected virtual void TryAttack() { }
 }

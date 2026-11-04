@@ -1,19 +1,26 @@
 using UnityEngine;
 
+public enum AttackType { HitScan, Projectile }
+
 public class Cannon : Building
 {
     [Header("Combat")]
-    [SerializeField] private float range = 5f;
-    [SerializeField] private float fireRate = 1f;
-    [SerializeField] private int damage = 1;
-    [SerializeField] private float energyCostPerShot = 10f;
+    [SerializeField] protected float range = 5f;
+    [SerializeField] protected float fireRate = 1f;
+    [SerializeField] protected int damage = 1;
+    [SerializeField] protected float energyCostPerShot = 10f;
 
-    private float _fireTimer;
+    [Header("Attack Settings")]
+    [SerializeField] protected AttackType attackType = AttackType.HitScan;
+    [SerializeField] protected Projectile projectilePrefab;
+
+    protected float _fireTimer;
 
     protected override void Update()
     {
         base.Update();
         if (!IsAlive) return;
+        
         _fireTimer -= Time.deltaTime;
 
         if (_fireTimer <= 0f)
@@ -23,12 +30,12 @@ public class Cannon : Building
             {
                 _fireTimer = fireRate;
                 TrySpendEnergy(energyCostPerShot);
-                Shoot(target);
+                PerformAttack(target);
             }
         }
     }
 
-    private Transform FindTarget()
+    protected virtual Transform FindTarget()
     {
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         Transform best = null;
@@ -47,9 +54,18 @@ public class Cannon : Building
         return best;
     }
 
-    private void Shoot(Transform target)
+    protected virtual void PerformAttack(Transform target)
     {
-        var damageable = target.GetComponent<IDamageable>();
-        if (damageable != null) damageable.TakeDamage(damage);
+        if (attackType == AttackType.HitScan)
+        {
+            var damageable = target.GetComponent<IDamageable>();
+            if (damageable != null) damageable.TakeDamage(damage);
+        }
+        else if (attackType == AttackType.Projectile && projectilePrefab != null)
+        {
+            Vector3 spawnPos = transform.position;
+            Projectile proj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
+            proj.Setup(target, damage);
+        }
     }
 }

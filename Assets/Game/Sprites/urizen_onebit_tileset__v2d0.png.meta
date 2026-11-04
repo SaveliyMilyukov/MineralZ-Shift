@@ -446,7 +446,7 @@ TextureImporter:
         width: 12
         height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -454,6 +454,90 @@ TextureImporter:
       bones: []
       spriteID: 3988e2bf95c645649aac9342a0595dc0
       internalID: 487853049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vein
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 40
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bf8d61c2f3bf6b46a5f568fba36cdde
+      internalID: -437579902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cave
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 612
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c60f530e1d3cfd48a0dee779922eabe
+      internalID: 697778741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healer
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 157
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64b58bdbbd8d41046831fc9e91710829
+      internalID: 2088570098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mine
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 235
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3b5c54552385104fb420fecc0999f9d
+      internalID: 438456517
       vertices: []
       indices: 
       edges: []
@@ -473,12 +557,16 @@ TextureImporter:
       B_Gate: 1422772028
       B_Generator: -800597206
       B_Wall: 1322584939
+      Cave: 697778741
       DottedRay: 487853049
       Enemy: 1671345824
       Floor: 1884179445
+      Healer: 2088570098
       Highlight: 595343015
+      Mine: 438456517
       OrePickup: -666481539
       Player: 348142572
+      Vein: -437579902
       Wall: -2047927919
       crack0: -1136506347
       crack1: -518336865

@@ -47,7 +47,13 @@ public class PlayerBuilder : MonoBehaviour
 
     void Update()
     {
-        // Отмена на Esc и ПКМ
+        // Блокируем управление строительством при открытом UI шахты
+        if (MineUI.Instance != null && MineUI.Instance.IsOpen)
+        {
+            if (CurrentSelection != null) ClearSelection();
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1))
             ClearSelection();
 
@@ -65,14 +71,12 @@ public class PlayerBuilder : MonoBehaviour
         _ghost.SetActive(false);
     }
 
-    // Метод для вызова из UI-кнопки по индексу
     public void SelectBuildingByIndex(int index)
     {
         if (index < 0 || index >= availableBuildings.Count) return;
         SelectBuilding(availableBuildings[index]);
     }
 
-    // Теперь метод публичный (на случай прямого вызова)
     public void SelectBuilding(BuildingEntry entry)
     {
         if (_resources == null || !_resources.CanAfford(entry.Costs))

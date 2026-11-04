@@ -1,32 +1,37 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyGenerator : MonoBehaviour
 {
-    [Header("Enemy Prefab")]
-    [SerializeField] private GameObject enemyPrefab;
-    [SerializeField] private Transform target;
+    public static EnemyGenerator Instance { get; private set; }
 
-    [Header("Spawn Area")]
-    [SerializeField] private Vector2Int spawnCenter = new Vector2Int(12, 12);
-    [SerializeField] private int spawnRadius = 2;
-
-    [Header("Auto Spawn (testing)")]
-    [SerializeField] private bool autoSpawn = false;
-    [SerializeField] private float autoSpawnInterval = 3f;
-    [SerializeField] private int autoSpawnCount = 1;
-
-    private float _autoSpawnTimer;
-    private readonly List<Enemy> _aliveEnemies = new List<Enemy>();
-
-    public IReadOnlyList<Enemy> AliveEnemies => _aliveEnemies;
-    public int AliveCount => _aliveEnemies.Count;
-
-    public bool AutoSpawn
+    [Serializable]
+    public class WaveEntry
     {
-        get => autoSpawn;
-        set => autoSpawn = value;
+        public GameObject EnemyPrefab;
+        public int Count;
     }
+
+    [Serializable]
+    public class Wave
+    {
+        public string Name = "New Wave";
+        public List<WaveEntry> Entries = new List<WaveEntry>();
+    }
+
+    [Header("Spawn Points Setup")]
+    [Tooltip("Префаб точки спавна. Будет создан автоматически на пустых клетках сверху.")]
+    [SerializeField] private GameObject spawnPointPrefab;
+    [SerializeField] private int spawnPointsToCreate = 3;
+    [SerializeField] private int edgePadding = 2;
+
+    [Header("Wave Settings")]
+    [SerializeField] private Transform target;
+    [SerializeField] private List<Wave> waves = new List<Wave>();
+
+    private readonly List<Enemy> _aliveEnemies = new List<Enemy>();
+    private readonly List<EnemySpawnPoint> _activeSpawnPoints = new List<EnemySpawnPoint>();
 
     public Transform Target
     {
@@ -34,62 +39,119 @@ public class EnemyGenerator : MonoBehaviour
         set => target = value;
     }
 
-    void Update()
-    {
-        if (!autoSpawn) return;
+    public IReadOnlyList<Enemy> AliveEnemies => _aliveEnemies;
 
-        _autoSpawnTimer -= Time.deltaTime;
-        if (_autoSpawnTimer <= 0f)
+    void Awake()
+    {
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        Instance = this;
+    }
+
+    void Start()
+    {
+        if (MapManager.Instance != null && spawnPointPrefab != null)
         {
-            _autoSpawnTimer = autoSpawnInterval;
-            SpawnWave(autoSpawnCount);
+            GenerateSpawnPoints();
         }
     }
 
-    public void SpawnWave(int count)
+    private void GenerateSpawnPoints()
     {
-        if (enemyPrefab == null)
-        {
-            Debug.LogWarning("EnemyGenerator: enemyPrefab is not assigned.");
-            return;
-        }
-        if (MapManager.Instance == null)
-        {
-            Debug.LogWarning("EnemyGenerator: MapManager.Instance is null.");
-            return;
-        }
+        int width = MapManager.Instance.Width;
+        int height = MapManager.Instance.Height;
 
-        for (int i = 0; i < count; i++)
-        {
-            Vector2Int spawnPos = PickSpawnPoint();
-            Vector3 world = MapManager.Instance.GridToWorld(spawnPos);
+        // Центр базы (цель, к которой будут рыть туннели)
+        Vector2Int targetCell = new Vector2Int(width / 2, height / 2);
 
-            GameObject go = Instantiate(enemyPrefab, world, Quaternion.identity, transform);
-            Enemy enemy = go.GetComponent<Enemy>();
-            if (enemy == null)
+        int minY = Mathf.FloorToInt(height * 0.7f);
+        int maxY = height - edgePadding;
+
+        int created = 0;
+        int attempts = 0;
+
+        while (created < spawnPointsToCreate && attempts < 200)
+        {
+            attempts++;
+            int rx = UnityEngine.Random.Range(edgePadding, width - edgePadding);
+            int ry = UnityEngine.Random.Range(minY, maxY);
+            Vector2Int cell = new Vector2Int(rx, ry);
+
+            // 1. Проверяем, что клетка пустая
+            if (!MapManager.Instance.IsWalkable(cell)) continue;
+
+            // 2. Проверяем, что точка не слишком близко к другой
+            Vector3 worldPos = MapManager.Instance.GridToWorld(cell);
+            bool tooClose = false;
+            foreach (var sp in _activeSpawnPoints)
             {
-                Debug.LogWarning("EnemyGenerator: enemyPrefab has no Enemy component.");
-                Destroy(go);
-                continue;
+                if (Vector2.Distance(sp.transform.position, worldPos) < 3f)
+                {
+                    tooClose = true;
+                    break;
+                }
             }
+            if (tooClose) continue;
 
-            Transform targetTransform = target != null ? target : FindFirstObjectByType<PlayerCharacter>()?.transform;
-            enemy.Initialize(targetTransform);
+            // 3. ПРОРУБАЕМ ТУННЕЛЬ от точки спавна к центру карты
+            MapManager.Instance.CarveTunnel(cell, targetCell);
+
+            // 4. Создаем точку спавна
+            GameObject go = Instantiate(spawnPointPrefab, worldPos, Quaternion.identity, transform);
+            EnemySpawnPoint point = go.GetComponent<EnemySpawnPoint>();
+            if (point != null)
+            {
+                _activeSpawnPoints.Add(point);
+                created++;
+            }
+        }
+
+        Debug.Log($"[EnemyGenerator] Created {created} spawn points with carved tunnels.");
+    }
+
+    public void SpawnWave(int waveIndex)
+    {
+        if (waves == null || waves.Count == 0) return;
+
+        Wave wave = waves[Mathf.Clamp(waveIndex - 1, 0, waves.Count - 1)];
+
+        if (target == null)
+        {
+            PlayerCharacter p = FindFirstObjectByType<PlayerCharacter>();
+            if (p != null) target = p.transform;
+        }
+
+        Debug.Log($"[EnemyGenerator] Spawning Wave: {wave.Name}");
+
+        foreach (var entry in wave.Entries)
+        {
+            for (int i = 0; i < entry.Count; i++)
+                SpawnSingleEnemy(entry.EnemyPrefab);
+        }
+    }
+
+    private void SpawnSingleEnemy(GameObject prefab)
+    {
+        if (prefab == null) return;
+
+        Vector3 spawnPos = Vector3.zero;
+        if (_activeSpawnPoints.Count > 0)
+        {
+            EnemySpawnPoint sp = _activeSpawnPoints[UnityEngine.Random.Range(0, _activeSpawnPoints.Count)];
+            spawnPos = sp.transform.position;
+        }
+        else if (MapManager.Instance != null)
+        {
+            spawnPos = MapManager.Instance.GridToWorld(new Vector2Int(MapManager.Instance.Width / 2, MapManager.Instance.Height - 2));
+        }
+
+        GameObject go = Instantiate(prefab, spawnPos, Quaternion.identity, transform);
+        Enemy enemy = go.GetComponent<Enemy>();
+        if (enemy != null)
+        {
+            enemy.Initialize(target);
             enemy.OnDeath += HandleEnemyDeath;
             _aliveEnemies.Add(enemy);
         }
-    }
-
-    private Vector2Int PickSpawnPoint()
-    {
-        for (int i = 0; i < 16; i++)
-        {
-            int dx = Random.Range(-spawnRadius, spawnRadius + 1);
-            int dy = Random.Range(-spawnRadius, spawnRadius + 1);
-            Vector2Int p = spawnCenter + new Vector2Int(dx, dy);
-            if (MapManager.Instance.IsWalkable(p)) return p;
-        }
-        return MapManager.Instance.FindNearestWalkable(spawnCenter);
     }
 
     private void HandleEnemyDeath(Enemy enemy)

@@ -30,6 +30,15 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // Блокировка ввода, если открыт UI шахты
+        if (MineUI.Instance != null && MineUI.Instance.IsOpen)
+        {
+            _character.SetMoveInput(Vector2.zero);
+            if (digHighlight != null) digHighlight.enabled = false;
+            if (rayLine != null) rayLine.enabled = false;
+            return;
+        }
+
         HandleMovementInput();
         HandleActionInput();
     }
@@ -52,11 +61,27 @@ public class PlayerController : MonoBehaviour
         mouseWorld.z = 0f;
 
         bool isBuilding = _builder != null && _builder.CurrentSelection != null;
+        
         if (isBuilding)
         {
             if (digHighlight != null) digHighlight.enabled = false;
             if (rayLine != null) rayLine.enabled = false;
             return;
+        }
+
+        // Проверка прямого наведения мыши на здание (для открытия UI шахты)
+        if (Input.GetMouseButtonDown(0))
+        {
+            Collider2D col = Physics2D.OverlapPoint(mouseWorld);
+            if (col != null)
+            {
+                Mine mine = col.GetComponentInParent<Mine>();
+                if (mine != null)
+                {
+                    if (MineUI.Instance != null) MineUI.Instance.OpenPanel(mine);
+                    return; // Прерываем, чтобы не копать
+                }
+            }
         }
 
         Vector2Int hitCell = UpdateRayAndGetHitCell(mouseWorld);
@@ -98,30 +123,26 @@ public class PlayerController : MonoBehaviour
         Vector2 dir = ((Vector2)mouseWorld - playerPos).normalized;
         
         Vector2Int hitCell = new Vector2Int(-999, -999);
+        Vector3 lineEndPoint = mouseWorld;
 
         for (float d = 0.2f; d <= digRadius; d += 0.1f)
         {
             Vector2 p = playerPos + dir * d;
             Vector2Int cell = MapManager.Instance.WorldToGrid(p);
             
-            // Луч останавливается на стенах и на ЛЮБЫХ зданиях (включая открытые ворота)
             if (MapManager.Instance.IsSolid(cell) || (BuildingManager.Instance != null && BuildingManager.Instance.IsOccupied(cell)))
             {
                 hitCell = cell;
+                lineEndPoint = MapManager.Instance.GridToWorld(cell);
                 break;
             }
         }
 
-        // Визуализация через LineRenderer
         if (rayLine != null)
         {
             rayLine.enabled = true;
             rayLine.SetPosition(0, playerPos);
-            
-            if (hitCell.x != -999)
-                rayLine.SetPosition(1, MapManager.Instance.GridToWorld(hitCell));
-            else
-                rayLine.SetPosition(1, playerPos + dir * digRadius);
+            rayLine.SetPosition(1, lineEndPoint);
         }
 
         return hitCell;
@@ -137,8 +158,14 @@ public class PlayerController : MonoBehaviour
             digHighlight.transform.position = MapManager.Instance.GridToWorld(cell);
 
             TileData tile = MapManager.Instance.GetTile(cell);
-            // Если это стена или жила - зеленый, если это здание (например, ворота) - красный
-            if (tile.IsDestructible || tile.IsVein)
+            Building b = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuilding(cell) : null;
+
+            if (b != null)
+            {
+                if (b is Mine) digHighlight.color = validColor;
+                else digHighlight.color = invalidColor;
+            }
+            else if (tile.IsDestructible || tile.IsVein)
                 digHighlight.color = validColor;
             else
                 digHighlight.color = invalidColor;

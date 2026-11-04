@@ -12,18 +12,11 @@ public class GameManager : MonoBehaviour
     [Header("Win Condition")]
     [SerializeField] private int nightsToSurvive = 5;
 
-    [Header("Wave Scaling")]
-    [SerializeField] private int startingWaveSize = 1;
-    [SerializeField] private int waveGrowthPerNight = 1;
-    [SerializeField] private int maxWaveSize = 8;
-
     [Header("Rules")]
     [SerializeField] private bool clearEnemiesAtDawn = true;
 
     [Header("Debug")]
     [SerializeField] private bool logGameEvents = true;
-    [SerializeField] private bool enableKillAllKey = false;
-    [SerializeField] private KeyCode killAllKey = KeyCode.K;
 
     public GameState State { get; private set; }
     public int NightsSurvived { get; private set; }
@@ -54,10 +47,12 @@ public class GameManager : MonoBehaviour
             enemyGenerator = FindFirstObjectByType<EnemyGenerator>();
 
         if (player != null)
+        {
             _playerController = player.GetComponent<PlayerController>();
 
-        if (enemyGenerator != null)
-            enemyGenerator.AutoSpawn = false;
+            if (enemyGenerator != null)
+                enemyGenerator.Target = player.transform;
+        }
 
         if (GameTime.Instance != null)
         {
@@ -91,14 +86,6 @@ public class GameManager : MonoBehaviour
     {
         if (State != GameState.Playing) return;
 
-        if (enableKillAllKey && Input.GetKeyDown(killAllKey))
-        {
-            Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
-            foreach (var e in enemies) e.TakeDamage(9999);
-            if (logGameEvents)
-                Debug.Log($"[GameManager] DEBUG: killed {enemies.Length} enemies.");
-        }
-
         if (player != null && !player.IsAlive)
             Lose();
     }
@@ -114,16 +101,12 @@ public class GameManager : MonoBehaviour
         if (State != GameState.Playing) return;
 
         int nightNumber = GameTime.Instance.NightNumber;
-        int waveSize = Mathf.Min(
-            startingWaveSize + (nightNumber - 1) * waveGrowthPerNight,
-            maxWaveSize
-        );
 
         if (logGameEvents)
-            Debug.Log($"[GameManager] Night {nightNumber} started. Spawning {waveSize} enemies.");
+            Debug.Log($"[GameManager] Night {nightNumber} started.");
 
         if (enemyGenerator != null)
-            enemyGenerator.SpawnWave(waveSize);
+            enemyGenerator.SpawnWave(nightNumber);
     }
 
     private void HandleNightEnded()

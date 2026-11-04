@@ -66,11 +66,22 @@ public class MapManager : MonoBehaviour
 
         if (tilemap == null) { Debug.LogError("MapManager: tilemap missing!"); return; }
 
+        // Отключаем Lock Color у тайла жилы, иначе SetColor не работает
+        UnlockColor(tileVein);
+
         if (crackTilemap != null) crackTilemap.ClearAllTiles();
         tilemap.ClearAllTiles();
 
         GenerateMap();
         RenderAll();
+    }
+
+    private void UnlockColor(TileBase tileBase)
+    {
+        if (tileBase is Tile standardTile)
+        {
+            standardTile.flags &= ~TileFlags.LockColor;
+        }
     }
 
     private void GenerateMap()
@@ -109,29 +120,17 @@ public class MapManager : MonoBehaviour
 
         OreType[] ores = { OreType.Lapis, OreType.Amethyst, OreType.Malachite, OreType.Ruby, OreType.Sulfur, OreType.Calcite };
 
-        int placedRocks = 0, attempts = 0;
+        for (int i = 0; i < ores.Length; i++)
+            TryPlaceOrePatch(ores[i], cx, cy, clearRadius);
+
+        int placedRocks = ores.Length;
+        int attempts = 0;
         while (placedRocks < oreRockPatches && attempts < oreRockPatches * 20)
         {
             attempts++;
-            int px = _rng.Next(borderThickness + 2, width - borderThickness - 2);
-            int py = _rng.Next(borderThickness + 2, height - borderThickness - 2);
-
-            if (Mathf.Abs(px - cx) <= clearRadius + 1 && Mathf.Abs(py - cy) <= clearRadius + 1) continue;
-
-            OreType ore = ores[placedRocks % ores.Length];
-            int dropAmount = _rng.Next(oreRockMinDrop, oreRockMaxDrop + 1);
-
-            for (int dx = -oreRockPatchRadius; dx <= oreRockPatchRadius; dx++)
-            {
-                for (int dy = -oreRockPatchRadius; dy <= oreRockPatchRadius; dy++)
-                {
-                    int x = px + dx, y = py + dy;
-                    if (!InBounds(x, y) || dx * dx + dy * dy > oreRockPatchRadius * oreRockPatchRadius) continue;
-                    if (_tiles[x, y].Type != TileType.Wall || _tiles[x, y].MaxHealth == int.MaxValue) continue;
-                    _tiles[x, y] = TileData.CreateOreRock(ore, oreRockHP, dropAmount);
-                }
-            }
-            placedRocks++;
+            OreType ore = ores[_rng.Next(ores.Length)];
+            if (TryPlaceOrePatch(ore, cx, cy, clearRadius))
+                placedRocks++;
         }
 
         int placedVeins = 0; attempts = 0;
@@ -151,6 +150,31 @@ public class MapManager : MonoBehaviour
         }
     }
 
+    private bool TryPlaceOrePatch(OreType ore, int cx, int cy, int clearRadius)
+    {
+        int px = _rng.Next(borderThickness + 2, width - borderThickness - 2);
+        int py = _rng.Next(borderThickness + 2, height - borderThickness - 2);
+
+        if (Mathf.Abs(px - cx) <= clearRadius + 1 && Mathf.Abs(py - cy) <= clearRadius + 1) return false;
+
+        int dropAmount = _rng.Next(oreRockMinDrop, oreRockMaxDrop + 1);
+        bool placedAny = false;
+
+        for (int dx = -oreRockPatchRadius; dx <= oreRockPatchRadius; dx++)
+        {
+            for (int dy = -oreRockPatchRadius; dy <= oreRockPatchRadius; dy++)
+            {
+                int x = px + dx, y = py + dy;
+                if (!InBounds(x, y) || dx * dx + dy * dy > oreRockPatchRadius * oreRockPatchRadius) continue;
+                if (_tiles[x, y].Type != TileType.Wall || _tiles[x, y].MaxHealth == int.MaxValue) continue;
+                
+                _tiles[x, y] = TileData.CreateOreRock(ore, oreRockHP, dropAmount);
+                placedAny = true;
+            }
+        }
+        return placedAny;
+    }
+
     private void RenderAll()
     {
         for (int x = 0; x < width; x++)
@@ -165,12 +189,17 @@ public class MapManager : MonoBehaviour
 
         TileBase asset = GetTileAssetForTile(tile);
         tilemap.SetTile(cellPos, asset);
-        
-        // Тонируем жилы в цвет ресурса
+
         if (tile.IsVein)
-            tilemap.SetColor(cellPos, GetOreColor(tile.Ore));
+        {
+            Color c = GetOreColor(tile.Ore);
+            if (tile.OreAmount <= 0 && !tile.OreInfinite) c.a = 0.3f; 
+            tilemap.SetColor(cellPos, c);
+        }
         else
+        {
             tilemap.SetColor(cellPos, Color.white);
+        }
 
         if (crackTilemap != null)
         {
@@ -273,9 +302,14 @@ public class MapManager : MonoBehaviour
         {
             tile.OreAmount -= mined;
             _tiles[pos.x, pos.y] = tile;
+            if (tile.OreAmount <= 0) RenderTile(pos);
         }
 
         if (PlayerResources.Instance != null) PlayerResources.Instance.Add(tile.Ore, mined);
+        
+        if (FloatingTextSystem.Instance != null) 
+            FloatingTextSystem.ShowResourceGain(tile.Ore, mined, GridToWorld(pos));
+
         OnOreDropped?.Invoke(pos, tile.Ore, mined);
         OnTileChanged?.Invoke(pos, tile);
         return true;
@@ -287,6 +321,36 @@ public class MapManager : MonoBehaviour
         _tiles[pos.x, pos.y] = TileData.CreateEmpty();
         RenderTile(pos);
         OnTileChanged?.Invoke(pos, TileData.CreateEmpty());
+    }
+
+    public void CarveTunnel(Vector2Int start, Vector2Int end)
+    {
+        int x0 = start.x;
+        int y0 = start.y;
+        int x1 = end.x;
+        int y1 = end.y;
+
+        int yStep = (y1 > y0) ? 1 : -1;
+        for (int y = y0; y != y1; y += yStep)
+            CarveTileForTunnel(new Vector2Int(x0, y));
+
+        int xStep = (x1 > x0) ? 1 : -1;
+        for (int x = x0; x != x1; x += xStep)
+            CarveTileForTunnel(new Vector2Int(x, y1));
+
+        CarveTileForTunnel(end);
+    }
+
+    private void CarveTileForTunnel(Vector2Int pos)
+    {
+        if (!InBounds(pos)) return;
+        
+        if (pos.x < borderThickness || pos.x >= width - borderThickness || 
+            pos.y < borderThickness || pos.y >= height - borderThickness) return;
+        
+        if (_tiles[pos.x, pos.y].IsWalkable) return; 
+        
+        ClearTile(pos);
     }
 
     private void HandleTileDestroyed(Vector2Int pos, TileData destroyedTile)

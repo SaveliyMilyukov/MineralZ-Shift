@@ -11,7 +11,7 @@ public class OrePickup : MonoBehaviour
     [Header("Visuals")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private ParticleSystem trailParticle;
-    [SerializeField, Range(0f, 1f)] private float trailLightenAmount = 0.4f; // 0 = цвет ресурса, 1 = белый
+    [SerializeField, Range(0f, 1f)] private float trailLightenAmount = 0.4f; 
 
     [Header("Tint")]
     [SerializeField] private bool tintByOre = true;
@@ -82,7 +82,6 @@ public class OrePickup : MonoBehaviour
     {
         if (!tintByOre) return;
 
-        // Красим спрайт
         Color oreColor = GetColorForOre(oreType);
         if (spriteRenderer != null)
         {
@@ -90,13 +89,10 @@ public class OrePickup : MonoBehaviour
             _baseColor = oreColor;
         }
 
-        // Красим партиклы (смешиваем с белым для эффекта "светлее")
         if (trailParticle != null)
         {
             var mainModule = trailParticle.main;
             Color trailColor = Color.Lerp(oreColor, Color.white, trailLightenAmount);
-            // Альфа-канал можно оставить изначальным (настраивается в Gradient), 
-            // либо принудительно ставить 1. Lerp сохранит альфу из oreColor.
             mainModule.startColor = trailColor;
         }
     }
@@ -191,6 +187,11 @@ public class OrePickup : MonoBehaviour
 
         _collected = true;
         PlayerResources.Instance.Add(oreType, amount);
+        
+        // Вызов всплывающего текста
+        if (FloatingTextSystem.Instance != null)
+            FloatingTextSystem.ShowResourceGain(oreType, amount, transform.position);
+
         DetachTrail();
         Destroy(gameObject);
     }
@@ -203,10 +204,8 @@ public class OrePickup : MonoBehaviour
         trailParticle = null;
 
         ps.transform.SetParent(null, true);
-
         var emission = ps.emission;
         emission.enabled = false;
-
         ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
 
         Destroy(ps.gameObject, detachedTrailLifetime);
