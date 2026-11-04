@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
     [Header("Input")]
     [SerializeField] private KeyCode digKey = KeyCode.Space;
     [SerializeField] private int digMouseButton = 0;
+    [SerializeField] private float digCooldown = 0.25f; // Задержка между ударами при зажатии
 
     [Header("Dig Highlight")]
     [SerializeField] private SpriteRenderer digHighlight;
@@ -15,6 +16,7 @@ public class PlayerController : MonoBehaviour
 
     private PlayerCharacter _character;
     private Camera _camera;
+    private float _digTimer = 0f;
 
     void Awake()
     {
@@ -48,21 +50,37 @@ public class PlayerController : MonoBehaviour
 
         UpdateHighlight(cursorCell);
 
+        bool digHeld = Input.GetKey(digKey) || Input.GetMouseButton(digMouseButton);
         bool digPressed = Input.GetKeyDown(digKey) || Input.GetMouseButtonDown(digMouseButton);
-        if (!digPressed) return;
 
-        Vector2Int target = ResolveDigTarget(cursorCell);
-        _character.TryDigAt(target);
+        if (digPressed)
+        {
+            // При первом клике сбрасываем таймер, чтобы удар прошел мгновенно
+            _digTimer = 0f; 
+        }
+
+        if (digHeld)
+        {
+            _digTimer -= Time.deltaTime;
+            if (_digTimer <= 0f)
+            {
+                _digTimer = digCooldown;
+                Vector2Int target = ResolveDigTarget(cursorCell);
+                _character.TryDigAt(target);
+            }
+        }
+        else
+        {
+            _digTimer = 0f; // Сбрасываем, если кнопку отпустили
+        }
     }
 
     private Vector2Int ResolveDigTarget(Vector2Int cursorCell)
     {
-        // 1. Курсор в радиусе и цель разрушаема — копаем прямо её
         TileData cursorTile = MapManager.Instance.GetTile(cursorCell);
         if (cursorTile.IsDestructible && _character.CanReach(cursorCell))
             return cursorCell;
 
-        // 2. Идём от игрока к курсору, ищем первую разрушаемую клетку в радиусе
         Vector2Int playerCell = _character.GridPosition;
         Vector2Int delta = cursorCell - playerCell;
         int steps = Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y));
@@ -84,7 +102,7 @@ public class PlayerController : MonoBehaviour
             if (!tile.IsWalkable) break;
         }
 
-        return cursorCell; // не нашли — вернём курсор, TryDigAt молча провалится
+        return cursorCell;
     }
 
     private void UpdateHighlight(Vector2Int cell)

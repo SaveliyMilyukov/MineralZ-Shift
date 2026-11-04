@@ -13,6 +13,7 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     [Header("Dig")]
     [SerializeField] private int digDamage = 1;
     [SerializeField] private int digRangeCells = 1;
+    [SerializeField] private int mineAmountPerHit = 1;
 
     public int CurrentHealth { get; private set; }
     public int MaxHealth => maxHealth;
@@ -90,10 +91,19 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
         return maxDist > 0 && maxDist <= digRangeCells;
     }
 
+    /// <summary>
+    /// Если цель — жила, добывает руду. Иначе — разрушает стену.
+    /// </summary>
     public bool TryDigAt(Vector2Int target)
     {
         if (!CanReach(target)) return false;
         if (MapManager.Instance == null) return false;
+
+        TileData tile = MapManager.Instance.GetTile(target);
+
+        if (tile.IsVein)
+            return MapManager.Instance.MineVein(target, mineAmountPerHit);
+
         return MapManager.Instance.DamageTile(target, digDamage);
     }
 

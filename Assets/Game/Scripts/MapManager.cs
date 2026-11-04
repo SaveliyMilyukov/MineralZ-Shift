@@ -12,12 +12,28 @@ public class MapManager : MonoBehaviour
     [SerializeField] private int borderThickness = 2;
     [SerializeField] private int destructibleHP = 3;
 
-    [Header("Ore Patches")]
-    [SerializeField] private int orePatches = 6;
-    [SerializeField] private int orePatchRadius = 2;
+    [Header("Ore Rocks (ломаются, дают кучу ресурсов)")]
+    [SerializeField] private int oreRockPatches = 6;
+    [SerializeField] private int oreRockPatchRadius = 2;
+    [SerializeField] private int oreRockHP = 4;
+    [SerializeField] private int oreRockMinDrop = 3;
+    [SerializeField] private int oreRockMaxDrop = 6;
+
+    [Header("Ore Veins (редкие, неразрушимые, добываются)")]
+    [SerializeField] private int veinCount = 2;
+    [SerializeField] private int veinMinAmount = 50;
+    [SerializeField] private int veinMaxAmount = 100;
+    [SerializeField] private bool allVeinsInfinite = false;
+
+    [Header("Loot (обычные стены)")]
+    [SerializeField] private GameObject orePickupPrefab;
+    [SerializeField] private float wallDropChance = 0.05f;
+    [SerializeField] private int wallDropMinAmount = 1;
+    [SerializeField] private int wallDropMaxAmount = 1;
 
     [Header("Tilemap & Tiles")]
     [SerializeField] private Tilemap tilemap;
+    [SerializeField] private Tilemap crackTilemap; // Новый слой для трещин
     [SerializeField] private TileBase tileEmpty;
     [SerializeField] private TileBase tileWall;
     [SerializeField] private TileBase tileOreBlue;
@@ -27,10 +43,14 @@ public class MapManager : MonoBehaviour
     [SerializeField] private TileBase tileOreYellow;
     [SerializeField] private TileBase tileOreOrange;
 
+    [Header("Crack Tiles (от меньшего к большему)")]
+    [SerializeField] private TileBase[] crackTiles; // Массив спрайтов трещин
+
     public int Width => width;
     public int Height => height;
 
     public event Action<Vector2Int, TileData> OnTileChanged;
+    public event Action<Vector2Int, OreType, int> OnOreDropped;
 
     private TileData[,] _tiles;
     private System.Random _rng;
@@ -53,7 +73,9 @@ public class MapManager : MonoBehaviour
             return;
         }
 
+        if (crackTilemap != null) crackTilemap.ClearAllTiles();
         tilemap.ClearAllTiles();
+
         GenerateMap();
         RenderAll();
     }
@@ -101,10 +123,11 @@ public class MapManager : MonoBehaviour
             if (InBounds(cx, y))
                 _tiles[cx, y] = TileData.CreateEmpty();
 
-        OreType[] ores = { OreType.Blue, OreType.Purple, OreType.Green, OreType.Red, OreType.Yellow, OreType.Orange };
-        int placed = 0;
+        OreType[] ores = { OreType.Lapis, OreType.Amethyst, OreType.Malachite, OreType.Ruby, OreType.Sulfur, OreType.Calcite };
+
+        int placedRocks = 0;
         int attempts = 0;
-        while (placed < orePatches && attempts < orePatches * 20)
+        while (placedRocks < oreRockPatches && attempts < oreRockPatches * 20)
         {
             attempts++;
             int px = _rng.Next(borderThickness + 2, width - borderThickness - 2);
@@ -113,24 +136,43 @@ public class MapManager : MonoBehaviour
             if (Mathf.Abs(px - cx) <= clearRadius + 1 && Mathf.Abs(py - cy) <= clearRadius + 1)
                 continue;
 
-            OreType ore = ores[placed % ores.Length];
-            for (int dx = -orePatchRadius; dx <= orePatchRadius; dx++)
+            OreType ore = ores[placedRocks % ores.Length];
+            int dropAmount = _rng.Next(oreRockMinDrop, oreRockMaxDrop + 1);
+
+            for (int dx = -oreRockPatchRadius; dx <= oreRockPatchRadius; dx++)
             {
-                for (int dy = -orePatchRadius; dy <= orePatchRadius; dy++)
+                for (int dy = -oreRockPatchRadius; dy <= oreRockPatchRadius; dy++)
                 {
                     int x = px + dx;
                     int y = py + dy;
                     if (!InBounds(x, y)) continue;
-                    if (dx * dx + dy * dy > orePatchRadius * orePatchRadius) continue;
+                    if (dx * dx + dy * dy > oreRockPatchRadius * oreRockPatchRadius) continue;
                     if (_tiles[x, y].Type != TileType.Wall) continue;
                     if (_tiles[x, y].MaxHealth == int.MaxValue) continue;
 
-                    TileData t = _tiles[x, y];
-                    t.Ore = ore;
-                    _tiles[x, y] = t;
+                    _tiles[x, y] = TileData.CreateOreRock(ore, oreRockHP, dropAmount);
                 }
             }
-            placed++;
+            placedRocks++;
+        }
+
+        int placedVeins = 0;
+        attempts = 0;
+        while (placedVeins < veinCount && attempts < veinCount * 50)
+        {
+            attempts++;
+            int px = _rng.Next(borderThickness + 1, width - borderThickness - 1);
+            int py = _rng.Next(borderThickness + 1, height - borderThickness - 1);
+
+            if (!InBounds(px, py)) continue;
+            if (_tiles[px, py].Type != TileType.Wall) continue;
+            if (_tiles[px, py].MaxHealth == int.MaxValue) continue;
+            if (Mathf.Abs(px - cx) <= clearRadius + 1 && Mathf.Abs(py - cy) <= clearRadius + 1) continue;
+
+            OreType ore = ores[_rng.Next(ores.Length)];
+            int amount = _rng.Next(veinMinAmount, veinMaxAmount + 1);
+            _tiles[px, py] = TileData.CreateVein(ore, amount, allVeinsInfinite);
+            placedVeins++;
         }
     }
 
@@ -144,8 +186,32 @@ public class MapManager : MonoBehaviour
     private void RenderTile(Vector2Int pos)
     {
         TileData tile = _tiles[pos.x, pos.y];
+        Vector3Int cellPos = new Vector3Int(pos.x, pos.y, 0);
+
+        // 1. Отрисовка основного блока
         TileBase asset = GetTileAssetForTile(tile);
-        tilemap.SetTile(new Vector3Int(pos.x, pos.y, 0), asset);
+        tilemap.SetTile(cellPos, asset);
+
+        // 2. Отрисовка трещин
+        if (crackTilemap != null)
+        {
+            if (tile.Type == TileType.Wall && tile.MaxHealth != int.MaxValue && tile.Health < tile.MaxHealth && tile.Health > 0)
+            {
+                int damageTaken = tile.MaxHealth - tile.Health;
+                // Берем индекс трещины (0 для первого уровня, 1 для второго и т.д.)
+                int crackIndex = Mathf.Clamp(damageTaken - 1, 0, crackTiles.Length - 1);
+                
+                if (crackTiles.Length > 0 && crackTiles[crackIndex] != null)
+                    crackTilemap.SetTile(cellPos, crackTiles[crackIndex]);
+                else
+                    crackTilemap.SetTile(cellPos, null);
+            }
+            else
+            {
+                // Если блок пустой или целый, убираем трещины
+                crackTilemap.SetTile(cellPos, null);
+            }
+        }
     }
 
     private TileBase GetTileAssetForTile(TileData tile)
@@ -153,13 +219,13 @@ public class MapManager : MonoBehaviour
         if (tile.Type == TileType.Empty) return tileEmpty;
         switch (tile.Ore)
         {
-            case OreType.Blue: return tileOreBlue;
-            case OreType.Purple: return tileOrePurple;
-            case OreType.Green: return tileOreGreen;
-            case OreType.Red: return tileOreRed;
-            case OreType.Yellow: return tileOreYellow;
-            case OreType.Orange: return tileOreOrange;
-            default: return tileWall;
+            case OreType.Lapis:     return tileOreBlue;
+            case OreType.Amethyst:  return tileOrePurple;
+            case OreType.Malachite: return tileOreGreen;
+            case OreType.Ruby:      return tileOreRed;
+            case OreType.Sulfur:    return tileOreYellow;
+            case OreType.Calcite:   return tileOreOrange;
+            default:                return tileWall;
         }
     }
 
@@ -194,6 +260,7 @@ public class MapManager : MonoBehaviour
         tile.Health -= damage;
         if (tile.Health <= 0)
         {
+            HandleTileDestroyed(pos, tile);
             TileData empty = TileData.CreateEmpty();
             _tiles[pos.x, pos.y] = empty;
             RenderTile(pos);
@@ -202,8 +269,32 @@ public class MapManager : MonoBehaviour
         }
 
         _tiles[pos.x, pos.y] = tile;
+        RenderTile(pos); // Обновляем визуал (появится трещина)
         OnTileChanged?.Invoke(pos, tile);
         return false;
+    }
+
+    public bool MineVein(Vector2Int pos, int amount)
+    {
+        if (!InBounds(pos)) return false;
+        TileData tile = _tiles[pos.x, pos.y];
+        if (!tile.IsVein) return false;
+
+        int mined = tile.OreInfinite ? amount : Mathf.Min(amount, tile.OreAmount);
+        if (mined <= 0) return false;
+
+        if (!tile.OreInfinite)
+        {
+            tile.OreAmount -= mined;
+            _tiles[pos.x, pos.y] = tile;
+        }
+
+        if (PlayerResources.Instance != null)
+            PlayerResources.Instance.Add(tile.Ore, mined);
+
+        OnOreDropped?.Invoke(pos, tile.Ore, mined);
+        OnTileChanged?.Invoke(pos, tile);
+        return true;
     }
 
     public void ClearTile(Vector2Int pos)
@@ -215,17 +306,48 @@ public class MapManager : MonoBehaviour
         OnTileChanged?.Invoke(pos, empty);
     }
 
-    /// <summary>
-    /// Возвращает центр клетки в мировых координатах.
-    /// Клетка (5,3) занимает [5,6) x [3,4), центр — (5.5, 3.5).
-    /// </summary>
+    private void HandleTileDestroyed(Vector2Int pos, TileData destroyedTile)
+    {
+        if (destroyedTile.IsOreRock)
+        {
+            for (int i = 0; i < destroyedTile.OreAmount; i++)
+            {
+                Vector3 offset = new Vector3(
+                    (float)(_rng.NextDouble() * 0.8 - 0.4),
+                    (float)(_rng.NextDouble() * 0.8 - 0.4),
+                    0f);
+                SpawnOrePickup(pos, destroyedTile.Ore, 1, offset);
+            }
+            OnOreDropped?.Invoke(pos, destroyedTile.Ore, destroyedTile.OreAmount);
+            return;
+        }
+
+        if (_rng.NextDouble() < wallDropChance)
+        {
+            OreType[] ores = { OreType.Lapis, OreType.Amethyst, OreType.Malachite, OreType.Ruby, OreType.Sulfur, OreType.Calcite };
+            OreType randomOre = ores[_rng.Next(ores.Length)];
+            int amount = _rng.Next(wallDropMinAmount, wallDropMaxAmount + 1);
+            SpawnOrePickup(pos, randomOre, amount);
+            OnOreDropped?.Invoke(pos, randomOre, amount);
+        }
+    }
+
+    private void SpawnOrePickup(Vector2Int pos, OreType type, int amount, Vector3 offset = default)
+    {
+        if (orePickupPrefab == null) return;
+        if (type == OreType.None) return;
+        if (amount <= 0) return;
+
+        Vector3 world = GridToWorld(pos) + offset;
+        GameObject go = Instantiate(orePickupPrefab, world, Quaternion.identity);
+        OrePickup pickup = go.GetComponent<OrePickup>();
+        if (pickup != null)
+            pickup.Setup(type, amount);
+    }
+
     public Vector3 GridToWorld(Vector2Int pos) =>
         new Vector3(pos.x + 0.5f, pos.y + 0.5f, 0f);
 
-    /// <summary>
-    /// Определяет клетку по мировой позиции.
-    /// Использует FloorToInt, чтобы точка (6.0, 3.5) попадала в клетку (6,3), а не (5,3) или (6,3) — строго.
-    /// </summary>
     public Vector2Int WorldToGrid(Vector3 world) =>
         new Vector2Int(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
 

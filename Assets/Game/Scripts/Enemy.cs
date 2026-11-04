@@ -144,9 +144,12 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     protected virtual void Die()
     {
+        DropLoot();
         OnDeath?.Invoke(this);
         Destroy(gameObject);
     }
+
+    protected virtual void DropLoot() { }
 
     protected abstract void TryAttack();
 }

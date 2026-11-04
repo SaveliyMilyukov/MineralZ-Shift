@@ -138,6 +138,17 @@ MonoBehaviour:
   attackRange: 1
   repathInterval: 0.3
   waypointThreshold: 0.2
+  orePickupPrefab: {fileID: 8690341558576115703, guid: bfeda7d700d011547acb437274d8d13b, type: 3}
+  lootTable:
+  - OreType: 4
+    Amount: 1
+    Probability: 0.5
+  - OreType: 2
+    Amount: 1
+    Probability: 0.3
+  - OreType: 6
+    Amount: 1
+    Probability: 0.2
 --- !u!50 &3984209054035562397
 Rigidbody2D:
   serializedVersion: 4

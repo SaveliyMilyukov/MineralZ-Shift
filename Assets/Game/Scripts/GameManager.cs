@@ -22,6 +22,8 @@ public class GameManager : MonoBehaviour
 
     [Header("Debug")]
     [SerializeField] private bool logGameEvents = true;
+    [SerializeField] private bool enableKillAllKey = false;
+    [SerializeField] private KeyCode killAllKey = KeyCode.K;
 
     public GameState State { get; private set; }
     public int NightsSurvived { get; private set; }
@@ -88,6 +90,14 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         if (State != GameState.Playing) return;
+
+        if (enableKillAllKey && Input.GetKeyDown(killAllKey))
+        {
+            Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+            foreach (var e in enemies) e.TakeDamage(9999);
+            if (logGameEvents)
+                Debug.Log($"[GameManager] DEBUG: killed {enemies.Length} enemies.");
+        }
 
         if (player != null && !player.IsAlive)
             Lose();

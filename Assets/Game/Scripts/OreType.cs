@@ -1,10 +1,10 @@
 public enum OreType
 {
-    None,    // пустая порода (серая)
-    Blue,    // стены
-    Purple,  // пушки
-    Green,   // лекари
-    Red,     // генераторы
-    Yellow,  // ауры
-    Orange   // шахты
+    None,
+    Lapis,      // Blue   — оборона (щиты, стены)
+    Amethyst,   // Pink   — атака (пушки)
+    Malachite,  // Green  — здоровье (регенераторы)
+    Ruby,       // Red    — энергия (генераторы)
+    Sulfur,     // Yellow — аура / улучшения
+    Calcite     // Orange — экономика (шахты, улучшения)
 }
