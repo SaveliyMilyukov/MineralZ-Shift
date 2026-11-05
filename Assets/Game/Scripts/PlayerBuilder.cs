@@ -30,6 +30,12 @@ public class PlayerBuilder : MonoBehaviour
     private SpriteRenderer _ghostRenderer;
     private Camera _camera;
 
+    private List<RadiusCircle> _activeRadii = new List<RadiusCircle>();
+    private RadiusCircle _ghostRadius;
+    private float _currentGhostRadius = 0f;
+    private System.Type _selectedBuildingType;
+    private bool _selectedUsesEnergy;
+
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
@@ -43,11 +49,15 @@ public class PlayerBuilder : MonoBehaviour
         _ghostRenderer = _ghost.AddComponent<SpriteRenderer>();
         _ghostRenderer.sortingOrder = 30;
         _ghost.SetActive(false);
+
+        GameObject radiusObj = new GameObject("GhostRadius");
+        radiusObj.transform.SetParent(_ghost.transform);
+        _ghostRadius = radiusObj.AddComponent<RadiusCircle>();
+        _ghostRadius.Hide();
     }
 
     void Update()
     {
-        // Блокируем управление строительством при открытом UI шахты
         if (MineUI.Instance != null && MineUI.Instance.IsOpen)
         {
             if (CurrentSelection != null) ClearSelection();
@@ -69,6 +79,8 @@ public class PlayerBuilder : MonoBehaviour
     {
         CurrentSelection = null;
         _ghost.SetActive(false);
+        _ghostRadius.Hide();
+        HideAllRadii();
     }
 
     public void SelectBuildingByIndex(int index)
@@ -90,6 +102,69 @@ public class PlayerBuilder : MonoBehaviour
         
         SpriteRenderer prefabSr = entry.Prefab.GetComponentInChildren<SpriteRenderer>();
         if (prefabSr != null) _ghostRenderer.sprite = prefabSr.sprite;
+
+        Building prefabBuilding = entry.Prefab.GetComponent<Building>();
+        _selectedBuildingType = prefabBuilding != null ? prefabBuilding.GetType() : null;
+        _selectedUsesEnergy = prefabBuilding != null && prefabBuilding.MaxEnergy > 0;
+
+        IHasRadius hasRadius = entry.Prefab.GetComponent<IHasRadius>();
+        if (hasRadius != null)
+        {
+            _currentGhostRadius = hasRadius.Radius;
+            _ghostRadius.Show(_currentGhostRadius);
+        }
+        else
+        {
+            _currentGhostRadius = 0f;
+            _ghostRadius.Hide();
+        }
+
+        RefreshActiveRadii();
+    }
+
+    private void RefreshActiveRadii()
+    {
+        HideAllRadii();
+        if (_selectedBuildingType == null) return;
+
+        var allMono = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
+        foreach (var mono in allMono)
+        {
+            if (mono.GetType() == _selectedBuildingType && mono is IHasRadius hasRadius)
+            {
+                RadiusCircle circle = mono.GetComponent<RadiusCircle>();
+                if (circle != null)
+                {
+                    circle.Show(hasRadius.Radius);
+                    _activeRadii.Add(circle);
+                }
+            }
+            else if ((_selectedUsesEnergy || _selectedBuildingType == typeof(Generator)) && mono is Generator gen)
+            {
+                RadiusCircle circle = mono.GetComponent<RadiusCircle>();
+                if (circle != null && !_activeRadii.Contains(circle))
+                {
+                    circle.Show(gen.Radius);
+                    _activeRadii.Add(circle);
+                }
+            }
+        }
+
+        if (_activeRadii.Count > 3)
+        {
+            float alpha = Mathf.Max(0.05f, 0.3f / Mathf.Sqrt(_activeRadii.Count));
+            foreach (var circle in _activeRadii)
+                circle.SetAlpha(alpha);
+        }
+    }
+
+    private void HideAllRadii()
+    {
+        foreach (var circle in _activeRadii)
+        {
+            if (circle != null) circle.Hide();
+        }
+        _activeRadii.Clear();
     }
 
     private Vector2Int GetTargetCell()
@@ -105,6 +180,8 @@ public class PlayerBuilder : MonoBehaviour
         Vector2Int cell = GetTargetCell();
         _ghost.transform.position = MapManager.Instance.GridToWorld(cell);
         _ghostRenderer.color = CanPlaceAt(cell) ? validColor : invalidColor;
+
+        if (_currentGhostRadius > 0f) _ghostRadius.Show(_currentGhostRadius);
     }
 
     public bool CanPlaceAt(Vector2Int cell)
@@ -135,6 +212,8 @@ public class PlayerBuilder : MonoBehaviour
                 b.GridPosition = cell;
                 b.OnPlaced();
             }
+
+            RefreshActiveRadii();
 
             if (!_resources.CanAfford(CurrentSelection.Costs))
                 ClearSelection();

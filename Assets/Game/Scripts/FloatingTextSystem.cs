@@ -6,14 +6,19 @@ public class FloatingTextSystem : MonoBehaviour
     public static FloatingTextSystem Instance { get; private set; }
 
     [Header("Settings")]
-    [SerializeField] private float floatSpeed = 0.8f; // Медленнее
-    [SerializeField] private float lifetime = 0.8f;   // Быстрее исчезает
+    [SerializeField] private float floatSpeed = 0.8f;
+    [SerializeField] private float lifetime = 1f;
     [SerializeField] private float mergeRadius = 1f;
 
     [Header("Visuals")]
     [SerializeField] private Font customFont;
     [SerializeField] private int fontSize = 32;
     [SerializeField] private float characterSize = 0.1f;
+
+    [Header("Zoom Scaling")]
+    [SerializeField] private float referenceZoom = 8f; // При каком размере камеры масштаб = 1
+    [SerializeField] private float minScale = 0.5f;     // Минимальный масштаб (чтобы не был слишком мелким)
+    [SerializeField] private float maxScale = 2.0f;     // Максимальный масштаб (при сильном отдалении)
 
     private class FloatingTextObj
     {
@@ -23,6 +28,7 @@ public class FloatingTextSystem : MonoBehaviour
         public float Timer;
         public int CurrentValue;
         public Color Color;
+        public float MaxRise;
     }
 
     private List<FloatingTextObj> _activeTexts = new List<FloatingTextObj>();
@@ -33,15 +39,15 @@ public class FloatingTextSystem : MonoBehaviour
         Instance = this;
     }
 
-    public static void ShowResourceGain(OreType oreType, int amount, Vector3 position)
+    public static void ShowResourceGain(OreType oreType, int amount, Vector3 position, float maxRiseDistance = 0f)
     {
         if (Instance == null) return;
         Color c = GetColorForOre(oreType);
         string text = $"+{amount}";
-        Instance.ShowText(text, amount, position, c);
+        Instance.ShowText(text, amount, position, c, maxRiseDistance);
     }
 
-    private void ShowText(string text, int amount, Vector3 pos, Color color)
+    private void ShowText(string text, int amount, Vector3 pos, Color color, float maxRiseDistance)
     {
         foreach (var t in _activeTexts)
         {
@@ -85,20 +91,34 @@ public class FloatingTextSystem : MonoBehaviour
             StartPos = pos,
             Timer = lifetime,
             CurrentValue = amount,
-            Color = color
+            Color = color,
+            MaxRise = maxRiseDistance
         });
     }
 
     void Update()
     {
+        float targetScale = 1f;
+        if (Camera.main != null && Camera.main.orthographic)
+        {
+            targetScale = Camera.main.orthographicSize / referenceZoom;
+            targetScale = Mathf.Clamp(targetScale, minScale, maxScale);
+        }
+
         for (int i = _activeTexts.Count - 1; i >= 0; i--)
         {
             var t = _activeTexts[i];
             t.Timer -= Time.deltaTime;
             
-            // Плавно замедляем полет
-            float speedMod = t.Timer / lifetime;
-            t.Obj.transform.position += Vector3.up * floatSpeed * speedMod * Time.deltaTime;
+            t.Obj.transform.localScale = Vector3.one * targetScale;
+
+            bool canMoveUp = t.MaxRise <= 0 || (t.Obj.transform.position.y < t.StartPos.y + t.MaxRise);
+            
+            if (canMoveUp)
+            {
+                float speedMod = t.Timer / lifetime;
+                t.Obj.transform.position += Vector3.up * floatSpeed * speedMod * Time.deltaTime;
+            }
             
             if (t.Timer <= 0f)
             {

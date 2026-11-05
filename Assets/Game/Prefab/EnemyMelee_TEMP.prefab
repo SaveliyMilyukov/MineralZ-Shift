@@ -138,7 +138,7 @@ MonoBehaviour:
   currentHealth: 0
   attackDamage: 1
   attackCooldown: 1
-  attackRange: 1
+  attackRange: 0.75
   repathInterval: 0.3
   waypointThreshold: 0.2
   targetScanInterval: 1

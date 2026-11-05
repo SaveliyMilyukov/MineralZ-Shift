@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -24,6 +25,10 @@ public class MapManager : MonoBehaviour
     [SerializeField] private int veinMinAmount = 50;
     [SerializeField] private int veinMaxAmount = 100;
     [SerializeField] private bool allVeinsInfinite = false;
+
+    [Header("Vein Glow")]
+    [SerializeField] private GameObject veinGlowPrefab;
+    [SerializeField] private float glowAlpha = 0.5f;
 
     [Header("Loot")]
     [SerializeField] private GameObject orePickupPrefab;
@@ -55,6 +60,7 @@ public class MapManager : MonoBehaviour
 
     private TileData[,] _tiles;
     private System.Random _rng;
+    private Dictionary<Vector2Int, VeinGlow> _activeGlows = new Dictionary<Vector2Int, VeinGlow>();
 
     void Awake()
     {
@@ -66,7 +72,6 @@ public class MapManager : MonoBehaviour
 
         if (tilemap == null) { Debug.LogError("MapManager: tilemap missing!"); return; }
 
-        // Отключаем Lock Color у тайла жилы, иначе SetColor не работает
         UnlockColor(tileVein);
 
         if (crackTilemap != null) crackTilemap.ClearAllTiles();
@@ -79,9 +84,7 @@ public class MapManager : MonoBehaviour
     private void UnlockColor(TileBase tileBase)
     {
         if (tileBase is Tile standardTile)
-        {
             standardTile.flags &= ~TileFlags.LockColor;
-        }
     }
 
     private void GenerateMap()
@@ -110,14 +113,6 @@ public class MapManager : MonoBehaviour
             for (int y = cy - clearRadius; y <= cy + clearRadius; y++)
                 if (InBounds(x, y)) _tiles[x, y] = TileData.CreateEmpty();
 
-        int spawnHalfWidth = 2;
-        for (int x = cx - spawnHalfWidth; x <= cx + spawnHalfWidth; x++)
-            for (int y = height - borderThickness - 1; y >= height - borderThickness - 3; y--)
-                if (InBounds(x, y)) _tiles[x, y] = TileData.CreateEmpty();
-
-        for (int y = cy; y < height - borderThickness - 1; y++)
-            if (InBounds(cx, y)) _tiles[cx, y] = TileData.CreateEmpty();
-
         OreType[] ores = { OreType.Lapis, OreType.Amethyst, OreType.Malachite, OreType.Ruby, OreType.Sulfur, OreType.Calcite };
 
         for (int i = 0; i < ores.Length; i++)
@@ -145,8 +140,37 @@ public class MapManager : MonoBehaviour
 
             OreType ore = ores[_rng.Next(ores.Length)];
             int amount = _rng.Next(veinMinAmount, veinMaxAmount + 1);
+            Vector2Int veinPos = new Vector2Int(px, py);
             _tiles[px, py] = TileData.CreateVein(ore, amount, allVeinsInfinite);
+
+            SpawnVeinGlow(veinPos, ore);
             placedVeins++;
+        }
+    }
+
+    private void SpawnVeinGlow(Vector2Int pos, OreType ore)
+    {
+        if (veinGlowPrefab == null) return;
+
+        Vector3 worldPos = GridToWorld(pos);
+        GameObject go = Instantiate(veinGlowPrefab, worldPos, Quaternion.identity, transform);
+        VeinGlow glow = go.GetComponent<VeinGlow>();
+        
+        if (glow != null)
+        {
+            Color c = GetOreColor(ore);
+            c.a = glowAlpha;
+            glow.SetColor(c);
+            _activeGlows[pos] = glow;
+        }
+    }
+
+    private void RemoveVeinGlow(Vector2Int pos)
+    {
+        if (_activeGlows.TryGetValue(pos, out VeinGlow glow))
+        {
+            if (glow != null) Destroy(glow.gameObject);
+            _activeGlows.Remove(pos);
         }
     }
 
@@ -302,13 +326,18 @@ public class MapManager : MonoBehaviour
         {
             tile.OreAmount -= mined;
             _tiles[pos.x, pos.y] = tile;
-            if (tile.OreAmount <= 0) RenderTile(pos);
+            
+            if (tile.OreAmount <= 0)
+            {
+                RenderTile(pos);
+                RemoveVeinGlow(pos);
+            }
         }
 
         if (PlayerResources.Instance != null) PlayerResources.Instance.Add(tile.Ore, mined);
         
         if (FloatingTextSystem.Instance != null) 
-            FloatingTextSystem.ShowResourceGain(tile.Ore, mined, GridToWorld(pos));
+            FloatingTextSystem.ShowResourceGain(tile.Ore, mined, GridToWorld(pos), 0.6f);
 
         OnOreDropped?.Invoke(pos, tile.Ore, mined);
         OnTileChanged?.Invoke(pos, tile);
@@ -318,38 +347,48 @@ public class MapManager : MonoBehaviour
     public void ClearTile(Vector2Int pos)
     {
         if (!InBounds(pos)) return;
+        RemoveVeinGlow(pos);
         _tiles[pos.x, pos.y] = TileData.CreateEmpty();
         RenderTile(pos);
         OnTileChanged?.Invoke(pos, TileData.CreateEmpty());
     }
 
-    public void CarveTunnel(Vector2Int start, Vector2Int end)
+    public void CarveTunnel(Vector2Int start, Vector2Int end, int width = 1)
     {
         int x0 = start.x;
         int y0 = start.y;
         int x1 = end.x;
         int y1 = end.y;
+        int halfWidth = width / 2;
 
+        // 1. Выкапываем стартовую комнату 3х3
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                CarveTileForTunnel(new Vector2Int(start.x + dx, start.y + dy));
+
+        // 2. Копаем вертикальный коридор
         int yStep = (y1 > y0) ? 1 : -1;
         for (int y = y0; y != y1; y += yStep)
-            CarveTileForTunnel(new Vector2Int(x0, y));
+            for (int w = -halfWidth; w <= halfWidth; w++)
+                CarveTileForTunnel(new Vector2Int(x0 + w, y));
 
+        // 3. Копаем горизонтальный коридор
         int xStep = (x1 > x0) ? 1 : -1;
         for (int x = x0; x != x1; x += xStep)
-            CarveTileForTunnel(new Vector2Int(x, y1));
+            for (int w = -halfWidth; w <= halfWidth; w++)
+                CarveTileForTunnel(new Vector2Int(x, y1 + w));
 
-        CarveTileForTunnel(end);
+        // 4. Выкапываем конечную зону
+        for (int dx = -halfWidth; dx <= halfWidth; dx++)
+            for (int dy = -halfWidth; dy <= halfWidth; dy++)
+                CarveTileForTunnel(new Vector2Int(end.x + dx, end.y + dy));
     }
 
     private void CarveTileForTunnel(Vector2Int pos)
     {
         if (!InBounds(pos)) return;
-        
-        if (pos.x < borderThickness || pos.x >= width - borderThickness || 
-            pos.y < borderThickness || pos.y >= height - borderThickness) return;
-        
+        if (pos.x < borderThickness || pos.x >= width - borderThickness || pos.y < borderThickness || pos.y >= height - borderThickness) return;
         if (_tiles[pos.x, pos.y].IsWalkable) return; 
-        
         ClearTile(pos);
     }
 

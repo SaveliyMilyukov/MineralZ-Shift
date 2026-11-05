@@ -47,7 +47,7 @@ public class MineUI : MonoBehaviour
     {
         if (_currentMine == null) return;
 
-        if (levelText != null) levelText.text = $"Уровень шахты: {_currentMine.CurrentLevel}";
+        if (levelText != null) levelText.text = $"Mine Level: {_currentMine.CurrentLevel}";
 
         MineLevelData nextLevel = _currentMine.GetNextLevelData();
 
@@ -56,7 +56,7 @@ public class MineUI : MonoBehaviour
             if (infoText != null) 
             {
                 var maxLevel = _currentMine.Levels[_currentMine.CurrentLevel - 1];
-                infoText.text = $"Добывает: {_currentMine.AssignedOre} ({maxLevel.ProductionAmount} шт. за ночь)\n(Максимум)";
+                infoText.text = $"Produces: {_currentMine.AssignedOre} ({maxLevel.ProductionAmount} per night)\n(Maximum)";
             }
             if (costText != null) costText.text = "";
             
@@ -68,8 +68,8 @@ public class MineUI : MonoBehaviour
 
         if (_currentMine.CurrentLevel == 0)
         {
-            if (infoText != null) infoText.text = "Выберите ресурс для добычи:";
-            if (costText != null) costText.text = $"Стоимость 1 ур: {nextLevel.RequiredOreAmount} Ресурса и {nextLevel.RequiredCalciteAmount} Кальцита";
+            if (infoText != null) infoText.text = "Select resource to mine:";
+            if (costText != null) costText.text = $"Level 1 Cost: {nextLevel.RequiredOreAmount} Resource and {nextLevel.RequiredCalciteAmount} Calcite";
             
             if (upgradeButton != null) upgradeButton.gameObject.SetActive(false); 
             
@@ -78,19 +78,15 @@ public class MineUI : MonoBehaviour
         else
         {
             var prevLevel = _currentMine.Levels[_currentMine.CurrentLevel - 1];
-            if (infoText != null) infoText.text = $"Добывает: {_currentMine.AssignedOre} ({prevLevel.ProductionAmount} шт. за ночь)";
+            if (infoText != null) infoText.text = $"Produces: {_currentMine.AssignedOre} ({prevLevel.ProductionAmount} per night)";
             
-            if (costText != null) costText.text = $"Стоимость: {nextLevel.RequiredOreAmount} {_currentMine.AssignedOre} и {nextLevel.RequiredCalciteAmount} Кальцита";
+            if (costText != null) costText.text = $"Cost: {nextLevel.RequiredOreAmount} {_currentMine.AssignedOre} and {nextLevel.RequiredCalciteAmount} Calcite";
             
             if (upgradeButton != null) upgradeButton.gameObject.SetActive(true);
 
             foreach (var btn in oreChoiceButtons) if (btn != null) btn.gameObject.SetActive(false);
         }
     }
-
-    // ==========================================
-    // МЕТОДЫ ДЛЯ КНОПОК (без аргументов)
-    // ==========================================
 
     public void SelectLapis()     => TrySelectOre(OreType.Lapis);
     public void SelectAmethyst()  => TrySelectOre(OreType.Amethyst);
@@ -109,7 +105,7 @@ public class MineUI : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"[MineUI] Не хватает ресурсов для улучшения на {chosenOre}!");
+            Debug.LogWarning($"[MineUI] Not enough resources to upgrade to {chosenOre}!");
         }
     }
 
@@ -122,7 +118,7 @@ public class MineUI : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("[MineUI] Не хватает ресурсов для улучшения!");
+            Debug.LogWarning("[MineUI] Not enough resources to upgrade!");
         }
     }
 }

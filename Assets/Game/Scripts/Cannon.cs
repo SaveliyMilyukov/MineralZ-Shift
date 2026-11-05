@@ -2,7 +2,7 @@ using UnityEngine;
 
 public enum AttackType { HitScan, Projectile }
 
-public class Cannon : Building
+public class Cannon : Building, IHasRadius
 {
     [Header("Combat")]
     [SerializeField] protected float range = 5f;
@@ -15,6 +15,9 @@ public class Cannon : Building
     [SerializeField] protected Projectile projectilePrefab;
 
     protected float _fireTimer;
+
+    // Реализация интерфейса IHasRadius
+    public float Radius => range;
 
     protected override void Update()
     {

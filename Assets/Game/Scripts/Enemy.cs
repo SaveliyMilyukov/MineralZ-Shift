@@ -35,6 +35,8 @@ public class Enemy : MonoBehaviour, IDamageable
 
     public bool IsAlive => currentHealth > 0;
     public Transform Target => target;
+    public int MaxHealth => maxHealth;
+    public int CurrentHealth => currentHealth;
 
     public Vector2Int GridPosition
     {
@@ -148,7 +150,6 @@ public class Enemy : MonoBehaviour, IDamageable
             return;
         }
 
-        // Если на клетке стоит здание, проверяем, блокирует ли оно путь (например, открытые ворота не блокируют)
         if (BuildingManager.Instance != null)
         {
             Building b = BuildingManager.Instance.GetBuilding(nextCell);
@@ -197,6 +198,12 @@ public class Enemy : MonoBehaviour, IDamageable
         if (b != null) b.TakeDamage(attackDamage);
     }
 
+    protected virtual void AttackPlayer()
+    {
+        if (targetDamageable != null && targetDamageable.IsAlive)
+            targetDamageable.TakeDamage(attackDamage);
+    }
+
     public virtual void TakeDamage(int amount)
     {
         if (!IsAlive) return;
@@ -213,5 +220,10 @@ public class Enemy : MonoBehaviour, IDamageable
 
     protected virtual void DropLoot() { }
 
-    protected virtual void TryAttack() { }
+    protected virtual void TryAttack()
+    {
+        if (attackTimer > 0f) return;
+        attackTimer = attackCooldown;
+        AttackPlayer();
+    }
 }

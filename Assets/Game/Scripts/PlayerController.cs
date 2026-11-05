@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private int digMouseButton = 0;
     [SerializeField] private float digCooldown = 0.25f;
     [SerializeField] private float digRadius = 2.5f;
+    [SerializeField] private KeyCode sprintKey = KeyCode.LeftShift;
 
     [Header("Line Renderer Visuals")]
     [SerializeField] private LineRenderer rayLine; 
@@ -30,10 +31,10 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // Блокировка ввода, если открыт UI шахты
         if (MineUI.Instance != null && MineUI.Instance.IsOpen)
         {
             _character.SetMoveInput(Vector2.zero);
+            _character.SetSprint(false);
             if (digHighlight != null) digHighlight.enabled = false;
             if (rayLine != null) rayLine.enabled = false;
             return;
@@ -50,7 +51,9 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))  y -= 1f;
         if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) x += 1f;
         if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))  x -= 1f;
+        
         _character.SetMoveInput(new Vector2(x, y));
+        _character.SetSprint(Input.GetKey(sprintKey));
     }
 
     private void HandleActionInput()
@@ -69,7 +72,6 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // Проверка прямого наведения мыши на здание (для открытия UI шахты)
         if (Input.GetMouseButtonDown(0))
         {
             Collider2D col = Physics2D.OverlapPoint(mouseWorld);
@@ -79,7 +81,7 @@ public class PlayerController : MonoBehaviour
                 if (mine != null)
                 {
                     if (MineUI.Instance != null) MineUI.Instance.OpenPanel(mine);
-                    return; // Прерываем, чтобы не копать
+                    return; 
                 }
             }
         }
@@ -87,7 +89,6 @@ public class PlayerController : MonoBehaviour
         Vector2Int hitCell = UpdateRayAndGetHitCell(mouseWorld);
         UpdateHighlight(hitCell);
 
-        // Взаимодействие с воротами (ПКМ)
         if (Input.GetMouseButtonDown(1) && hitCell.x != -999)
         {
             Building b = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuilding(hitCell) : null;
@@ -98,7 +99,6 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        // Копание (ЛКМ)
         bool digHeld = Input.GetMouseButton(digMouseButton);
         if (Input.GetMouseButtonDown(digMouseButton)) _digTimer = 0f;
 

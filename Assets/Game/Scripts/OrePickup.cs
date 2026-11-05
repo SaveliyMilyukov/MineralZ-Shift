@@ -46,6 +46,7 @@ public class OrePickup : MonoBehaviour
     private bool _collected;
     private bool _magnetizing;
     private float _spinSign = 1f;
+    private float _actualMagnetRange;
 
     public OreType OreType => oreType;
     public int Amount => amount;
@@ -68,13 +69,15 @@ public class OrePickup : MonoBehaviour
 
         if (spriteRenderer != null) _baseColor = spriteRenderer.color;
 
+        _actualMagnetRange = magnetRange;
         ApplyTint();
     }
 
-    public void Setup(OreType type, int count)
+    public void Setup(OreType type, int count, float magnetMultiplier = 1f)
     {
         oreType = type;
         amount = Mathf.Max(1, count);
+        _actualMagnetRange = magnetRange * magnetMultiplier;
         ApplyTint();
     }
 
@@ -150,7 +153,7 @@ public class OrePickup : MonoBehaviour
             return;
         }
 
-        if (dist >= magnetRange) return;
+        if (dist >= _actualMagnetRange) return;
 
         if (!_magnetizing)
         {
@@ -161,7 +164,7 @@ public class OrePickup : MonoBehaviour
         Vector2 direct = toPlayer / dist;
         Vector2 perpendicular = new Vector2(-direct.y, direct.x) * _spinSign;
 
-        float arcFactor = Mathf.Clamp01(dist / magnetRange) * arcStrength;
+        float arcFactor = Mathf.Clamp01(dist / _actualMagnetRange) * arcStrength;
         Vector2 moveDir = (direct + perpendicular * arcFactor).normalized;
 
         _rb.position += moveDir * magnetSpeed * Time.deltaTime;
@@ -188,7 +191,6 @@ public class OrePickup : MonoBehaviour
         _collected = true;
         PlayerResources.Instance.Add(oreType, amount);
         
-        // Вызов всплывающего текста
         if (FloatingTextSystem.Instance != null)
             FloatingTextSystem.ShowResourceGain(oreType, amount, transform.position);
 

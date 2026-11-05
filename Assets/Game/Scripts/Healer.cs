@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Healer : Building
+public class Healer : Building, IHasRadius
 {
     [Header("Healing")]
     [SerializeField] private float healAmount = 10f;
@@ -9,6 +9,9 @@ public class Healer : Building
     [SerializeField] private float energyCostPerHeal = 5f;
     [SerializeField] private int maxTargets = 3;
     [SerializeField] private float healRange = 5f;
+
+    // Реализация интерфейса IHasRadius
+    public float Radius => healRange;
 
     private float _healTimer;
 
@@ -47,7 +50,8 @@ public class Healer : Building
 
         if (targets.Count == 0) return false;
 
-        targets.Sort((a, b) => a.CurrentHealth.CompareTo(b.CurrentHealth)); // Лечим сначала самых раненых
+        // Сортируем, чтобы лечить сначала самых раненых
+        targets.Sort((a, b) => a.CurrentHealth.CompareTo(b.CurrentHealth)); 
         
         int count = Mathf.Min(targets.Count, maxTargets);
         for (int i = 0; i < count; i++)

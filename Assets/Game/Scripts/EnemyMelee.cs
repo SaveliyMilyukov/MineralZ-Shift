@@ -32,7 +32,10 @@ public class EnemyMelee : Enemy
             GameObject go = Instantiate(orePickupPrefab, transform.position, Quaternion.identity);
             OrePickup pickup = go.GetComponent<OrePickup>();
             if (pickup != null)
-                pickup.Setup(entry.OreType, entry.Amount);
+            {
+                // Передаем множитель магнита = 2f
+                pickup.Setup(entry.OreType, entry.Amount, 2f);
+            }
         }
     }
 }

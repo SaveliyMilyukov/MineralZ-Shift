@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1841084635498953077}
   - component: {fileID: 5233199354398702421}
-  - component: {fileID: 8253597567190607863}
   - component: {fileID: 1017342000990674759}
+  - component: {fileID: 8253597567190607863}
   m_Layer: 0
   m_Name: Mine
   m_TagString: Untagged
@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 146229675104325557}
+  - {fileID: 8083602690820603579}
   - {fileID: 9222803369458144486}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -52,7 +53,7 @@ MonoBehaviour:
   currentHealth: 0
   maxShield: 0
   currentShield: 0
-  maxEnergy: 100
+  maxEnergy: 0
   currentEnergy: 0
   canRegen: 1
   healthRegenRate: 1
@@ -60,25 +61,41 @@ MonoBehaviour:
   Levels:
   - RequiredOreAmount: 10
     RequiredCalciteAmount: 10
-    ProductionAmount: 8
+    ProductionAmount: 18
   - RequiredOreAmount: 20
     RequiredCalciteAmount: 20
-    ProductionAmount: 16
+    ProductionAmount: 36
   - RequiredOreAmount: 40
     RequiredCalciteAmount: 40
-    ProductionAmount: 36
+    ProductionAmount: 72
   - RequiredOreAmount: 80
     RequiredCalciteAmount: 80
-    ProductionAmount: 72
+    ProductionAmount: 144
   - RequiredOreAmount: 128
     RequiredCalciteAmount: 128
-    ProductionAmount: 120
+    ProductionAmount: 224
   - RequiredOreAmount: 256
     RequiredCalciteAmount: 256
-    ProductionAmount: 240
+    ProductionAmount: 448
   - RequiredOreAmount: 512
     RequiredCalciteAmount: 512
-    ProductionAmount: 496
+    ProductionAmount: 896
+  oreIconRenderer: {fileID: 3541045359601746968}
+  oreSprites: []
+--- !u!114 &1017342000990674759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5379202635984940131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48caf55337648104d97c509027122170, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statusBar: {fileID: 5108290108815131543}
+  alwaysShow: 0
 --- !u!61 &8253597567190607863
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -124,20 +141,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1017342000990674759
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5379202635984940131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48caf55337648104d97c509027122170, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statusBar: {fileID: 5108290108815131543}
-  alwaysShow: 0
 --- !u!1 &5727664701776653402
 GameObject:
   m_ObjectHideFlags: 0
@@ -222,6 +225,90 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &8797791618366746071
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8083602690820603579}
+  - component: {fileID: 3541045359601746968}
+  m_Layer: 0
+  m_Name: ResIcon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8083602690820603579
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8797791618366746071}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1841084635498953077}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &3541045359601746968
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8797791618366746071}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 6
+  m_Sprite: {fileID: 7482667652216324306, guid: 6c25eaab0a4364b4089b1258b03c0bbb, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1001 &6158439454159280754
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -236,7 +323,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3065498628551216788, guid: 62e78a509bf38164ca4e859b24268b71, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3065498628551216788, guid: 62e78a509bf38164ca4e859b24268b71, type: 3}
       propertyPath: m_LocalPosition.z

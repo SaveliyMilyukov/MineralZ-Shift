@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Generator : Building
+public class Generator : Building, IHasRadius
 {
     [Header("Generation")]
     [SerializeField] private float energyProductionRate = 5f; // Энергии в секунду
@@ -12,6 +12,9 @@ public class Generator : Building
     [SerializeField] private float distributeAmountPerTarget = 20f;
     [SerializeField] private int maxTargets = 3;
     [SerializeField] private float distributeRange = 8f;
+
+    // Реализация интерфейса IHasRadius для отображения круга при строительстве
+    public float Radius => distributeRange;
 
     private float _currentStoredEnergy;
     private float _distributeTimer;
@@ -48,6 +51,7 @@ public class Generator : Building
             }
         }
 
+        // Сортируем по расстоянию (сначала ближайшие)
         targets.Sort((a, b) => Vector2.Distance(transform.position, a.transform.position).CompareTo(Vector2.Distance(transform.position, b.transform.position)));
 
         int count = Mathf.Min(targets.Count, maxTargets);

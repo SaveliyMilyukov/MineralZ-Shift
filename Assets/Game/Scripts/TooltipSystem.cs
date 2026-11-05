@@ -49,7 +49,6 @@ public class TooltipSystem : MonoBehaviour
         {
             if (string.IsNullOrEmpty(tag.Tag)) continue;
             
-            // Конвертируем Unity Color в HEX (без альфа-канала)
             string hex = ColorUtility.ToHtmlStringRGB(tag.Color);
             _colorLookup[tag.Tag] = hex;
         }
@@ -69,7 +68,8 @@ public class TooltipSystem : MonoBehaviour
         Instance.tooltipPanel.SetActive(false);
     }
 
-    private string ParseTags(string rawText)
+    // СДЕЛАНО ПУБЛИЧНЫМ (для IncomeUI)
+    public string ParseTags(string rawText)
     {
         if (string.IsNullOrEmpty(rawText) || _colorLookup == null) return rawText;
 
@@ -100,15 +100,12 @@ public class TooltipSystem : MonoBehaviour
         float tooltipH = tooltipPanel.GetComponent<RectTransform>().rect.height;
         Vector2 canvasSize = canvasRect.rect.size;
 
-        // Ограничение по правому краю
         if (localPoint.x + tooltipW > canvasSize.x / 2f)
             localPoint.x -= (tooltipW + offset.x * 2);
 
-        // Ограничение по нижнему краю
         if (localPoint.y - tooltipH < -canvasSize.y / 2f)
             localPoint.y += (tooltipH + offset.y * 2);
 
-        // Ограничение по левому и верхнему краям
         localPoint.x = Mathf.Max(localPoint.x, -canvasSize.x / 2f);
         localPoint.y = Mathf.Min(localPoint.y, canvasSize.y / 2f);
 

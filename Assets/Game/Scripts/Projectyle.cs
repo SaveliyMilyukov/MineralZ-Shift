@@ -7,20 +7,18 @@ public class Projectile : MonoBehaviour
 
     private Transform _target;
     private int _damage;
+    private GameObject _owner;
 
-    public void Setup(Transform target, int damage)
+    public void Setup(Transform target, int damage, GameObject owner = null)
     {
         _target = target;
         _damage = damage;
+        _owner = owner;
     }
 
     void Update()
     {
-        if (_target == null)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        if (_target == null) { Destroy(gameObject); return; }
 
         Vector3 dir = _target.position - transform.position;
         float dist = dir.magnitude;
@@ -29,7 +27,6 @@ public class Projectile : MonoBehaviour
         {
             var damageable = _target.GetComponent<IDamageable>();
             if (damageable != null) damageable.TakeDamage(_damage);
-            
             Destroy(gameObject);
             return;
         }

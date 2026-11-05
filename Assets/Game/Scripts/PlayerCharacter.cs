@@ -6,18 +6,28 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float sprintMultiplier = 1.5f;
+
+    [Header("Stamina")]
+    [SerializeField] private float maxStamina = 5f;
+    [SerializeField] private float staminaDrainRate = 1.5f;
+    [SerializeField] private float staminaRegenRate = 1f;
+    [SerializeField] private float staminaRegenDelay = 0.5f; // Задержка перед началом восстановления
 
     [Header("Health")]
     [SerializeField] private int maxHealth = 10;
 
     [Header("Dig")]
     [SerializeField] private int digDamage = 1;
-    [SerializeField] private float digRadius = 2.5f; // Радиус копания в юнитах
+    [SerializeField] private float digRadius = 2.5f;
     [SerializeField] private int mineAmountPerHit = 1;
 
     public int CurrentHealth { get; private set; }
     public int MaxHealth => maxHealth;
     public bool IsAlive => CurrentHealth > 0;
+
+    public float CurrentStamina { get; private set; }
+    public float MaxStamina => maxStamina;
 
     public Vector2Int GridPosition
     {
@@ -29,12 +39,16 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     }
 
     private Vector2 _moveInput;
+    private bool _wantsToSprint;
+    private bool _isSprinting;
+    private float _regenTimer;
     private Rigidbody2D _rb;
 
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         CurrentHealth = maxHealth;
+        CurrentStamina = maxStamina;
     }
 
     void Start()
@@ -62,10 +76,46 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
         if (_moveInput.sqrMagnitude > 1f) _moveInput.Normalize();
     }
 
+    public void SetSprint(bool sprint)
+    {
+        _wantsToSprint = sprint;
+    }
+
     void FixedUpdate()
     {
         if (!IsAlive) { _rb.velocity = Vector2.zero; return; }
-        _rb.velocity = _moveInput * moveSpeed;
+
+        bool isMoving = _moveInput.sqrMagnitude > 0.01f;
+        
+        // Логика выносливости
+        if (_wantsToSprint && isMoving && CurrentStamina > 0)
+        {
+            _isSprinting = true;
+            CurrentStamina -= staminaDrainRate * Time.fixedDeltaTime;
+            _regenTimer = staminaRegenDelay;
+            
+            if (CurrentStamina <= 0)
+            {
+                CurrentStamina = 0;
+                _isSprinting = false;
+            }
+        }
+        else
+        {
+            _isSprinting = false;
+            
+            if (_regenTimer > 0)
+            {
+                _regenTimer -= Time.fixedDeltaTime;
+            }
+            else
+            {
+                CurrentStamina = Mathf.Min(CurrentStamina + staminaRegenRate * Time.fixedDeltaTime, maxStamina);
+            }
+        }
+
+        float currentSpeed = moveSpeed * (_isSprinting ? sprintMultiplier : 1f);
+        _rb.velocity = _moveInput * currentSpeed;
     }
 
     public bool TryDigAt(Vector2Int target)

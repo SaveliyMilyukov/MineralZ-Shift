@@ -34,13 +34,20 @@ public class CameraFollow : MonoBehaviour
             PlayerCharacter p = FindFirstObjectByType<PlayerCharacter>();
             if (p != null) target = p.transform;
         }
+
+        // Мгновенный центринг при старте
+        if (target != null)
+        {
+            Vector3 startPos = target.position;
+            startPos.z = transform.position.z;
+            transform.position = startPos;
+        }
     }
 
     void LateUpdate()
     {
         if (target == null || _camera == null) return;
 
-        // 1. Обработка ввода зума
         float scroll = Input.mouseScrollDelta.y;
         if (Mathf.Abs(scroll) > 0.01f)
         {
@@ -48,10 +55,8 @@ public class CameraFollow : MonoBehaviour
             _targetZoom = Mathf.Clamp(_targetZoom, minZoom, maxZoom);
         }
 
-        // 2. Плавное применение зума
         _camera.orthographicSize = Mathf.Lerp(_camera.orthographicSize, _targetZoom, zoomSmooth * Time.deltaTime);
 
-        // 3. Следование за игроком с оффсетом на курсор
         Vector3 cursorWorld = _camera.ScreenToWorldPoint(Input.mousePosition);
         cursorWorld.z = 0f;
 

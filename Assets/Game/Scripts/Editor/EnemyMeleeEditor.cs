@@ -41,10 +41,8 @@ public class EnemyMeleeEditor : Editor
             // Количество
             EditorGUILayout.PropertyField(amountProp, GUIContent.none, GUILayout.Width(40));
 
-            // Вероятность в процентах
-            int percent = Mathf.RoundToInt(probProp.floatValue * 100f);
-            percent = EditorGUILayout.IntSlider(percent, 0, 100, GUILayout.Width(130));
-            probProp.floatValue = percent / 100f;
+            // Вероятность (ввод вручную)
+            EditorGUILayout.PropertyField(probProp, GUIContent.none);
 
             // Кнопка удаления
             if (GUILayout.Button("-", GUILayout.Width(24)))
@@ -54,7 +52,9 @@ public class EnemyMeleeEditor : Editor
             }
 
             EditorGUILayout.EndHorizontal();
-            totalChance += probProp.floatValue;
+            
+            if (probProp.floatValue > 0)
+                totalChance += probProp.floatValue;
         }
 
         EditorGUILayout.BeginHorizontal();
@@ -63,7 +63,7 @@ public class EnemyMeleeEditor : Editor
         {
             lootTableProp.InsertArrayElementAtIndex(lootTableProp.arraySize);
             SerializedProperty newEntry = lootTableProp.GetArrayElementAtIndex(lootTableProp.arraySize - 1);
-            newEntry.FindPropertyRelative("OreType").enumValueIndex = 0; // None
+            newEntry.FindPropertyRelative("OreType").enumValueIndex = 1; // По умолчанию Lapis
             newEntry.FindPropertyRelative("Amount").intValue = 1;
             newEntry.FindPropertyRelative("Probability").floatValue = 0.5f;
         }
