@@ -12,7 +12,7 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     [SerializeField] private float maxStamina = 5f;
     [SerializeField] private float staminaDrainRate = 1.5f;
     [SerializeField] private float staminaRegenRate = 1f;
-    [SerializeField] private float staminaRegenDelay = 0.5f; // Задержка перед началом восстановления
+    [SerializeField] private float staminaRegenDelay = 0.5f;
 
     [Header("Health")]
     [SerializeField] private int maxHealth = 10;
@@ -22,10 +22,15 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     [SerializeField] private float digRadius = 2.5f;
     [SerializeField] private int mineAmountPerHit = 1;
 
+    [Header("Visuals (Flip)")]
+    [Tooltip("Ссылка на SpriteRenderer. Если пусто, найдет в детях.")]
+    [SerializeField] private SpriteRenderer visualRenderer;
+    [Tooltip("Если галочка стоит, значит исходный спрайт нарисован смотрящим ВПРАВО.")]
+    [SerializeField] private bool spriteFacesRight = true;
+
     public int CurrentHealth { get; private set; }
     public int MaxHealth => maxHealth;
     public bool IsAlive => CurrentHealth > 0;
-
     public float CurrentStamina { get; private set; }
     public float MaxStamina => maxStamina;
 
@@ -49,6 +54,9 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
         _rb = GetComponent<Rigidbody2D>();
         CurrentHealth = maxHealth;
         CurrentStamina = maxStamina;
+
+        if (visualRenderer == null)
+            visualRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
     void Start()
@@ -74,6 +82,15 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     {
         _moveInput = input;
         if (_moveInput.sqrMagnitude > 1f) _moveInput.Normalize();
+
+        // Флип спрайта
+        if (visualRenderer != null && Mathf.Abs(input.x) > 0.01f)
+        {
+            if (input.x > 0) 
+                visualRenderer.flipX = !spriteFacesRight; // Идем вправо
+            else 
+                visualRenderer.flipX = spriteFacesRight;  // Идем влево
+        }
     }
 
     public void SetSprint(bool sprint)
@@ -87,31 +104,19 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
 
         bool isMoving = _moveInput.sqrMagnitude > 0.01f;
         
-        // Логика выносливости
         if (_wantsToSprint && isMoving && CurrentStamina > 0)
         {
             _isSprinting = true;
             CurrentStamina -= staminaDrainRate * Time.fixedDeltaTime;
             _regenTimer = staminaRegenDelay;
             
-            if (CurrentStamina <= 0)
-            {
-                CurrentStamina = 0;
-                _isSprinting = false;
-            }
+            if (CurrentStamina <= 0) { CurrentStamina = 0; _isSprinting = false; }
         }
         else
         {
             _isSprinting = false;
-            
-            if (_regenTimer > 0)
-            {
-                _regenTimer -= Time.fixedDeltaTime;
-            }
-            else
-            {
-                CurrentStamina = Mathf.Min(CurrentStamina + staminaRegenRate * Time.fixedDeltaTime, maxStamina);
-            }
+            if (_regenTimer > 0) _regenTimer -= Time.fixedDeltaTime;
+            else CurrentStamina = Mathf.Min(CurrentStamina + staminaRegenRate * Time.fixedDeltaTime, maxStamina);
         }
 
         float currentSpeed = moveSpeed * (_isSprinting ? sprintMultiplier : 1f);

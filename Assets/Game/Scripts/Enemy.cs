@@ -4,7 +4,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(CircleCollider2D))]
-public class Enemy : MonoBehaviour, IDamageable
+public class Enemy : MonoBehaviour, IDamageable, IPoolable
 {
     [Header("Stats")]
     [SerializeField] protected float moveSpeed = 2.5f;
@@ -17,7 +17,14 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] protected float waypointThreshold = 0.2f;
     [SerializeField] protected float targetScanInterval = 1f;
 
+    [Header("Visuals")]
+    [SerializeField] protected SpriteRenderer visualRenderer;
+    [SerializeField] protected bool spriteFacesRight = true;
+
     public event Action<Enemy> OnDeath;
+
+    protected float speedMultiplier = 1f; // НОВОЕ: Для замедления
+    protected float slowTimer = 0f;
 
     protected Transform target;
     protected IDamageable targetDamageable;
@@ -50,11 +57,9 @@ public class Enemy : MonoBehaviour, IDamageable
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        
+        if (visualRenderer == null) visualRenderer = GetComponentInChildren<SpriteRenderer>();
         _statusBar = GetComponentInChildren<WorldStatusBar>();
-        if (_statusBar == null)
-            _statusBar = gameObject.AddComponent<WorldStatusBar>();
-        
+        if (_statusBar == null) _statusBar = gameObject.AddComponent<WorldStatusBar>();
         _statusBar.Initialize();
     }
 
@@ -64,10 +69,34 @@ public class Enemy : MonoBehaviour, IDamageable
         this.targetDamageable = defaultTarget != null ? defaultTarget.GetComponent<IDamageable>() : null;
         currentHealth = maxHealth;
 
-        if (pathfinding == null && MapManager.Instance != null)
-            pathfinding = new Pathfinding(MapManager.Instance);
-
+        if (pathfinding == null && MapManager.Instance != null) pathfinding = new Pathfinding(MapManager.Instance);
         FindClosestTarget();
+    }
+
+    public virtual void OnSpawn()
+    {
+        currentHealth = maxHealth;
+        target = null;
+        OnDeath = null;
+        currentPath = null;
+        attackTimer = 0f;
+        repathTimer = 0f;
+        targetScanTimer = 0f;
+        speedMultiplier = 1f;
+        slowTimer = 0f;
+        moveInput = Vector2.zero;
+        rb.velocity = Vector2.zero;
+    }
+
+    public virtual void OnDespawn() => OnDeath = null;
+
+    // НОВЫЙ МЕТОД: Замедление
+    public void ApplySlow(float multiplier, float duration)
+    {
+        if (speedMultiplier > multiplier || slowTimer <= 0)
+            speedMultiplier = multiplier;
+        
+        slowTimer = Mathf.Max(slowTimer, duration);
     }
 
     protected virtual void Update()
@@ -76,6 +105,13 @@ public class Enemy : MonoBehaviour, IDamageable
         if (MapManager.Instance == null) { moveInput = Vector2.zero; return; }
 
         _statusBar?.UpdateBars(currentHealth, maxHealth, 0, 0, 0, 0);
+
+        // Таймер замедления
+        if (slowTimer > 0)
+        {
+            slowTimer -= Time.deltaTime;
+            if (slowTimer <= 0) speedMultiplier = 1f;
+        }
 
         attackTimer -= Time.deltaTime;
         repathTimer -= Time.deltaTime;
@@ -134,7 +170,16 @@ public class Enemy : MonoBehaviour, IDamageable
     protected virtual void FixedUpdate()
     {
         if (!IsAlive) return;
-        rb.MovePosition(rb.position + moveInput * moveSpeed * Time.fixedDeltaTime);
+
+        if (visualRenderer != null && Mathf.Abs(moveInput.x) > 0.01f)
+        {
+            if (moveInput.x > 0) visualRenderer.flipX = !spriteFacesRight;
+            else visualRenderer.flipX = spriteFacesRight;
+        }
+
+        // Применяем скорость с учетом множителя
+        float currentSpeed = moveSpeed * speedMultiplier;
+        rb.MovePosition(rb.position + moveInput * currentSpeed * Time.fixedDeltaTime);
     }
 
     protected virtual void FollowPath()
@@ -144,11 +189,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
         Vector2Int nextCell = currentPath[pathIndex];
 
-        if (MapManager.Instance.IsSolid(nextCell))
-        {
-            moveInput = Vector2.zero;
-            return;
-        }
+        if (MapManager.Instance.IsSolid(nextCell)) { moveInput = Vector2.zero; return; }
 
         if (BuildingManager.Instance != null)
         {
@@ -165,13 +206,7 @@ public class Enemy : MonoBehaviour, IDamageable
         Vector2 dir = nextWorld - transform.position;
         float mag = dir.magnitude;
 
-        if (mag <= waypointThreshold)
-        {
-            pathIndex++;
-            moveInput = Vector2.zero;
-            return;
-        }
-
+        if (mag <= waypointThreshold) { pathIndex++; moveInput = Vector2.zero; return; }
         moveInput = dir / mag;
     }
 
@@ -193,15 +228,13 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         if (attackTimer > 0f) return;
         attackTimer = attackCooldown;
-        
         Building b = BuildingManager.Instance.GetBuilding(pos);
         if (b != null) b.TakeDamage(attackDamage);
     }
 
     protected virtual void AttackPlayer()
     {
-        if (targetDamageable != null && targetDamageable.IsAlive)
-            targetDamageable.TakeDamage(attackDamage);
+        if (targetDamageable != null && targetDamageable.IsAlive) targetDamageable.TakeDamage(attackDamage);
     }
 
     public virtual void TakeDamage(int amount)
@@ -215,7 +248,8 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         DropLoot();
         OnDeath?.Invoke(this);
-        Destroy(gameObject);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyDeath();
+        PoolManager.Instance.Despawn(gameObject);
     }
 
     protected virtual void DropLoot() { }

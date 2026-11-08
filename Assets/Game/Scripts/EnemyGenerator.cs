@@ -74,14 +74,11 @@ public class EnemyGenerator : MonoBehaviour
             int ry = UnityEngine.Random.Range(edgePadding, height - edgePadding);
             Vector2Int cell = new Vector2Int(rx, ry);
 
-            // Проверяем, что это не неразрушимая рамка карты
             TileData tile = MapManager.Instance.GetTile(cell);
             if (tile.MaxHealth == int.MaxValue) continue;
 
-            // Проверяем дистанцию от базы
             if (Vector2.Distance(cell, targetCell) < minDistanceFromBase) continue;
 
-            // Проверяем, что точка не слишком близко к другой точке спавна
             Vector3 worldPos = MapManager.Instance.GridToWorld(cell);
             bool tooClose = false;
             foreach (var sp in _activeSpawnPoints)
@@ -94,11 +91,9 @@ public class EnemyGenerator : MonoBehaviour
             }
             if (tooClose) continue;
 
-            // Прорубаем туннель (даже если там камень)
             int chosenWidth = UnityEngine.Random.Range(minTunnelWidth, maxTunnelWidth + 1);
             MapManager.Instance.CarveTunnel(cell, targetCell, chosenWidth);
 
-            // Создаем точку спавна
             GameObject go = Instantiate(spawnPointPrefab, worldPos, Quaternion.identity, transform);
             EnemySpawnPoint point = go.GetComponent<EnemySpawnPoint>();
             if (point != null) 
@@ -144,7 +139,9 @@ public class EnemyGenerator : MonoBehaviour
         if (_activeSpawnPoints.Count > 0)
             spawnPos = _activeSpawnPoints[UnityEngine.Random.Range(0, _activeSpawnPoints.Count)].transform.position;
 
-        GameObject go = Instantiate(prefab, spawnPos, Quaternion.identity, transform);
+        GameObject go = PoolManager.Instance.Spawn(prefab, spawnPos, Quaternion.identity);
+        go.transform.SetParent(transform); // Для чистоты в Hierarchy, хотя пул сам это делает
+        
         Enemy enemy = go.GetComponent<Enemy>();
         
         if (enemy != null)
@@ -168,7 +165,10 @@ public class EnemyGenerator : MonoBehaviour
     {
         if (_spawnRoutine != null) StopCoroutine(_spawnRoutine);
         for (int i = _aliveEnemies.Count - 1; i >= 0; i--)
-            if (_aliveEnemies[i] != null) Destroy(_aliveEnemies[i].gameObject);
+        {
+            if (_aliveEnemies[i] != null) 
+                PoolManager.Instance.Despawn(_aliveEnemies[i].gameObject);
+        }
         _aliveEnemies.Clear();
     }
 }

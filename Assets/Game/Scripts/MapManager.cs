@@ -3,6 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+[Serializable]
+public struct OreMultiplier
+{
+    public OreType Ore;
+    public float DropMultiplier;
+    public float VeinAmountMultiplier;
+}
+
 public class MapManager : MonoBehaviour
 {
     public static MapManager Instance { get; private set; }
@@ -19,6 +27,9 @@ public class MapManager : MonoBehaviour
     [SerializeField] private int oreRockHP = 4;
     [SerializeField] private int oreRockMinDrop = 3;
     [SerializeField] private int oreRockMaxDrop = 6;
+
+    [Header("Ore Multipliers")]
+    [SerializeField] private List<OreMultiplier> oreMultipliers = new List<OreMultiplier>();
 
     [Header("Ore Veins")]
     [SerializeField] private int veinCount = 2;
@@ -139,13 +150,30 @@ public class MapManager : MonoBehaviour
             if (Mathf.Abs(px - cx) <= clearRadius + 1 && Mathf.Abs(py - cy) <= clearRadius + 1) continue;
 
             OreType ore = ores[_rng.Next(ores.Length)];
-            int amount = _rng.Next(veinMinAmount, veinMaxAmount + 1);
+            int baseAmount = _rng.Next(veinMinAmount, veinMaxAmount + 1);
+            float mult = GetVeinMultiplier(ore);
+            int amount = Mathf.RoundToInt(baseAmount * mult);
+            
             Vector2Int veinPos = new Vector2Int(px, py);
             _tiles[px, py] = TileData.CreateVein(ore, amount, allVeinsInfinite);
 
             SpawnVeinGlow(veinPos, ore);
             placedVeins++;
         }
+    }
+
+    private float GetDropMultiplier(OreType ore)
+    {
+        foreach (var m in oreMultipliers)
+            if (m.Ore == ore) return m.DropMultiplier;
+        return 1f;
+    }
+
+    private float GetVeinMultiplier(OreType ore)
+    {
+        foreach (var m in oreMultipliers)
+            if (m.Ore == ore) return m.VeinAmountMultiplier;
+        return 1f;
     }
 
     private void SpawnVeinGlow(Vector2Int pos, OreType ore)
@@ -181,7 +209,10 @@ public class MapManager : MonoBehaviour
 
         if (Mathf.Abs(px - cx) <= clearRadius + 1 && Mathf.Abs(py - cy) <= clearRadius + 1) return false;
 
-        int dropAmount = _rng.Next(oreRockMinDrop, oreRockMaxDrop + 1);
+        int baseDrop = _rng.Next(oreRockMinDrop, oreRockMaxDrop + 1);
+        float mult = GetDropMultiplier(ore);
+        int dropAmount = Mathf.RoundToInt(baseDrop * mult);
+
         bool placedAny = false;
 
         for (int dx = -oreRockPatchRadius; dx <= oreRockPatchRadius; dx++)
@@ -297,6 +328,10 @@ public class MapManager : MonoBehaviour
         TileData tile = _tiles[pos.x, pos.y];
         if (!tile.IsDestructible || tile.MaxHealth == int.MaxValue) return false;
 
+        // Звук копания (если это не вена)
+        if (!tile.IsVein && AudioManager.Instance != null)
+            AudioManager.Instance.PlayDig();
+
         tile.Health -= damage;
         if (tile.Health <= 0)
         {
@@ -304,6 +339,11 @@ public class MapManager : MonoBehaviour
             _tiles[pos.x, pos.y] = TileData.CreateEmpty();
             RenderTile(pos);
             OnTileChanged?.Invoke(pos, TileData.CreateEmpty());
+
+            // Звук разрушения блока
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayBlockBreak();
+
             return true;
         }
 
@@ -321,6 +361,10 @@ public class MapManager : MonoBehaviour
 
         int mined = tile.OreInfinite ? amount : Mathf.Min(amount, tile.OreAmount);
         if (mined <= 0) return false;
+
+        // Звук добычи руды
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayDig();
 
         if (!tile.OreInfinite)
         {
@@ -361,24 +405,20 @@ public class MapManager : MonoBehaviour
         int y1 = end.y;
         int halfWidth = width / 2;
 
-        // 1. Выкапываем стартовую комнату 3х3
         for (int dx = -1; dx <= 1; dx++)
             for (int dy = -1; dy <= 1; dy++)
                 CarveTileForTunnel(new Vector2Int(start.x + dx, start.y + dy));
 
-        // 2. Копаем вертикальный коридор
         int yStep = (y1 > y0) ? 1 : -1;
         for (int y = y0; y != y1; y += yStep)
             for (int w = -halfWidth; w <= halfWidth; w++)
                 CarveTileForTunnel(new Vector2Int(x0 + w, y));
 
-        // 3. Копаем горизонтальный коридор
         int xStep = (x1 > x0) ? 1 : -1;
         for (int x = x0; x != x1; x += xStep)
             for (int w = -halfWidth; w <= halfWidth; w++)
                 CarveTileForTunnel(new Vector2Int(x, y1 + w));
 
-        // 4. Выкапываем конечную зону
         for (int dx = -halfWidth; dx <= halfWidth; dx++)
             for (int dy = -halfWidth; dy <= halfWidth; dy++)
                 CarveTileForTunnel(new Vector2Int(end.x + dx, end.y + dy));
@@ -418,7 +458,7 @@ public class MapManager : MonoBehaviour
     private void SpawnOrePickup(Vector2Int pos, OreType type, int amount, Vector3 offset = default)
     {
         if (orePickupPrefab == null || type == OreType.None || amount <= 0) return;
-        GameObject go = Instantiate(orePickupPrefab, GridToWorld(pos) + offset, Quaternion.identity);
+        GameObject go = PoolManager.Instance.Spawn(orePickupPrefab, GridToWorld(pos) + offset, Quaternion.identity);
         OrePickup pickup = go.GetComponent<OrePickup>();
         if (pickup != null) pickup.Setup(type, amount);
     }

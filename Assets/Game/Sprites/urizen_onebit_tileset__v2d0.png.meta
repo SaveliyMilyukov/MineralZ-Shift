@@ -668,6 +668,69 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: AuraSlow
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 586
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27a8c659c5938ce45b29b7dd41740fc3
+      internalID: -59759429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AuraShield
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 482
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2ab53da2bade2e47945783453f76ac5
+      internalID: 186641326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AuraDamage
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 586
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebbe9f86cea62874c9db456b7effced6
+      internalID: -98503135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -679,6 +742,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
+      AuraDamage: -98503135
+      AuraShield: 186641326
+      AuraSlow: -59759429
       B_Cannon: -1736120266
       B_Gate: 1422772028
       B_Generator: -800597206

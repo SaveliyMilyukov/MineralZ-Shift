@@ -3,7 +3,6 @@ using UnityEngine;
 public class EnemyRanged : Enemy
 {
     [Header("Ranged Settings")]
-    [Tooltip("Перетащи сюда префаб пули. У него должен быть компонент Projectile.")]
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private float shootingRange = 5f;
 
@@ -20,7 +19,6 @@ public class EnemyRanged : Enemy
         }
         else
         {
-            // Если цель далеко, используем базовую логику движения из Enemy
             base.Update(); 
         }
     }
@@ -32,14 +30,15 @@ public class EnemyRanged : Enemy
 
         if (projectilePrefab != null && target != null)
         {
+            if (Vector2.Distance(transform.position, target.position) > shootingRange + 0.5f) return;
+
             Vector3 spawnPos = transform.position;
-            // Теперь Instantiate сразу возвращает компонент Projectile
-            Projectile proj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
-            proj.Setup(target, attackDamage, gameObject); // Передаем себя, чтобы пуля не била своих
+            GameObject go = PoolManager.Instance.Spawn(projectilePrefab.gameObject, spawnPos, Quaternion.identity);
+            Projectile proj = go.GetComponent<Projectile>();
+            proj.Setup(target, attackDamage);
         }
         else
         {
-            // Если пули нет, бьем как ближник (на всякий случай)
             AttackPlayer(); 
         }
     }

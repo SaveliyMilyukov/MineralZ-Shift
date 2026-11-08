@@ -1,8 +1,9 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(CircleCollider2D))]
-public class OrePickup : MonoBehaviour
+public class OrePickup : MonoBehaviour, IPoolable
 {
     [Header("Data")]
     [SerializeField] private OreType oreType = OreType.Lapis;
@@ -10,8 +11,10 @@ public class OrePickup : MonoBehaviour
 
     [Header("Visuals")]
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private SpriteRenderer glowRenderer; 
     [SerializeField] private ParticleSystem trailParticle;
     [SerializeField, Range(0f, 1f)] private float trailLightenAmount = 0.4f; 
+    [SerializeField] private float glowAlpha = 0.5f;
 
     [Header("Tint")]
     [SerializeField] private bool tintByOre = true;
@@ -35,10 +38,8 @@ public class OrePickup : MonoBehaviour
     [SerializeField] private float lifetime = 30f;
     [SerializeField] private float blinkTime = 5f;
 
-    [Header("Trail Detach")]
-    [SerializeField] private float detachedTrailLifetime = 2f;
-
     private Rigidbody2D _rb;
+    private Collider2D _col;
     private Transform _player;
     private Transform _spriteTransform;
     private Color _baseColor;
@@ -57,19 +58,24 @@ public class OrePickup : MonoBehaviour
         _rb.bodyType = RigidbodyType2D.Kinematic;
         _rb.gravityScale = 0f;
 
-        CircleCollider2D col = GetComponent<CircleCollider2D>();
-        col.isTrigger = true;
-        col.radius = pickupRange;
+        _col = GetComponent<CircleCollider2D>();
+        _col.isTrigger = true;
+        ((CircleCollider2D)_col).radius = pickupRange;
 
         if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (spriteRenderer != null) _spriteTransform = spriteRenderer.transform;
 
+        if (glowRenderer == null)
+        {
+            Transform glowChild = transform.Find("Glow");
+            if (glowChild != null) glowRenderer = glowChild.GetComponent<SpriteRenderer>();
+        }
+
         if (trailParticle == null) trailParticle = GetComponentInChildren<ParticleSystem>();
 
         if (spriteRenderer != null) _baseColor = spriteRenderer.color;
 
-        _actualMagnetRange = magnetRange;
         ApplyTint();
     }
 
@@ -81,15 +87,59 @@ public class OrePickup : MonoBehaviour
         ApplyTint();
     }
 
+    public void OnSpawn()
+    {
+        _timer = 0f;
+        _collected = false;
+        _magnetizing = false;
+        _rb.position = transform.position;
+        
+        // Восстанавливаем визуал и коллайдер после предыдущего подбора
+        if (_col != null) _col.enabled = true;
+        if (spriteRenderer != null) spriteRenderer.enabled = true;
+        
+        ApplyTint(); // Сбрасываем цвет и прозрачность (включая свет)
+
+        if (trailParticle != null)
+        {
+            trailParticle.Clear();
+            trailParticle.Play();
+        }
+
+        _player = PlayerResources.Instance != null ? PlayerResources.Instance.transform : null;
+        if (_player == null)
+        {
+            PlayerCharacter p = FindFirstObjectByType<PlayerCharacter>();
+            if (p != null) _player = p.transform;
+        }
+    }
+
+    public void OnDespawn()
+    {
+        if (trailParticle != null)
+        {
+            trailParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+    }
+
     private void ApplyTint()
     {
         if (!tintByOre) return;
 
         Color oreColor = GetColorForOre(oreType);
+        
         if (spriteRenderer != null)
         {
             spriteRenderer.color = oreColor;
             _baseColor = oreColor;
+        }
+
+        if (glowRenderer != null)
+        {
+            glowRenderer.enabled = true;
+            Color glowColor = oreColor;
+            glowColor.a = glowAlpha; 
+            glowRenderer.color = glowColor;
         }
 
         if (trailParticle != null)
@@ -114,18 +164,10 @@ public class OrePickup : MonoBehaviour
         }
     }
 
-    void Start()
-    {
-        _player = PlayerResources.Instance != null ? PlayerResources.Instance.transform : null;
-        if (_player == null)
-        {
-            PlayerCharacter p = FindFirstObjectByType<PlayerCharacter>();
-            if (p != null) _player = p.transform;
-        }
-    }
-
     void Update()
     {
+        if (_collected) return; // Если уже подобрали, ничего не делаем
+
         _timer += Time.deltaTime;
 
         if (_player != null)
@@ -133,8 +175,7 @@ public class OrePickup : MonoBehaviour
 
         if (_timer >= lifetime)
         {
-            DetachTrail();
-            Destroy(gameObject);
+            PoolManager.Instance.Despawn(gameObject);
         }
         else if (_timer >= lifetime - blinkTime)
         {
@@ -149,7 +190,7 @@ public class OrePickup : MonoBehaviour
 
         if (dist < pickupRange)
         {
-            Collect();
+            StartCoroutine(CollectRoutine());
             return;
         }
 
@@ -183,33 +224,52 @@ public class OrePickup : MonoBehaviour
         spriteRenderer.color = c;
     }
 
-    private void Collect()
+    // НОВАЯ КОРУТИНА ДЛЯ ПЛАВНОГО ИСЧЕЗНОВЕНИЯ
+    private IEnumerator CollectRoutine()
     {
-        if (_collected) return;
-        if (PlayerResources.Instance == null) return;
-
         _collected = true;
-        PlayerResources.Instance.Add(oreType, amount);
+
+        // 1. Выдаем ресурсы и звуки
+        if (PlayerResources.Instance != null)
+            PlayerResources.Instance.Add(oreType, amount);
         
         if (FloatingTextSystem.Instance != null)
             FloatingTextSystem.ShowResourceGain(oreType, amount, transform.position);
 
-        DetachTrail();
-        Destroy(gameObject);
-    }
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayPickup();
 
-    private void DetachTrail()
-    {
-        if (trailParticle == null) return;
+        // 2. Отключаем физику и прячем спрайт
+        if (_col != null) _col.enabled = false;
+        if (spriteRenderer != null) spriteRenderer.enabled = false;
 
-        ParticleSystem ps = trailParticle;
-        trailParticle = null;
+        // 3. Останавливаем спавн новых частиц (старые догорят)
+        if (trailParticle != null)
+            trailParticle.Stop(true, ParticleSystemStopBehavior.StopEmitting);
 
-        ps.transform.SetParent(null, true);
-        var emission = ps.emission;
-        emission.enabled = false;
-        ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        // 4. Плавно гасим свет
+        float duration = 0.3f;
+        float elapsed = 0f;
+        Color startGlowColor = glowRenderer != null ? glowRenderer.color : Color.clear;
 
-        Destroy(ps.gameObject, detachedTrailLifetime);
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            if (glowRenderer != null)
+            {
+                Color c = startGlowColor;
+                c.a = Mathf.Lerp(startGlowColor.a, 0f, elapsed / duration);
+                glowRenderer.color = c;
+            }
+            yield return null;
+        }
+
+        if (glowRenderer != null) glowRenderer.enabled = false;
+
+        // 5. Ждем, пока догорят частицы (примерно 0.3-0.5 сек)
+        yield return new WaitForSeconds(0.4f);
+
+        // 6. Возвращаем в пул
+        PoolManager.Instance.Despawn(gameObject);
     }
 }

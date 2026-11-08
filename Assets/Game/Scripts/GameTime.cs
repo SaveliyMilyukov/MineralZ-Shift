@@ -6,6 +6,7 @@ public class GameTime : MonoBehaviour
     public static GameTime Instance { get; private set; }
 
     [Header("Durations (seconds)")]
+    [SerializeField] private float firstDayDuration = 60f; // НОВОЕ
     [SerializeField] private float dayDuration = 30f;
     [SerializeField] private float nightDuration = 45f;
 
@@ -44,11 +45,7 @@ public class GameTime : MonoBehaviour
 
     void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
     }
 
@@ -57,7 +54,8 @@ public class GameTime : MonoBehaviour
         CurrentPhase = startPhase;
         DayNumber = startPhase == GamePhase.Day ? 1 : 0;
         NightNumber = startPhase == GamePhase.Night ? 1 : 0;
-        PhaseDuration = GetDurationForPhase(CurrentPhase);
+        
+        PhaseDuration = GetDurationForPhase(CurrentPhase, DayNumber);
         TimeRemaining = PhaseDuration;
         _startDelayTimer = startDelay;
         IsRunning = false;
@@ -94,40 +92,8 @@ public class GameTime : MonoBehaviour
         OnPhaseChanged?.Invoke(CurrentPhase);
     }
 
-    public void Pause()
-    {
-        IsRunning = false;
-    }
-
-    public void Resume()
-    {
-        if (!HasStarted) return;
-        IsRunning = true;
-    }
-
-    public void ForcePhase(GamePhase phase, float? customDuration = null)
-    {
-        FirePhaseEndEvent(CurrentPhase);
-
-        CurrentPhase = phase;
-        PhaseDuration = customDuration ?? GetDurationForPhase(phase);
-        TimeRemaining = PhaseDuration;
-
-        if (phase == GamePhase.Night) NightNumber++;
-        else DayNumber++;
-
-        if (!HasStarted)
-        {
-            HasStarted = true;
-            IsRunning = true;
-        }
-
-        if (logPhaseChanges)
-            Debug.Log($"[GameTime] ForcePhase → {CurrentPhase}, Day = {DayNumber}, Night = {NightNumber}");
-
-        OnPhaseChanged?.Invoke(CurrentPhase);
-        FirePhaseStartEvent(CurrentPhase);
-    }
+    public void Pause() => IsRunning = false;
+    public void Resume() { if (HasStarted) IsRunning = true; }
 
     private void AdvancePhase()
     {
@@ -137,13 +103,13 @@ public class GameTime : MonoBehaviour
         {
             CurrentPhase = GamePhase.Night;
             NightNumber++;
-            PhaseDuration = nightDuration;
+            PhaseDuration = GetDurationForPhase(CurrentPhase, DayNumber);
         }
         else
         {
             CurrentPhase = GamePhase.Day;
             DayNumber++;
-            PhaseDuration = dayDuration;
+            PhaseDuration = GetDurationForPhase(CurrentPhase, DayNumber);
         }
 
         TimeRemaining = PhaseDuration;
@@ -155,9 +121,15 @@ public class GameTime : MonoBehaviour
         FirePhaseStartEvent(CurrentPhase);
     }
 
-    private float GetDurationForPhase(GamePhase phase)
+    private float GetDurationForPhase(GamePhase phase, int dayNum)
     {
-        return phase == GamePhase.Day ? dayDuration : nightDuration;
+        if (phase == GamePhase.Day) 
+        {
+            // Если это первый день, выдаем ему кастомную длину
+            if (dayNum == 1) return firstDayDuration;
+            return dayDuration;
+        }
+        return nightDuration;
     }
 
     private void FirePhaseStartEvent(GamePhase phase)

@@ -32,7 +32,11 @@ public class EnemyDigger : Enemy
 
         Vector3 nextWorld = MapManager.Instance.GridToWorld(nextCell);
         Vector2 dir = nextWorld - transform.position;
-        if (dir.magnitude <= waypointThreshold) { pathIndex++; return; }
+        if (dir.magnitude <= waypointThreshold) 
+        { 
+            pathIndex++; 
+            return; 
+        }
         moveInput = dir.normalized;
     }
 

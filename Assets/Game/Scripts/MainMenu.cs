@@ -1,18 +1,25 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
 
 public class MainMenu : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public GameObject quitGameBtn;
+
+    public void Start()
     {
-        
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+            quitGameBtn.SetActive(false);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void QuitGame()
     {
-        
+        if (Application.platform == RuntimePlatform.WebGLPlayer) return;
+        Application.Quit();
+    }
+
+    public void LoadScene(string sceneName_)
+    {
+        SceneManager.LoadScene(sceneName_);
     }
 }

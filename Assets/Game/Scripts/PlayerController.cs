@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float digCooldown = 0.25f;
     [SerializeField] private float digRadius = 2.5f;
     [SerializeField] private KeyCode sprintKey = KeyCode.LeftShift;
+    [SerializeField] private KeyCode demolishKey = KeyCode.X; // Кнопка сноса
 
     [Header("Line Renderer Visuals")]
     [SerializeField] private LineRenderer rayLine; 
@@ -16,6 +17,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private SpriteRenderer digHighlight;
     [SerializeField] private Color validColor = new Color(0.3f, 1f, 0.3f, 0.5f);
     [SerializeField] private Color invalidColor = new Color(1f, 0.3f, 0.3f, 0.35f);
+    [SerializeField] private Color demolishColor = new Color(1f, 0.5f, 0f, 0.6f); // Оранжевый для сноса
 
     private PlayerCharacter _character;
     private PlayerBuilder _builder;
@@ -64,14 +66,23 @@ public class PlayerController : MonoBehaviour
         mouseWorld.z = 0f;
 
         bool isBuilding = _builder != null && _builder.CurrentSelection != null;
-        
-        if (isBuilding)
+        bool isDemolishing = Input.GetKey(demolishKey);
+
+        if (isBuilding || isDemolishing)
         {
             if (digHighlight != null) digHighlight.enabled = false;
             if (rayLine != null) rayLine.enabled = false;
+            
+            if (isDemolishing && Input.GetMouseButtonDown(0))
+            {
+                // Снос здания по клику
+                Vector2Int demolishCell = MapManager.Instance.WorldToGrid(mouseWorld);
+                if (_builder != null) _builder.TryDemolish(demolishCell);
+            }
             return;
         }
 
+        // Логика открытия шахты
         if (Input.GetMouseButtonDown(0))
         {
             Collider2D col = Physics2D.OverlapPoint(mouseWorld);
@@ -162,8 +173,8 @@ public class PlayerController : MonoBehaviour
 
             if (b != null)
             {
-                if (b is Mine) digHighlight.color = validColor;
-                else digHighlight.color = invalidColor;
+                // Подсвечиваем здания для сноса
+                digHighlight.color = demolishColor;
             }
             else if (tile.IsDestructible || tile.IsVein)
                 digHighlight.color = validColor;

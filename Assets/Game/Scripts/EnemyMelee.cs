@@ -29,11 +29,10 @@ public class EnemyMelee : Enemy
             if (entry.Amount <= 0) continue;
             if (Random.value >= entry.Probability) continue;
 
-            GameObject go = Instantiate(orePickupPrefab, transform.position, Quaternion.identity);
+            GameObject go = PoolManager.Instance.Spawn(orePickupPrefab, transform.position, Quaternion.identity);
             OrePickup pickup = go.GetComponent<OrePickup>();
             if (pickup != null)
             {
-                // Передаем множитель магнита = 2f
                 pickup.Setup(entry.OreType, entry.Amount, 2f);
             }
         }
