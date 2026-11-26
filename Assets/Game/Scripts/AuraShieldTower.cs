@@ -4,9 +4,13 @@ public class AuraShieldTower : Building, IHasRadius
 {
     [Header("Aura Settings")]
     [SerializeField] private float range = 4f;
-    [SerializeField] private int shieldAmount = 20;
     [SerializeField] private int sulfurCost = 5;
     [SerializeField] private float cooldown = 3f;
+    
+    [Header("Shield Bubble")]
+    [SerializeField] private GameObject shieldBubblePrefab;
+    [SerializeField] private float shieldHealth = 50f;
+    [SerializeField] private float shieldDuration = 8f;
 
     public float Radius => range;
     private float _cooldownTimer;
@@ -23,12 +27,7 @@ public class AuraShieldTower : Building, IHasRadius
     private void TryApplyShield()
     {
         if (PlayerResources.Instance == null) return;
-        
-        if (!PlayerResources.Instance.HasEnough(OreType.Sulfur, sulfurCost))
-        {
-            // Если серы нет, просто молчим, чтобы не спамить в консоль
-            return; 
-        }
+        if (!PlayerResources.Instance.HasEnough(OreType.Sulfur, sulfurCost)) return;
 
         Building[] buildings = FindObjectsByType<Building>(FindObjectsSortMode.None);
         Building target = null;
@@ -39,31 +38,31 @@ public class AuraShieldTower : Building, IHasRadius
             if (b == this || !b.IsAlive) continue;
             if (Vector2.Distance(transform.position, b.transform.position) > range) continue;
             
-            // Если у здания maxShield = 0, мы его пропускаем (так как щит не влезет)
-            if (b.MaxShield <= 0) continue; 
-            
-            // Если щит уже полный
-            if (b.CurrentShield >= b.MaxShield) continue; 
-
+            // Проверяем, нет ли уже аура-щита (чтобы не спамить)
+            // В идеале нужно проверять через b.HasAuraShield, но для простоты просто лечим раненые здания
             float pct = (float)b.CurrentHealth / b.MaxHealth;
             if (pct < minHealthPct) { minHealthPct = pct; target = b; }
         }
 
-        if (target != null)
+        if (target != null && target.CurrentHealth < target.MaxHealth) // Накладываем только если здание ранено
         {
             PlayerResources.Instance.TrySpend(OreType.Sulfur, sulfurCost);
-            target.AddShield(shieldAmount);
+            
+            if (shieldBubblePrefab != null)
+            {
+                GameObject go = Instantiate(shieldBubblePrefab, target.transform.position, Quaternion.identity, target.transform);
+                ShieldBubble bubble = go.GetComponent<ShieldBubble>();
+                if (bubble != null)
+                {
+                    bubble.Setup(target, shieldHealth, shieldDuration);
+                    target.AttachShieldBubble(bubble);
+                }
+            }
+
             _cooldownTimer = cooldown;
             
-            Debug.Log($"[AuraShieldTower] Наложен щит на {target.name} (+{shieldAmount}). Осталось серы: {PlayerResources.Instance.Get(OreType.Sulfur)}");
-            
-            // Вылетающий текст траты серы
             if (FloatingTextSystem.Instance != null)
                 FloatingTextSystem.ShowResourceGain(OreType.Sulfur, -sulfurCost, transform.position + Vector3.up);
-        }
-        else
-        {
-            Debug.Log("[AuraShieldTower] Не найдено подходящих зданий в радиусе для наложения щита (проверь Max Shield у зданий).");
         }
     }
 

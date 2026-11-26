@@ -4,7 +4,7 @@ using UnityEngine;
 public class Generator : Building, IHasRadius
 {
     [Header("Generation")]
-    [SerializeField] private float energyProductionRate = 5f; // Энергии в секунду
+    [SerializeField] private float energyProductionRate = 5f; 
     [SerializeField] private float maxStoredEnergy = 100f;
     
     [Header("Distribution")]
@@ -13,15 +13,19 @@ public class Generator : Building, IHasRadius
     [SerializeField] private int maxTargets = 3;
     [SerializeField] private float distributeRange = 8f;
 
-    // Реализация интерфейса IHasRadius для отображения круга при строительстве
+    [Header("Self-Repair")]
+    [SerializeField] private float selfRepairCost = 2f; // Тратим 2 энергии на 1 HP
+    [SerializeField] private float selfRepairRate = 1f; // HP в секунду
+
     public float Radius => distributeRange;
 
     private float _currentStoredEnergy;
     private float _distributeTimer;
+    private float _repairAccumulator;
 
     protected override void Update()
     {
-        base.Update();
+        base.Update(); // Вызывает логику энергии Building (но там Max Energy = 0, так что он ничего не делает)
         if (!IsAlive) return;
 
         _currentStoredEnergy = Mathf.Min(_currentStoredEnergy + energyProductionRate * Time.deltaTime, maxStoredEnergy);
@@ -31,6 +35,29 @@ public class Generator : Building, IHasRadius
         {
             _distributeTimer = distributeInterval;
             DistributeEnergy();
+        }
+
+        SelfRepair();
+    }
+
+    private void SelfRepair()
+    {
+        if (CurrentHealth >= MaxHealth) return;
+        if (_currentStoredEnergy <= 0) return;
+
+        float healAmount = selfRepairRate * Time.deltaTime;
+        float cost = healAmount * selfRepairCost;
+
+        if (_currentStoredEnergy >= cost)
+        {
+            _currentStoredEnergy -= cost;
+            _repairAccumulator += healAmount;
+            if (_repairAccumulator >= 1f)
+            {
+                int healInt = Mathf.FloorToInt(_repairAccumulator);
+                Heal(healInt); 
+                _repairAccumulator -= healInt;
+            }
         }
     }
 
@@ -51,7 +78,6 @@ public class Generator : Building, IHasRadius
             }
         }
 
-        // Сортируем по расстоянию (сначала ближайшие)
         targets.Sort((a, b) => Vector2.Distance(transform.position, a.transform.position).CompareTo(Vector2.Distance(transform.position, b.transform.position)));
 
         int count = Mathf.Min(targets.Count, maxTargets);
@@ -62,5 +88,11 @@ public class Generator : Building, IHasRadius
             _currentStoredEnergy -= amount;
             if (_currentStoredEnergy <= 0) break;
         }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, distributeRange); // ИСПРАВЛЕНО: убран range:
     }
 }

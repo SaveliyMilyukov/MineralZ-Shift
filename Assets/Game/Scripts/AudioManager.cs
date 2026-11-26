@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.IO;
 
 public class AudioManager : MonoBehaviour
 {
@@ -19,9 +20,10 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private SoundData[] digSounds;
     [SerializeField] private SoundData[] blockBreakSounds;
     [SerializeField] private SoundData[] shootSounds;
+    [SerializeField] private SoundData[] enemyAttackSounds; // НОВОЕ
     [SerializeField] private SoundData[] enemyDeathSounds;
     [SerializeField] private SoundData[] pickupSounds;
-    [SerializeField] private SoundData[] footstepSounds; // НОВОЕ
+    [SerializeField] private SoundData[] footstepSounds;
 
     [Header("UI Sounds")]
     [SerializeField] private SoundData[] uiHoverSounds;
@@ -29,15 +31,35 @@ public class AudioManager : MonoBehaviour
 
     [Header("Ambience")]
     [SerializeField] private AudioClip ambienceLoop;
-    [Range(0f, 1f)] [SerializeField] private float ambienceVolume = 0.3f;
 
-    [Header("Global Volume Settings")]
-    [Range(0f, 1f)] public float sfxVolume = 1f;
-    [Range(0f, 1f)] public float uiVolume = 0.8f;
+    [Header("Volume Settings")]
+    public float masterVolume = 1f;
+    public float musicVolume = 0.5f;
+    public float sfxVolume = 1f;
 
     private AudioSource[] _sourcePool;
     private int _currentSourceIndex = 0;
     private AudioSource _ambienceSource;
+
+    // --- АВТОСПАВН ---
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Bootstrap()
+    {
+        if (Instance == null)
+        {
+            // Пытаемся загрузить префаб из папки Resources
+            GameObject prefab = Resources.Load<GameObject>("AudioManager");
+            if (prefab != null)
+            {
+                Instantiate(prefab);
+            }
+            else
+            {
+                Debug.LogWarning("AudioManager prefab not found in Resources folder! Please create one and put it in Assets/Resources/AudioManager.prefab");
+            }
+        }
+    }
+    // ------------------
 
     void Awake()
     {
@@ -45,7 +67,9 @@ public class AudioManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        _sourcePool = new AudioSource[15]; // Увеличили пул, так как шагов много
+        LoadSettings();
+
+        _sourcePool = new AudioSource[20]; // Увеличили пул
         for (int i = 0; i < _sourcePool.Length; i++)
         {
             _sourcePool[i] = gameObject.AddComponent<AudioSource>();
@@ -58,7 +82,7 @@ public class AudioManager : MonoBehaviour
             _ambienceSource = gameObject.AddComponent<AudioSource>();
             _ambienceSource.clip = ambienceLoop;
             _ambienceSource.loop = true;
-            _ambienceSource.volume = ambienceVolume;
+            _ambienceSource.volume = musicVolume * masterVolume;
             _ambienceSource.Play();
         }
     }
@@ -70,7 +94,7 @@ public class AudioManager : MonoBehaviour
         return source;
     }
 
-    private void PlayRandom(SoundData[] sounds, float globalVolume, float pitchMult = 1f)
+    private void PlayRandom(SoundData[] sounds, float categoryVolume, float pitchMult = 1f)
     {
         if (sounds == null || sounds.Length == 0) return;
         
@@ -80,16 +104,36 @@ public class AudioManager : MonoBehaviour
         AudioSource source = GetSource();
         source.pitch = Random.Range(minPitch, maxPitch) * pitchMult;
         
-        float finalVolume = globalVolume * data.VolumeMultiplier;
+        float finalVolume = masterVolume * categoryVolume * data.VolumeMultiplier;
         source.PlayOneShot(data.Clip, finalVolume);
     }
 
     public void PlayDig() => PlayRandom(digSounds, sfxVolume);
     public void PlayBlockBreak() => PlayRandom(blockBreakSounds, sfxVolume);
     public void PlayShoot() => PlayRandom(shootSounds, sfxVolume);
+    public void PlayEnemyAttack() => PlayRandom(enemyAttackSounds, sfxVolume);
     public void PlayEnemyDeath() => PlayRandom(enemyDeathSounds, sfxVolume);
     public void PlayPickup() => PlayRandom(pickupSounds, sfxVolume, 1.2f);
-    public void PlayFootstep() => PlayRandom(footstepSounds, sfxVolume * 0.6f); // Шаги чуть тише
-    public void PlayUIHover() => PlayRandom(uiHoverSounds, uiVolume);
-    public void PlayUIClick() => PlayRandom(uiClickSounds, uiVolume);
+    public void PlayFootstep() => PlayRandom(footstepSounds, sfxVolume * 0.6f); 
+    
+    public void PlayUIHover() => PlayRandom(uiHoverSounds, sfxVolume);
+    public void PlayUIClick() => PlayRandom(uiClickSounds, sfxVolume);
+
+    public void LoadSettings()
+    {
+        masterVolume = PlayerPrefs.GetFloat("MasterVolume", 1f);
+        musicVolume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+        sfxVolume = PlayerPrefs.GetFloat("SfxVolume", 1f);
+    }
+
+    public void SaveSettings()
+    {
+        PlayerPrefs.SetFloat("MasterVolume", masterVolume);
+        PlayerPrefs.SetFloat("MusicVolume", musicVolume);
+        PlayerPrefs.SetFloat("SfxVolume", sfxVolume);
+        PlayerPrefs.Save();
+
+        if (_ambienceSource != null)
+            _ambienceSource.volume = musicVolume * masterVolume;
+    }
 }

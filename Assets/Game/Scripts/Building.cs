@@ -6,14 +6,16 @@ public class Building : MonoBehaviour, IDamageable
     [Header("Stats")]
     [SerializeField] protected int maxHealth = 100;
     [SerializeField] protected int currentHealth;
+    
+    [Header("Regular Shield (Regenerating)")]
     [SerializeField] protected int maxShield = 0;
     [SerializeField] protected int currentShield;
+    [SerializeField] protected float shieldRegenDelay = 3f; 
+    [SerializeField] protected float shieldRegenRate = 5f; 
+
+    [Header("Energy")]
     [SerializeField] protected float maxEnergy = 100f;
     [SerializeField] protected float currentEnergy;
-
-    [Header("Shield Visual")]
-    [Tooltip("Спрайт магической оболочки. Включается при наличии щита.")]
-    [SerializeField] protected GameObject shieldVisual;
 
     [Header("Health Regen")]
     [SerializeField] protected bool canRegen = true;
@@ -33,16 +35,19 @@ public class Building : MonoBehaviour, IDamageable
 
     protected WorldStatusBar _statusBar;
     protected float _regenAccumulator;
+    private float _shieldRegenTimer;
     private List<ResourceCost> _buildCosts = new List<ResourceCost>();
+    
+    // Ссылка на активный аура-щит (если он есть)
+    private ShieldBubble _activeShieldBubble;
 
     protected virtual void Awake()
     {
         currentHealth = maxHealth;
         currentShield = maxShield;
         currentEnergy = 0;
+        _shieldRegenTimer = 0f;
         
-        if (shieldVisual != null) shieldVisual.SetActive(currentShield > 0);
-
         _statusBar = GetComponentInChildren<WorldStatusBar>();
         if (_statusBar == null) _statusBar = gameObject.AddComponent<WorldStatusBar>();
         _statusBar.Initialize();
@@ -53,11 +58,29 @@ public class Building : MonoBehaviour, IDamageable
     protected virtual void Update()
     {
         if (!IsAlive) return;
+        
         RegenHealth();
+        RegenShields();
         UpdateStatusUI();
     }
 
     protected virtual void UpdateStatusUI() => _statusBar?.UpdateBars(currentHealth, maxHealth, currentShield, maxShield, currentEnergy, maxEnergy);
+
+    private void RegenShields()
+    {
+        if (maxShield > 0 && currentShield < maxShield)
+        {
+            if (_shieldRegenTimer > 0)
+            {
+                _shieldRegenTimer -= Time.deltaTime;
+            }
+            else
+            {
+                currentShield += Mathf.CeilToInt(shieldRegenRate * Time.deltaTime);
+                currentShield = Mathf.Min(currentShield, maxShield);
+            }
+        }
+    }
 
     protected virtual void RegenHealth()
     {
@@ -85,11 +108,10 @@ public class Building : MonoBehaviour, IDamageable
 
     public virtual bool HasEnergy(float amount) => currentEnergy >= amount;
 
-    public virtual void AddShield(int amount)
+    // Вызывается Аура-башней
+    public virtual void AttachShieldBubble(ShieldBubble bubble)
     {
-        if (!IsAlive) return;
-        currentShield = Mathf.Min(currentShield + amount, maxShield);
-        if (shieldVisual != null && currentShield > 0) shieldVisual.SetActive(true);
+        _activeShieldBubble = bubble;
     }
 
     public virtual void OnPlaced()
@@ -117,15 +139,24 @@ public class Building : MonoBehaviour, IDamageable
     public virtual void TakeDamage(int amount)
     {
         if (!IsAlive) return;
-        if (currentShield > 0)
+
+        // Если есть аура-щит, весь урон идет в него
+        if (_activeShieldBubble != null)
+        {
+            _activeShieldBubble.TakeDamage(amount);
+            return; // Здание не получает урон
+        }
+
+        // Иначе урон идет в обычный щит
+        if (amount > 0 && currentShield > 0)
         {
             int shieldDamage = Mathf.Min(currentShield, amount);
             currentShield -= shieldDamage;
             amount -= shieldDamage;
-            
-            if (currentShield <= 0 && shieldVisual != null) shieldVisual.SetActive(false);
+            _shieldRegenTimer = shieldRegenDelay; 
         }
 
+        // И остаток в HP
         if (amount > 0)
         {
             currentHealth -= amount;
@@ -137,6 +168,7 @@ public class Building : MonoBehaviour, IDamageable
 
     protected virtual void Die()
     {
+        if (_activeShieldBubble != null) Destroy(_activeShieldBubble.gameObject);
         if (BuildingManager.Instance != null) BuildingManager.Instance.Unregister(this, GridPosition);
         Destroy(gameObject);
     }

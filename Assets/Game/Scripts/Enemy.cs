@@ -224,10 +224,13 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
             pathIndex = 1;
     }
 
-    protected virtual void AttackBuilding(Vector2Int pos)
+     protected virtual void AttackBuilding(Vector2Int pos)
     {
         if (attackTimer > 0f) return;
         attackTimer = attackCooldown;
+        
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack(); // ЗВУК
+
         Building b = BuildingManager.Instance.GetBuilding(pos);
         if (b != null) b.TakeDamage(attackDamage);
     }
@@ -254,10 +257,13 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
 
     protected virtual void DropLoot() { }
 
-    protected virtual void TryAttack()
+       protected virtual void TryAttack()
     {
         if (attackTimer > 0f) return;
         attackTimer = attackCooldown;
+        
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack(); // ЗВУК
+        
         AttackPlayer();
     }
 }

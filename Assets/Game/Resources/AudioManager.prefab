@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4387379488041417200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5822872359178064448}
+  - component: {fileID: 7614392537726394839}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5822872359178064448
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4387379488041417200}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7614392537726394839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4387379488041417200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21603f49d4f6b8549b9ba5d2af8e0d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minPitch: 0.9
+  maxPitch: 1.1
+  digSounds:
+  - Clip: {fileID: 8300000, guid: 6a1c2d47f7e7bf745b96121f970406ef, type: 3}
+    VolumeMultiplier: 0.07
+  - Clip: {fileID: 8300000, guid: f2f14abfba183f04abe3cbbd34d85eae, type: 3}
+    VolumeMultiplier: 0.05
+  - Clip: {fileID: 8300000, guid: 358e240ca8775a841ac22fe4bda9ce2c, type: 3}
+    VolumeMultiplier: 0.05
+  - Clip: {fileID: 8300000, guid: 7ca0903a9da52ae44a29a1a4ed55f0d7, type: 3}
+    VolumeMultiplier: 0.05
+  blockBreakSounds:
+  - Clip: {fileID: 8300000, guid: 0d779250029164b418311ddf510b91de, type: 3}
+    VolumeMultiplier: 0.15
+  - Clip: {fileID: 8300000, guid: 3da47b29812bff54db0f26cab1385f09, type: 3}
+    VolumeMultiplier: 0.1
+  shootSounds:
+  - Clip: {fileID: 8300000, guid: 5c90179dad4aad048a2f55bc5e8a8e9e, type: 3}
+    VolumeMultiplier: 0.1
+  enemyAttackSounds: []
+  enemyDeathSounds: []
+  pickupSounds:
+  - Clip: {fileID: 8300000, guid: a0b5d6272cef9c94b9c610956b731a35, type: 3}
+    VolumeMultiplier: 0.2
+  footstepSounds:
+  - Clip: {fileID: 8300000, guid: c4866a89fa332ac4daab8b9c43477d9c, type: 3}
+    VolumeMultiplier: 0.05
+  - Clip: {fileID: 8300000, guid: bbfada23812d58c4eb574c8723a14cb5, type: 3}
+    VolumeMultiplier: 0.05
+  uiHoverSounds:
+  - Clip: {fileID: 8300000, guid: b02a3e047e4ce8b45880c56012ba0193, type: 3}
+    VolumeMultiplier: 0.4
+  uiClickSounds:
+  - Clip: {fileID: 8300000, guid: 6cb1282700a0379408187843639dec01, type: 3}
+    VolumeMultiplier: 0.6
+  ambienceLoop: {fileID: 8300000, guid: cf313080406c4ed4d93665d7f3e0e3f0, type: 3}
+  masterVolume: 1
+  musicVolume: 0.5
+  sfxVolume: 1

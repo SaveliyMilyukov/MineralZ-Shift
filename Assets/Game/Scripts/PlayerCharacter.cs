@@ -23,9 +23,7 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     [SerializeField] private int mineAmountPerHit = 1;
 
     [Header("Visuals (Flip)")]
-    [Tooltip("Ссылка на SpriteRenderer. Если пусто, найдет в детях.")]
     [SerializeField] private SpriteRenderer visualRenderer;
-    [Tooltip("Если галочка стоит, значит исходный спрайт нарисован смотрящим ВПРАВО.")]
     [SerializeField] private bool spriteFacesRight = true;
 
     public int CurrentHealth { get; private set; }
@@ -48,12 +46,14 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     private bool _isSprinting;
     private float _regenTimer;
     private Rigidbody2D _rb;
+    private Camera _camera;
 
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         CurrentHealth = maxHealth;
         CurrentStamina = maxStamina;
+        _camera = Camera.main;
 
         if (visualRenderer == null)
             visualRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -82,20 +82,24 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     {
         _moveInput = input;
         if (_moveInput.sqrMagnitude > 1f) _moveInput.Normalize();
-
-        // Флип спрайта
-        if (visualRenderer != null && Mathf.Abs(input.x) > 0.01f)
-        {
-            if (input.x > 0) 
-                visualRenderer.flipX = !spriteFacesRight; // Идем вправо
-            else 
-                visualRenderer.flipX = spriteFacesRight;  // Идем влево
-        }
     }
 
     public void SetSprint(bool sprint)
     {
         _wantsToSprint = sprint;
+    }
+
+    void Update()
+    {
+        // Флип в сторону мышки
+        if (visualRenderer != null && _camera != null)
+        {
+            Vector3 mouseWorld = _camera.ScreenToWorldPoint(Input.mousePosition);
+            if (mouseWorld.x > transform.position.x)
+                visualRenderer.flipX = !spriteFacesRight;
+            else if (mouseWorld.x < transform.position.x)
+                visualRenderer.flipX = spriteFacesRight;
+        }
     }
 
     void FixedUpdate()
@@ -126,7 +130,6 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     public bool TryDigAt(Vector2Int target)
     {
         if (!IsAlive || MapManager.Instance == null) return false;
-
         Vector3 cellWorld = MapManager.Instance.GridToWorld(target);
         if (Vector2.Distance(transform.position, cellWorld) > digRadius + 0.2f) return false;
 
