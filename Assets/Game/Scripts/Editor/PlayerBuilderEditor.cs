@@ -10,9 +10,13 @@ public class PlayerBuilderEditor : Editor
     {
         serializedObject.Update();
         
+        // Рисуем базовые настройки
         EditorGUILayout.PropertyField(serializedObject.FindProperty("buildRadius"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("validColor"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("invalidColor"));
+        
+        // ВОТ ЭТА СТРОКА ДОБАВЛЕНА:
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("maxMines"));
 
         EditorGUILayout.Space();
         
@@ -44,6 +48,9 @@ public class PlayerBuilderEditor : Editor
                     EditorGUILayout.PropertyField(nameProp);
                     EditorGUILayout.PropertyField(element.FindPropertyRelative("Prefab"));
                     EditorGUILayout.PropertyField(element.FindPropertyRelative("Icon"));
+                    
+                    // Отрисовка галочки Is Mine
+                    EditorGUILayout.PropertyField(element.FindPropertyRelative("IsMine"));
 
                     SerializedProperty costsProp = element.FindPropertyRelative("Costs");
                     if (costsProp != null)

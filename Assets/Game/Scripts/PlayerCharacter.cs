@@ -21,6 +21,8 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     [SerializeField] private int digDamage = 1;
     [SerializeField] private float digRadius = 2.5f;
     [SerializeField] private int mineAmountPerHit = 1;
+    [Tooltip("Задержка между ударами копания (в секундах). Чем меньше, тем быстрее копает.")]
+    [SerializeField] private float digCooldown = 0.25f;
 
     [Header("Visuals (Flip)")]
     [SerializeField] private SpriteRenderer visualRenderer;
@@ -31,6 +33,7 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     public bool IsAlive => CurrentHealth > 0;
     public float CurrentStamina { get; private set; }
     public float MaxStamina => maxStamina;
+    public float DigCooldown => digCooldown; // Геттер для контроллера
 
     public Vector2Int GridPosition
     {
@@ -84,28 +87,21 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
         if (_moveInput.sqrMagnitude > 1f) _moveInput.Normalize();
     }
 
-    public void SetSprint(bool sprint)
-    {
-        _wantsToSprint = sprint;
-    }
+    public void SetSprint(bool sprint) => _wantsToSprint = sprint;
 
     void Update()
     {
-        // Флип в сторону мышки
         if (visualRenderer != null && _camera != null)
         {
             Vector3 mouseWorld = _camera.ScreenToWorldPoint(Input.mousePosition);
-            if (mouseWorld.x > transform.position.x)
-                visualRenderer.flipX = !spriteFacesRight;
-            else if (mouseWorld.x < transform.position.x)
-                visualRenderer.flipX = spriteFacesRight;
+            if (mouseWorld.x > transform.position.x) visualRenderer.flipX = !spriteFacesRight;
+            else if (mouseWorld.x < transform.position.x) visualRenderer.flipX = spriteFacesRight;
         }
     }
 
     void FixedUpdate()
     {
         if (!IsAlive) { _rb.velocity = Vector2.zero; return; }
-
         bool isMoving = _moveInput.sqrMagnitude > 0.01f;
         
         if (_wantsToSprint && isMoving && CurrentStamina > 0)
@@ -113,7 +109,6 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
             _isSprinting = true;
             CurrentStamina -= staminaDrainRate * Time.fixedDeltaTime;
             _regenTimer = staminaRegenDelay;
-            
             if (CurrentStamina <= 0) { CurrentStamina = 0; _isSprinting = false; }
         }
         else

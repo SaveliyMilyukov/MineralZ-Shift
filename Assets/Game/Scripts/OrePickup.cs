@@ -48,6 +48,7 @@ public class OrePickup : MonoBehaviour, IPoolable
     private bool _magnetizing;
     private float _spinSign = 1f;
     private float _actualMagnetRange;
+    private bool _isInventoryFull;
 
     public OreType OreType => oreType;
     public int Amount => amount;
@@ -92,13 +93,13 @@ public class OrePickup : MonoBehaviour, IPoolable
         _timer = 0f;
         _collected = false;
         _magnetizing = false;
+        _isInventoryFull = false;
         _rb.position = transform.position;
         
-        // Восстанавливаем визуал и коллайдер после предыдущего подбора
         if (_col != null) _col.enabled = true;
         if (spriteRenderer != null) spriteRenderer.enabled = true;
         
-        ApplyTint(); // Сбрасываем цвет и прозрачность (включая свет)
+        ApplyTint(); 
 
         if (trailParticle != null)
         {
@@ -166,12 +167,21 @@ public class OrePickup : MonoBehaviour, IPoolable
 
     void Update()
     {
-        if (_collected) return; // Если уже подобрали, ничего не делаем
+        if (_collected) return; 
 
         _timer += Time.deltaTime;
 
-        if (_player != null)
+        // ПРОВЕРКА ЛИМИТА РЕСУРСОВ
+        if (PlayerResources.Instance != null)
+        {
+            _isInventoryFull = PlayerResources.Instance.Get(oreType) >= PlayerResources.Instance.GetMax(oreType);
+        }
+
+        // Если есть место, и игрок рядом — магнитим
+        if (!_isInventoryFull && _player != null)
+        {
             UpdateMagnet();
+        }
 
         if (_timer >= lifetime)
         {
@@ -224,14 +234,15 @@ public class OrePickup : MonoBehaviour, IPoolable
         spriteRenderer.color = c;
     }
 
-    // НОВАЯ КОРУТИНА ДЛЯ ПЛАВНОГО ИСЧЕЗНОВЕНИЯ
     private IEnumerator CollectRoutine()
     {
+        // Финальная проверка, чтобы не подобрать предмет, если лимит заполнился пока он летел
+        if (PlayerResources.Instance == null) yield break;
+        if (PlayerResources.Instance.Get(oreType) >= PlayerResources.Instance.GetMax(oreType)) yield break;
+
         _collected = true;
 
-        // 1. Выдаем ресурсы и звуки
-        if (PlayerResources.Instance != null)
-            PlayerResources.Instance.Add(oreType, amount);
+        PlayerResources.Instance.Add(oreType, amount);
         
         if (FloatingTextSystem.Instance != null)
             FloatingTextSystem.ShowResourceGain(oreType, amount, transform.position);
@@ -239,15 +250,12 @@ public class OrePickup : MonoBehaviour, IPoolable
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlayPickup();
 
-        // 2. Отключаем физику и прячем спрайт
         if (_col != null) _col.enabled = false;
         if (spriteRenderer != null) spriteRenderer.enabled = false;
 
-        // 3. Останавливаем спавн новых частиц (старые догорят)
         if (trailParticle != null)
             trailParticle.Stop(true, ParticleSystemStopBehavior.StopEmitting);
 
-        // 4. Плавно гасим свет
         float duration = 0.3f;
         float elapsed = 0f;
         Color startGlowColor = glowRenderer != null ? glowRenderer.color : Color.clear;
@@ -266,10 +274,8 @@ public class OrePickup : MonoBehaviour, IPoolable
 
         if (glowRenderer != null) glowRenderer.enabled = false;
 
-        // 5. Ждем, пока догорят частицы (примерно 0.3-0.5 сек)
         yield return new WaitForSeconds(0.4f);
 
-        // 6. Возвращаем в пул
         PoolManager.Instance.Despawn(gameObject);
     }
 }

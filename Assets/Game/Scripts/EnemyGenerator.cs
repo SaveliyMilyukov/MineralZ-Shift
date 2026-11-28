@@ -32,6 +32,10 @@ public class EnemyGenerator : MonoBehaviour
     [SerializeField] private int minTunnelWidth = 1;
     [SerializeField] private int maxTunnelWidth = 2;
 
+    [Header("Limits")]
+    [Tooltip("Максимальное количество врагов на карте одновременно. Спавн приостановится, если лимит превышен.")]
+    [SerializeField] private int maxConcurrentEnemies = 25;
+
     [Header("Wave Settings")]
     [SerializeField] private Transform target;
     [SerializeField] private float spawnInterval = 0.3f;
@@ -43,6 +47,7 @@ public class EnemyGenerator : MonoBehaviour
 
     public Transform Target { get => target; set => target = value; }
     public IReadOnlyList<Enemy> AliveEnemies => _aliveEnemies;
+    public int AliveCount => _aliveEnemies.Count;
 
     void Awake()
     {
@@ -125,6 +130,16 @@ public class EnemyGenerator : MonoBehaviour
         {
             for (int i = 0; i < entry.Count; i++)
             {
+                // Ожидание, если превышен лимит врагов на карте (кроме боссов)
+                if (!entry.IsBoss)
+                {
+                    while (_aliveEnemies.Count >= maxConcurrentEnemies)
+                    {
+                        // Ждем полсекунды и проверяем снова
+                        yield return new WaitForSeconds(0.5f); 
+                    }
+                }
+
                 SpawnSingleEnemy(entry.EnemyPrefab, entry.IsBoss);
                 yield return new WaitForSeconds(spawnInterval);
             }
@@ -140,7 +155,7 @@ public class EnemyGenerator : MonoBehaviour
             spawnPos = _activeSpawnPoints[UnityEngine.Random.Range(0, _activeSpawnPoints.Count)].transform.position;
 
         GameObject go = PoolManager.Instance.Spawn(prefab, spawnPos, Quaternion.identity);
-        go.transform.SetParent(transform); // Для чистоты в Hierarchy, хотя пул сам это делает
+        go.transform.SetParent(transform); 
         
         Enemy enemy = go.GetComponent<Enemy>();
         

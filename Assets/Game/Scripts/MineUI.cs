@@ -69,7 +69,20 @@ public class MineUI : MonoBehaviour
         if (_currentMine.CurrentLevel == 0)
         {
             if (infoText != null) infoText.text = "Select resource to mine:";
-            if (costText != null) costText.text = $"Level 1 Cost: {nextLevel.RequiredOreAmount} Resource and {nextLevel.RequiredCalciteAmount} Calcite";
+            
+            // ФИКС: Если ресурс Кальцит, не дублируем текст
+            if (costText != null)
+            {
+                if (_currentMine.AssignedOre == OreType.Calcite)
+                {
+                    int total = nextLevel.RequiredOreAmount + nextLevel.RequiredCalciteAmount;
+                    costText.text = $"Level 1 Cost: {total} Calcite";
+                }
+                else
+                {
+                    costText.text = $"Level 1 Cost: {nextLevel.RequiredOreAmount} Resource and {nextLevel.RequiredCalciteAmount} Calcite";
+                }
+            }
             
             if (upgradeButton != null) upgradeButton.gameObject.SetActive(false); 
             
@@ -80,7 +93,19 @@ public class MineUI : MonoBehaviour
             var prevLevel = _currentMine.Levels[_currentMine.CurrentLevel - 1];
             if (infoText != null) infoText.text = $"Produces: {_currentMine.AssignedOre} ({prevLevel.ProductionAmount} per night)";
             
-            if (costText != null) costText.text = $"Cost: {nextLevel.RequiredOreAmount} {_currentMine.AssignedOre} and {nextLevel.RequiredCalciteAmount} Calcite";
+            // ФИКС: Если ресурс Кальцит, не дублируем текст
+            if (costText != null)
+            {
+                if (_currentMine.AssignedOre == OreType.Calcite)
+                {
+                    int total = nextLevel.RequiredOreAmount + nextLevel.RequiredCalciteAmount;
+                    costText.text = $"Cost: {total} Calcite";
+                }
+                else
+                {
+                    costText.text = $"Cost: {nextLevel.RequiredOreAmount} {_currentMine.AssignedOre} and {nextLevel.RequiredCalciteAmount} Calcite";
+                }
+            }
             
             if (upgradeButton != null) upgradeButton.gameObject.SetActive(true);
 
@@ -103,10 +128,6 @@ public class MineUI : MonoBehaviour
         {
             UpdateUI();
         }
-        else
-        {
-            Debug.LogWarning($"[MineUI] Not enough resources to upgrade to {chosenOre}!");
-        }
     }
 
     private void OnUpgradeClicked()
@@ -115,10 +136,6 @@ public class MineUI : MonoBehaviour
         if (_currentMine.TryUpgrade())
         {
             UpdateUI();
-        }
-        else
-        {
-            Debug.LogWarning("[MineUI] Not enough resources to upgrade!");
         }
     }
 }

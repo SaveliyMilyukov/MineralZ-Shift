@@ -14,8 +14,11 @@ public class Generator : Building, IHasRadius
     [SerializeField] private float distributeRange = 8f;
 
     [Header("Self-Repair")]
-    [SerializeField] private float selfRepairCost = 2f; // Тратим 2 энергии на 1 HP
-    [SerializeField] private float selfRepairRate = 1f; // HP в секунду
+    [SerializeField] private float selfRepairCost = 2f;
+    [SerializeField] private float selfRepairRate = 1f;
+
+    [Header("Effects")]
+    [SerializeField] private ParticleSystem sparkEffect; // НОВОЕ
 
     public float Radius => distributeRange;
 
@@ -25,7 +28,7 @@ public class Generator : Building, IHasRadius
 
     protected override void Update()
     {
-        base.Update(); // Вызывает логику энергии Building (но там Max Energy = 0, так что он ничего не делает)
+        base.Update();
         if (!IsAlive) return;
 
         _currentStoredEnergy = Mathf.Min(_currentStoredEnergy + energyProductionRate * Time.deltaTime, maxStoredEnergy);
@@ -36,15 +39,12 @@ public class Generator : Building, IHasRadius
             _distributeTimer = distributeInterval;
             DistributeEnergy();
         }
-
         SelfRepair();
     }
 
     private void SelfRepair()
     {
-        if (CurrentHealth >= MaxHealth) return;
-        if (_currentStoredEnergy <= 0) return;
-
+        if (CurrentHealth >= MaxHealth || _currentStoredEnergy <= 0) return;
         float healAmount = selfRepairRate * Time.deltaTime;
         float cost = healAmount * selfRepairCost;
 
@@ -54,9 +54,8 @@ public class Generator : Building, IHasRadius
             _repairAccumulator += healAmount;
             if (_repairAccumulator >= 1f)
             {
-                int healInt = Mathf.FloorToInt(_repairAccumulator);
-                Heal(healInt); 
-                _repairAccumulator -= healInt;
+                Heal(Mathf.FloorToInt(_repairAccumulator)); 
+                _repairAccumulator -= Mathf.FloorToInt(_repairAccumulator);
             }
         }
     }
@@ -70,29 +69,31 @@ public class Generator : Building, IHasRadius
         {
             if (b == this || !b.IsAlive) continue;
             if (Vector2.Distance(transform.position, b.transform.position) <= distributeRange)
-            {
-                if (b.CurrentEnergy < b.MaxEnergy) 
-                {
-                    targets.Add(b);
-                }
-            }
+                if (b.CurrentEnergy < b.MaxEnergy) targets.Add(b);
         }
 
         targets.Sort((a, b) => Vector2.Distance(transform.position, a.transform.position).CompareTo(Vector2.Distance(transform.position, b.transform.position)));
 
         int count = Mathf.Min(targets.Count, maxTargets);
+        bool distributed = false;
+
         for (int i = 0; i < count; i++)
         {
             float amount = Mathf.Min(distributeAmountPerTarget, _currentStoredEnergy);
             targets[i].AddEnergy(amount);
             _currentStoredEnergy -= amount;
+            distributed = true;
             if (_currentStoredEnergy <= 0) break;
         }
+
+        // Искры при раздаче
+        if (distributed && sparkEffect != null)
+            sparkEffect.Play();
     }
 
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, distributeRange); // ИСПРАВЛЕНО: убран range:
+        Gizmos.DrawWireSphere(transform.position, distributeRange);
     }
 }

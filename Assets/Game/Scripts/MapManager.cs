@@ -94,8 +94,7 @@ public class MapManager : MonoBehaviour
 
     private void UnlockColor(TileBase tileBase)
     {
-        if (tileBase is Tile standardTile)
-            standardTile.flags &= ~TileFlags.LockColor;
+        if (tileBase is Tile standardTile) standardTile.flags &= ~TileFlags.LockColor;
     }
 
     private void GenerateMap()
@@ -126,8 +125,7 @@ public class MapManager : MonoBehaviour
 
         OreType[] ores = { OreType.Lapis, OreType.Amethyst, OreType.Malachite, OreType.Ruby, OreType.Sulfur, OreType.Calcite };
 
-        for (int i = 0; i < ores.Length; i++)
-            TryPlaceOrePatch(ores[i], cx, cy, clearRadius);
+        for (int i = 0; i < ores.Length; i++) TryPlaceOrePatch(ores[i], cx, cy, clearRadius);
 
         int placedRocks = ores.Length;
         int attempts = 0;
@@ -135,8 +133,7 @@ public class MapManager : MonoBehaviour
         {
             attempts++;
             OreType ore = ores[_rng.Next(ores.Length)];
-            if (TryPlaceOrePatch(ore, cx, cy, clearRadius))
-                placedRocks++;
+            if (TryPlaceOrePatch(ore, cx, cy, clearRadius)) placedRocks++;
         }
 
         int placedVeins = 0; attempts = 0;
@@ -156,7 +153,6 @@ public class MapManager : MonoBehaviour
             
             Vector2Int veinPos = new Vector2Int(px, py);
             _tiles[px, py] = TileData.CreateVein(ore, amount, allVeinsInfinite);
-
             SpawnVeinGlow(veinPos, ore);
             placedVeins++;
         }
@@ -164,26 +160,22 @@ public class MapManager : MonoBehaviour
 
     private float GetDropMultiplier(OreType ore)
     {
-        foreach (var m in oreMultipliers)
-            if (m.Ore == ore) return m.DropMultiplier;
+        foreach (var m in oreMultipliers) if (m.Ore == ore) return m.DropMultiplier;
         return 1f;
     }
 
     private float GetVeinMultiplier(OreType ore)
     {
-        foreach (var m in oreMultipliers)
-            if (m.Ore == ore) return m.VeinAmountMultiplier;
+        foreach (var m in oreMultipliers) if (m.Ore == ore) return m.VeinAmountMultiplier;
         return 1f;
     }
 
     private void SpawnVeinGlow(Vector2Int pos, OreType ore)
     {
         if (veinGlowPrefab == null) return;
-
         Vector3 worldPos = GridToWorld(pos);
         GameObject go = Instantiate(veinGlowPrefab, worldPos, Quaternion.identity, transform);
         VeinGlow glow = go.GetComponent<VeinGlow>();
-        
         if (glow != null)
         {
             Color c = GetOreColor(ore);
@@ -212,7 +204,6 @@ public class MapManager : MonoBehaviour
         int baseDrop = _rng.Next(oreRockMinDrop, oreRockMaxDrop + 1);
         float mult = GetDropMultiplier(ore);
         int dropAmount = Mathf.RoundToInt(baseDrop * mult);
-
         bool placedAny = false;
 
         for (int dx = -oreRockPatchRadius; dx <= oreRockPatchRadius; dx++)
@@ -251,10 +242,7 @@ public class MapManager : MonoBehaviour
             if (tile.OreAmount <= 0 && !tile.OreInfinite) c.a = 0.3f; 
             tilemap.SetColor(cellPos, c);
         }
-        else
-        {
-            tilemap.SetColor(cellPos, Color.white);
-        }
+        else tilemap.SetColor(cellPos, Color.white);
 
         if (crackTilemap != null)
         {
@@ -264,10 +252,7 @@ public class MapManager : MonoBehaviour
                 int crackIndex = Mathf.Clamp(damageTaken - 1, 0, crackTiles.Length - 1);
                 crackTilemap.SetTile(cellPos, (crackTiles.Length > 0 && crackTiles[crackIndex] != null) ? crackTiles[crackIndex] : null);
             }
-            else
-            {
-                crackTilemap.SetTile(cellPos, null);
-            }
+            else crackTilemap.SetTile(cellPos, null);
         }
     }
 
@@ -310,17 +295,9 @@ public class MapManager : MonoBehaviour
         return _tiles[pos.x, pos.y];
     }
 
-    public bool IsWalkable(Vector2Int pos)
-    {
-        if (!InBounds(pos)) return false;
-        return _tiles[pos.x, pos.y].IsWalkable;
-    }
+    public bool IsWalkable(Vector2Int pos) => InBounds(pos) && _tiles[pos.x, pos.y].IsWalkable;
 
-    public bool IsSolid(Vector2Int pos)
-    {
-        if (!InBounds(pos)) return true;
-        return _tiles[pos.x, pos.y].IsWall;
-    }
+    public bool IsSolid(Vector2Int pos) => !InBounds(pos) || _tiles[pos.x, pos.y].IsWall;
 
     public bool DamageTile(Vector2Int pos, int damage)
     {
@@ -328,9 +305,7 @@ public class MapManager : MonoBehaviour
         TileData tile = _tiles[pos.x, pos.y];
         if (!tile.IsDestructible || tile.MaxHealth == int.MaxValue) return false;
 
-        // Звук копания (если это не вена)
-        if (!tile.IsVein && AudioManager.Instance != null)
-            AudioManager.Instance.PlayDig();
+        if (!tile.IsVein && AudioManager.Instance != null) AudioManager.Instance.PlayDig();
 
         tile.Health -= damage;
         if (tile.Health <= 0)
@@ -339,11 +314,7 @@ public class MapManager : MonoBehaviour
             _tiles[pos.x, pos.y] = TileData.CreateEmpty();
             RenderTile(pos);
             OnTileChanged?.Invoke(pos, TileData.CreateEmpty());
-
-            // Звук разрушения блока
-            if (AudioManager.Instance != null)
-                AudioManager.Instance.PlayBlockBreak();
-
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayBlockBreak();
             return true;
         }
 
@@ -362,26 +333,17 @@ public class MapManager : MonoBehaviour
         int mined = tile.OreInfinite ? amount : Mathf.Min(amount, tile.OreAmount);
         if (mined <= 0) return false;
 
-        // Звук добычи руды
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.PlayDig();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayDig();
 
         if (!tile.OreInfinite)
         {
             tile.OreAmount -= mined;
             _tiles[pos.x, pos.y] = tile;
-            
-            if (tile.OreAmount <= 0)
-            {
-                RenderTile(pos);
-                RemoveVeinGlow(pos);
-            }
+            if (tile.OreAmount <= 0) { RenderTile(pos); RemoveVeinGlow(pos); }
         }
 
         if (PlayerResources.Instance != null) PlayerResources.Instance.Add(tile.Ore, mined);
-        
-        if (FloatingTextSystem.Instance != null) 
-            FloatingTextSystem.ShowResourceGain(tile.Ore, mined, GridToWorld(pos), 0.6f);
+        if (FloatingTextSystem.Instance != null) FloatingTextSystem.ShowResourceGain(tile.Ore, mined, GridToWorld(pos), 0.6f);
 
         OnOreDropped?.Invoke(pos, tile.Ore, mined);
         OnTileChanged?.Invoke(pos, tile);
@@ -399,29 +361,51 @@ public class MapManager : MonoBehaviour
 
     public void CarveTunnel(Vector2Int start, Vector2Int end, int width = 1)
     {
-        int x0 = start.x;
-        int y0 = start.y;
-        int x1 = end.x;
-        int y1 = end.y;
+        int x0 = start.x; int y0 = start.y;
+        int x1 = end.x; int y1 = end.y;
         int halfWidth = width / 2;
 
         for (int dx = -1; dx <= 1; dx++)
             for (int dy = -1; dy <= 1; dy++)
-                CarveTileForTunnel(new Vector2Int(start.x + dx, start.y + dy));
+                CarveTileForTunnel(new Vector2Int(x0 + dx, y0 + dy));
 
-        int yStep = (y1 > y0) ? 1 : -1;
-        for (int y = y0; y != y1; y += yStep)
+        Vector2Int current = start;
+        int maxSteps = Mathf.Abs(x0 - x1) + Mathf.Abs(y0 - y1) + 50;
+        int steps = 0;
+
+        while (current != end && steps < maxSteps)
+        {
+            steps++;
+
+            // ИСПРАВЛЕНО: UnityEngine.Random вместо просто Random
+            if (UnityEngine.Random.value < 0.3f) 
+            {
+                Vector2Int[] dirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+                Vector2Int randomDir = dirs[UnityEngine.Random.Range(0, dirs.Length)];
+                Vector2Int newPos = current + randomDir;
+
+                if (newPos.x >= borderThickness && newPos.x < width - borderThickness &&
+                    newPos.y >= borderThickness && newPos.y < height - borderThickness)
+                {
+                    current = newPos;
+                }
+            }
+            else
+            {
+                if (current.x != end.x && (current.y == end.y || UnityEngine.Random.value > 0.5f))
+                    current.x += (end.x > current.x) ? 1 : -1;
+                else if (current.y != end.y)
+                    current.y += (end.y > current.y) ? 1 : -1;
+            }
+
             for (int w = -halfWidth; w <= halfWidth; w++)
-                CarveTileForTunnel(new Vector2Int(x0 + w, y));
+                for (int h = -halfWidth; h <= halfWidth; h++)
+                    CarveTileForTunnel(new Vector2Int(current.x + w, current.y + h));
+        }
 
-        int xStep = (x1 > x0) ? 1 : -1;
-        for (int x = x0; x != x1; x += xStep)
-            for (int w = -halfWidth; w <= halfWidth; w++)
-                CarveTileForTunnel(new Vector2Int(x, y1 + w));
-
-        for (int dx = -halfWidth; dx <= halfWidth; dx++)
-            for (int dy = -halfWidth; dy <= halfWidth; dy++)
-                CarveTileForTunnel(new Vector2Int(end.x + dx, end.y + dy));
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                CarveTileForTunnel(new Vector2Int(x1 + dx, y1 + dy));
     }
 
     private void CarveTileForTunnel(Vector2Int pos)

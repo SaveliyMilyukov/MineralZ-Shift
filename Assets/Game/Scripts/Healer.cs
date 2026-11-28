@@ -10,10 +10,13 @@ public class Healer : Building, IHasRadius
     [SerializeField] private int maxTargets = 3;
     [SerializeField] private float healRange = 5f;
 
-    // Реализация интерфейса IHasRadius
+    [Header("Visuals")]
+    [SerializeField] private LineRenderer healBeam; // НОВОЕ
+
     public float Radius => healRange;
 
     private float _healTimer;
+    private float _beamTimer;
 
     protected override void Update()
     {
@@ -29,8 +32,15 @@ public class Healer : Building, IHasRadius
                 {
                     TrySpendEnergy(energyCostPerHeal);
                     _healTimer = healInterval;
+                    _beamTimer = 0.2f; // Луч горит 0.2 сек
                 }
             }
+        }
+
+        if (healBeam != null)
+        {
+            if (_beamTimer > 0) _beamTimer -= Time.deltaTime;
+            else healBeam.enabled = false;
         }
     }
 
@@ -43,14 +53,10 @@ public class Healer : Building, IHasRadius
         {
             if (b == this || !b.IsAlive || b.CurrentHealth >= b.MaxHealth) continue;
             if (Vector2.Distance(transform.position, b.transform.position) <= healRange)
-            {
                 targets.Add(b);
-            }
         }
 
         if (targets.Count == 0) return false;
-
-        // Сортируем, чтобы лечить сначала самых раненых
         targets.Sort((a, b) => a.CurrentHealth.CompareTo(b.CurrentHealth)); 
         
         int count = Mathf.Min(targets.Count, maxTargets);
@@ -58,6 +64,21 @@ public class Healer : Building, IHasRadius
         {
             targets[i].Heal(Mathf.RoundToInt(healAmount));
         }
+
+        // Рисуем луч к первой цели (или можно сделать несколько лучей, но начнем с одного)
+        if (healBeam != null && targets.Count > 0)
+        {
+            healBeam.enabled = true;
+            healBeam.SetPosition(0, transform.position);
+            healBeam.SetPosition(1, targets[0].transform.position);
+        }
+
         return true;
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, healRange);
     }
 }

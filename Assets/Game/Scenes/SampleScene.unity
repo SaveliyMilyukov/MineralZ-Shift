@@ -1408,6 +1408,181 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b4da052e529ec5459a46278f8346c59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &200198552
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 200198553}
+  - component: {fileID: 200198559}
+  - component: {fileID: 200198558}
+  - component: {fileID: 200198557}
+  - component: {fileID: 200198556}
+  - component: {fileID: 200198555}
+  - component: {fileID: 200198554}
+  m_Layer: 5
+  m_Name: Trap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &200198553
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200198552}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 394616830}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 450, y: -150}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &200198554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200198552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b4da052e529ec5459a46278f8346c59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &200198555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200198552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a54940a36fe6007419499bd52a3194fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  content: 'Trap
+
+    <sul>10</sul>'
+--- !u!114 &200198556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200198552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b5357a9db1f1c44792ae50f3b4d9811, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buildingIndex: 9
+--- !u!114 &200198557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200198552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+    m_PressedColor: {r: 0.4, g: 0.4, b: 0.4, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 200198558}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 200198556}
+        m_TargetAssemblyTypeName: UIBuildButton, Assembly-CSharp
+        m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &200198558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200198552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1421414874, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &200198559
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200198552}
+  m_CullTransparentMesh: 1
 --- !u!1 &222020689
 GameObject:
   m_ObjectHideFlags: 0
@@ -1444,7 +1619,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   digMouseButton: 0
-  digCooldown: 0.25
   digRadius: 2.5
   sprintKey: 304
   rayLine: {fileID: 2100144317}
@@ -1476,6 +1650,7 @@ MonoBehaviour:
   digDamage: 1
   digRadius: 2.5
   mineAmountPerHit: 1
+  digCooldown: 0.175
   visualRenderer: {fileID: 12403049}
   spriteFacesRight: 0
 --- !u!4 &222020692
@@ -1574,6 +1749,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   giveStarterResources: 1
   starterResources: []
+  baseCapacity: 100
   logChanges: 1
 --- !u!114 &222020696
 MonoBehaviour:
@@ -1651,8 +1827,22 @@ MonoBehaviour:
     - Type: 5
       Amount: 40
     IsMine: 0
+  - Name: Spikes Trap
+    Prefab: {fileID: 7079394884955874916, guid: a967748dcfbdfa44ea0d810b10592967, type: 3}
+    Icon: {fileID: -1421414874, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
+    Costs:
+    - Type: 5
+      Amount: 10
+    IsMine: 0
+  - Name: Storage
+    Prefab: {fileID: 7079394884955874916, guid: 3168cfce954d5fa49a3dd390ddbd8f0c, type: 3}
+    Icon: {fileID: -750773598, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
+    Costs:
+    - Type: 6
+      Amount: 5
+    IsMine: 0
   buildRadius: 5
-  maxMines: 20
+  maxMines: 10
   validColor: {r: 0, g: 1, b: 0, a: 0.5}
   invalidColor: {r: 1, g: 0, b: 0, a: 0.5}
 --- !u!114 &222020697
@@ -2854,6 +3044,8 @@ RectTransform:
   - {fileID: 1387401867}
   - {fileID: 1627664969}
   - {fileID: 353528706}
+  - {fileID: 200198553}
+  - {fileID: 785244881}
   m_Father: {fileID: 1178839890}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3548,7 +3740,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.043137256, g: 0.043137256, b: 0.0627451, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -3654,13 +3846,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spawnPointPrefab: {fileID: 2749436607119640712, guid: ffa02233f9609b54db50656e2c675592, type: 3}
-  spawnPointsToCreate: 3
-  edgePadding: 2
-  minDistanceFromBase: 8
+  spawnPointsToCreate: 5
+  edgePadding: 3
+  minDistanceFromBase: 25
   minTunnelWidth: 1
   maxTunnelWidth: 2
+  maxConcurrentEnemies: 35
   target: {fileID: 222020692}
-  spawnInterval: 0.3
+  spawnInterval: 0.5
   waves:
   - Name: Wave 1
     Entries:
@@ -3705,6 +3898,9 @@ MonoBehaviour:
     - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
       Count: 2
       IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 6582410cbc80b7a4ea57b632e4e0cfc2, type: 3}
+      Count: 1
+      IsBoss: 1
   - Name: Wave 6
     Entries:
     - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
@@ -3719,13 +3915,16 @@ MonoBehaviour:
   - Name: Wave 7
     Entries:
     - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
-      Count: 6
+      Count: 2
       IsBoss: 0
     - EnemyPrefab: {fileID: 2042098567645450038, guid: cf925ab27363bcf47bcd60e2631e63c0, type: 3}
-      Count: 15
+      Count: 2
       IsBoss: 0
     - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
-      Count: 6
+      Count: 2
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 5
       IsBoss: 0
   - Name: Wave 8
     Entries:
@@ -3768,6 +3967,219 @@ MonoBehaviour:
       IsBoss: 0
     - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
       Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: af5aba76860d471408f9edcf7f6b6c15, type: 3}
+      Count: 1
+      IsBoss: 1
+  - Name: Wave 11
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+  - Name: Wave 12
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 10
+      IsBoss: 0
+  - Name: Wave 13
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 5
+      IsBoss: 0
+  - Name: Wave 14
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 12
+      IsBoss: 0
+  - Name: Wave 15
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 77f53bca8ecec1f4e912dd5197021136, type: 3}
+      Count: 1
+      IsBoss: 1
+  - Name: Wave 16
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+  - Name: Wave 17
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 10
+      IsBoss: 0
+  - Name: Wave 18
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 10
+      IsBoss: 0
+  - Name: Wave 19
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 10
+      IsBoss: 0
+  - Name: Wave 20
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 30
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 637721fc89115be418463fe7681c7104, type: 3}
+      Count: 1
+      IsBoss: 1
+  - Name: Wave 21
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 50
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 50
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 50
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 10
+      IsBoss: 0
+  - Name: Wave 22
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 50
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 50
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 50
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 10
+      IsBoss: 0
+  - Name: Wave 23
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 60
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 60
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 60
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 12
+      IsBoss: 0
+  - Name: Wave 24
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 70
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 70
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 70
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: ac00e75983e1eb04c86835bdbeafca64, type: 3}
+      Count: 15
+      IsBoss: 0
+  - Name: Wave 25
+    Entries:
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 2a5cafa9e3bcb5543bdf5156a5c28ae6, type: 3}
+      Count: 100
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: 1b3d9e6556075fd4eacc195ac4ca840f, type: 3}
+      Count: 100
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: bbcf4550cf4e4334f82d6663989d7318, type: 3}
+      Count: 100
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: f7a031001bf66f149b1ae0f4b9c62062, type: 3}
+      Count: 1
+      IsBoss: 1
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: cf925ab27363bcf47bcd60e2631e63c0, type: 3}
+      Count: 20
+      IsBoss: 0
+    - EnemyPrefab: {fileID: 2042098567645450038, guid: c1f709ef5f9886a419ee0fb01aaf2f89, type: 3}
+      Count: 50
       IsBoss: 0
 --- !u!4 &520037918
 Transform:
@@ -3977,7 +4389,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 222020691}
   enemyGenerator: {fileID: 520037917}
-  nightsToSurvive: 12
+  nightsToSurvive: 25
   clearEnemiesAtDawn: 1
   logGameEvents: 1
 --- !u!114 &683583049
@@ -4492,6 +4904,181 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b4da052e529ec5459a46278f8346c59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &785244880
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 785244881}
+  - component: {fileID: 785244887}
+  - component: {fileID: 785244886}
+  - component: {fileID: 785244885}
+  - component: {fileID: 785244884}
+  - component: {fileID: 785244883}
+  - component: {fileID: 785244882}
+  m_Layer: 5
+  m_Name: Storage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &785244881
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785244880}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 394616830}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &785244882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785244880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b4da052e529ec5459a46278f8346c59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &785244883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785244880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a54940a36fe6007419499bd52a3194fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  content: 'Storage
+
+    <cal>5</cal>'
+--- !u!114 &785244884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785244880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b5357a9db1f1c44792ae50f3b4d9811, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buildingIndex: 10
+--- !u!114 &785244885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785244880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+    m_PressedColor: {r: 0.4, g: 0.4, b: 0.4, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 785244886}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 785244884}
+        m_TargetAssemblyTypeName: UIBuildButton, Assembly-CSharp
+        m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &785244886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785244880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -750773598, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &785244887
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785244880}
+  m_CullTransparentMesh: 1
 --- !u!1 &791566831
 GameObject:
   m_ObjectHideFlags: 0
@@ -6081,7 +6668,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 12, y: 12, z: 1}
+  m_LocalScale: {x: 10, y: 10, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 222020692}
@@ -6667,22 +7254,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca4d5bbc065b6ad4d93906030dd1ed78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 80
-  height: 32
+  width: 120
+  height: 48
   borderThickness: 2
-  destructibleHP: 3
-  oreRockPatches: 24
+  destructibleHP: 4
+  oreRockPatches: 40
   oreRockPatchRadius: 3
-  oreRockHP: 4
+  oreRockHP: 6
   oreRockMinDrop: 3
   oreRockMaxDrop: 7
   oreMultipliers:
   - Ore: 6
-    DropMultiplier: 1
+    DropMultiplier: 1.5
     VeinAmountMultiplier: 1.3
-  veinCount: 14
-  veinMinAmount: 40
-  veinMaxAmount: 120
+  veinCount: 20
+  veinMinAmount: 50
+  veinMaxAmount: 150
   allVeinsInfinite: 0
   veinGlowPrefab: {fileID: 2609324929267329946, guid: 1ee8c6e0823d36045b3d44cc32be4a05, type: 3}
   glowAlpha: 0.02
@@ -10068,7 +10655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   overlayRenderer: {fileID: 2103270703}
-  dayAlpha: 0.35
+  dayAlpha: 0.45
   nightAlpha: 1
   transitionSpeed: 0.1
 --- !u!4 &2103270705
@@ -10275,7 +10862,7 @@ MonoBehaviour:
   malachiteColor: {r: 0.22051503, g: 0.72300005, b: 0.2820941, a: 1}
   rubyColor: {r: 0.872, g: 0.14998399, b: 0.14998399, a: 1}
   sulfurColor: {r: 1, g: 0.76, b: 0.19999999, a: 1}
-  calciteColor: {r: 1, g: 0.7607843, b: 0.2, a: 1}
+  calciteColor: {r: 0.7529412, g: 0.2784314, b: 0.078431375, a: 1}
 --- !u!114 &2123072135
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -23,7 +23,7 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
 
     public event Action<Enemy> OnDeath;
 
-    protected float speedMultiplier = 1f; // НОВОЕ: Для замедления
+    protected float speedMultiplier = 1f; 
     protected float slowTimer = 0f;
 
     protected Transform target;
@@ -90,12 +90,9 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
 
     public virtual void OnDespawn() => OnDeath = null;
 
-    // НОВЫЙ МЕТОД: Замедление
     public void ApplySlow(float multiplier, float duration)
     {
-        if (speedMultiplier > multiplier || slowTimer <= 0)
-            speedMultiplier = multiplier;
-        
+        if (speedMultiplier > multiplier || slowTimer <= 0) speedMultiplier = multiplier;
         slowTimer = Mathf.Max(slowTimer, duration);
     }
 
@@ -106,7 +103,6 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
 
         _statusBar?.UpdateBars(currentHealth, maxHealth, 0, 0, 0, 0);
 
-        // Таймер замедления
         if (slowTimer > 0)
         {
             slowTimer -= Time.deltaTime;
@@ -154,6 +150,8 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
         foreach (var b in buildings)
         {
             if (!b.IsAlive) continue;
+            if (b.IsInvisible && !b.IsRevealed) continue; 
+
             float d = Vector2.Distance(transform.position, b.transform.position);
             if (d < minDist)
             {
@@ -177,7 +175,6 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
             else visualRenderer.flipX = spriteFacesRight;
         }
 
-        // Применяем скорость с учетом множителя
         float currentSpeed = moveSpeed * speedMultiplier;
         rb.MovePosition(rb.position + moveInput * currentSpeed * Time.fixedDeltaTime);
     }
@@ -224,13 +221,11 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
             pathIndex = 1;
     }
 
-     protected virtual void AttackBuilding(Vector2Int pos)
+    protected virtual void AttackBuilding(Vector2Int pos)
     {
         if (attackTimer > 0f) return;
         attackTimer = attackCooldown;
-        
-        if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack(); // ЗВУК
-
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack();
         Building b = BuildingManager.Instance.GetBuilding(pos);
         if (b != null) b.TakeDamage(attackDamage);
     }
@@ -257,13 +252,11 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
 
     protected virtual void DropLoot() { }
 
-       protected virtual void TryAttack()
+    protected virtual void TryAttack()
     {
         if (attackTimer > 0f) return;
         attackTimer = attackCooldown;
-        
-        if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack(); // ЗВУК
-        
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack();
         AttackPlayer();
     }
 }

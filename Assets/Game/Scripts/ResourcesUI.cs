@@ -19,7 +19,6 @@ public class ResourcesUI : MonoBehaviour
     {
         if (PlayerResources.Instance != null)
             PlayerResources.Instance.OnResourceChanged += OnResourceChanged;
-        
         UpdateUI();
     }
 
@@ -29,15 +28,11 @@ public class ResourcesUI : MonoBehaviour
             PlayerResources.Instance.OnResourceChanged -= OnResourceChanged;
     }
 
-    private void OnResourceChanged(OreType type, int amount)
-    {
-        UpdateUI();
-    }
+    private void OnResourceChanged(OreType type, int current, int max) => UpdateUI();
 
     private void UpdateUI()
     {
-        if (targetText == null) return;
-        if (PlayerResources.Instance == null) return;
+        if (targetText == null || PlayerResources.Instance == null) return;
 
         StringBuilder sb = new StringBuilder();
         Append(sb, OreType.Lapis, lapisColor);
@@ -52,10 +47,11 @@ public class ResourcesUI : MonoBehaviour
 
     private void Append(StringBuilder sb, OreType type, Color color)
     {
-        int amount = PlayerResources.Instance.Get(type);
-        if (amount <= 0) return;
+        int cur = PlayerResources.Instance.Get(type);
+        int max = PlayerResources.Instance.GetMax(type);
+        if (cur <= 0 && max <= 0) return;
 
         string hex = ColorUtility.ToHtmlStringRGB(color);
-        sb.AppendLine($"<color=#{hex}>{type}: {amount}</color>");
+        sb.AppendLine($"<color=#{hex}>{type}: {cur}/{max}</color>");
     }
 }

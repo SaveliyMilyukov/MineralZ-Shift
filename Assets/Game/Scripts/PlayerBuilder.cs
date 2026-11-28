@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class PlayerBuilder : MonoBehaviour
@@ -13,13 +12,13 @@ public class PlayerBuilder : MonoBehaviour
         public GameObject Prefab;
         public Sprite Icon;
         public List<ResourceCost> Costs = new List<ResourceCost>();
-        public bool IsMine; // НОВОЕ: Отметить префабы шахт
+        public bool IsMine;
     }
 
     [Header("Buildings Config")]
     [SerializeField] private List<BuildingEntry> availableBuildings = new List<BuildingEntry>();
     [SerializeField] private float buildRadius = 5f;
-    [SerializeField] private int maxMines = 20; // НОВОЕ: Лимит шахт
+    [SerializeField] private int maxMines = 20;
 
     [Header("Ghost Visuals")]
     [SerializeField] private Color validColor = new Color(0f, 1f, 0f, 0.5f);
@@ -60,10 +59,7 @@ public class PlayerBuilder : MonoBehaviour
         _ghostRadius.Hide();
     }
 
-    public int GetCurrentMineCount()
-    {
-        return FindObjectsByType<Mine>(FindObjectsSortMode.None).Length;
-    }
+    public int GetCurrentMineCount() => FindObjectsByType<Mine>(FindObjectsSortMode.None).Length;
 
     void Update()
     {
@@ -87,20 +83,13 @@ public class PlayerBuilder : MonoBehaviour
 
     public void SelectBuildingByIndex(int index)
     {
-        if (index < 0 || index >= availableBuildings.Count) return;
-        SelectBuilding(availableBuildings[index]);
+        if (index >= 0 && index < availableBuildings.Count) SelectBuilding(availableBuildings[index]);
     }
 
     public void SelectBuilding(BuildingEntry entry)
     {
-        if (_resources == null || !_resources.CanAfford(entry.Costs)) return;
-
-        // Проверка лимита шахт
-        if (entry.IsMine && GetCurrentMineCount() >= maxMines)
-        {
-            Debug.Log("[PlayerBuilder] Mine limit reached!");
-            return;
-        }
+        if (!_resources.CanAfford(entry.Costs)) return;
+        if (entry.IsMine && GetCurrentMineCount() >= maxMines) return;
 
         CurrentSelection = entry;
         _ghost.SetActive(true);
@@ -113,16 +102,8 @@ public class PlayerBuilder : MonoBehaviour
         _selectedUsesEnergy = prefabBuilding != null && prefabBuilding.MaxEnergy > 0;
 
         IHasRadius hasRadius = entry.Prefab.GetComponent<IHasRadius>();
-        if (hasRadius != null)
-        {
-            _currentGhostRadius = hasRadius.Radius;
-            _ghostRadius.Show(_currentGhostRadius);
-        }
-        else
-        {
-            _currentGhostRadius = 0f;
-            _ghostRadius.Hide();
-        }
+        if (hasRadius != null) { _currentGhostRadius = hasRadius.Radius; _ghostRadius.Show(_currentGhostRadius); }
+        else { _currentGhostRadius = 0f; _ghostRadius.Hide(); }
 
         RefreshActiveRadii();
     }
@@ -135,22 +116,57 @@ public class PlayerBuilder : MonoBehaviour
         var allMono = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
         foreach (var mono in allMono)
         {
+            // 1. Радиусы того же типа здания (например, пушки при постройке пушки)
             if (mono.GetType() == _selectedBuildingType && mono is IHasRadius hasRadius)
             {
                 RadiusCircle circle = mono.GetComponent<RadiusCircle>();
-                if (circle != null) { circle.Show(hasRadius.Radius); _activeRadii.Add(circle); }
+                if (circle != null)
+                {
+                    circle.Show(hasRadius.Radius);
+                    _activeRadii.Add(circle);
+                }
             }
-            else if ((_selectedUsesEnergy || _selectedBuildingType == typeof(Generator)) && mono is Generator gen)
+            // 2. Радиусы генераторов
+            else if (mono is Generator gen)
             {
-                RadiusCircle circle = mono.GetComponent<RadiusCircle>();
-                if (circle != null && !_activeRadii.Contains(circle)) { circle.Show(gen.Radius); _activeRadii.Add(circle); }
+                bool showGenRadii = false;
+                
+                // Если строим генератор - показываем нормально
+                if (_selectedBuildingType == typeof(Generator))
+                    showGenRadii = true;
+                // Если строим энергопотребитель (пушка, лекарь, аура) - показываем тускло
+                else if (_selectedUsesEnergy)
+                    showGenRadii = true;
+                // Если строим что-то другое (стена, склад) - не показываем вообще (оставляем false)
+
+                if (showGenRadii)
+                {
+                    RadiusCircle circle = mono.GetComponent<RadiusCircle>();
+                    if (circle != null && !_activeRadii.Contains(circle))
+                    {
+                        circle.Show(gen.Radius);
+                        _activeRadii.Add(circle);
+                    }
+                }
             }
         }
 
-        if (_activeRadii.Count > 3)
+        // Применяем базовые альфы и затухание при большом количестве
+        float fadeMultiplier = _activeRadii.Count > 3 ? 1f / Mathf.Sqrt(_activeRadii.Count) : 1f;
+        
+        foreach (var circle in _activeRadii)
         {
-            float alpha = Mathf.Max(0.05f, 0.3f / Mathf.Sqrt(_activeRadii.Count));
-            foreach (var circle in _activeRadii) circle.SetAlpha(alpha);
+            float baseAlpha = 0.3f; // По умолчанию нормальный
+            
+            // Если это генератор, но строим НЕ генератор (а потребитель), делаем тусклым
+            if (circle.GetComponent<Generator>() != null && _selectedBuildingType != typeof(Generator))
+            {
+                baseAlpha = 0.15f;
+            }
+
+            // Ограничиваем минимальную альфу, чтобы совсем не исчезло
+            float finalAlpha = Mathf.Max(0.05f, baseAlpha * fadeMultiplier);
+            circle.SetAlpha(finalAlpha);
         }
     }
 
@@ -164,8 +180,7 @@ public class PlayerBuilder : MonoBehaviour
     {
         Vector3 mouse = Input.mousePosition;
         mouse.z = -_camera.transform.position.z;
-        Vector3 world = _camera.ScreenToWorldPoint(mouse);
-        return MapManager.Instance.WorldToGrid(world);
+        return MapManager.Instance.WorldToGrid(_camera.ScreenToWorldPoint(mouse));
     }
 
     private void UpdateGhostPosition()
@@ -174,7 +189,6 @@ public class PlayerBuilder : MonoBehaviour
         _ghost.transform.position = MapManager.Instance.GridToWorld(cell);
         
         bool canPlace = CanPlaceAt(cell);
-        // Дополнительная проверка для призрака шахты
         if (CurrentSelection.IsMine && GetCurrentMineCount() >= maxMines) canPlace = false;
         
         _ghostRenderer.color = canPlace ? validColor : invalidColor;
@@ -186,15 +200,13 @@ public class PlayerBuilder : MonoBehaviour
         if (!MapManager.Instance.InBounds(cell)) return false;
         if (Vector2.Distance(transform.position, MapManager.Instance.GridToWorld(cell)) > buildRadius) return false;
         if (BuildingManager.Instance != null && BuildingManager.Instance.IsOccupied(cell)) return false;
-        TileData tile = MapManager.Instance.GetTile(cell);
-        return tile.Type == TileType.Empty;
+        return MapManager.Instance.GetTile(cell).Type == TileType.Empty;
     }
 
     private void TryPlaceBuilding()
     {
         Vector2Int cell = GetTargetCell();
-        if (!CanPlaceAt(cell)) return;
-        if (CurrentSelection.IsMine && GetCurrentMineCount() >= maxMines) return;
+        if (!CanPlaceAt(cell) || (CurrentSelection.IsMine && GetCurrentMineCount() >= maxMines)) return;
 
         if (_resources.Spend(CurrentSelection.Costs))
         {

@@ -7,7 +7,7 @@ public class Building : MonoBehaviour, IDamageable
     [SerializeField] protected int maxHealth = 100;
     [SerializeField] protected int currentHealth;
     
-    [Header("Regular Shield (Regenerating)")]
+    [Header("Regular Shield")]
     [SerializeField] protected int maxShield = 0;
     [SerializeField] protected int currentShield;
     [SerializeField] protected float shieldRegenDelay = 3f; 
@@ -21,6 +21,13 @@ public class Building : MonoBehaviour, IDamageable
     [SerializeField] protected bool canRegen = true;
     [SerializeField] protected float healthRegenRate = 1f;
     [SerializeField] protected float energyCostPerHP = 2f;
+
+    [Header("Stealth System")]
+    [SerializeField] protected bool isInvisible = false;
+    public bool IsInvisible => isInvisible;
+    
+    // Если true, враги могут видеть здание (например, рядом детектор)
+    public bool IsRevealed { get; set; } = false;
 
     public Vector2Int GridPosition { get; set; }
     public int CurrentHealth => currentHealth;
@@ -37,8 +44,6 @@ public class Building : MonoBehaviour, IDamageable
     protected float _regenAccumulator;
     private float _shieldRegenTimer;
     private List<ResourceCost> _buildCosts = new List<ResourceCost>();
-    
-    // Ссылка на активный аура-щит (если он есть)
     private ShieldBubble _activeShieldBubble;
 
     protected virtual void Awake()
@@ -70,10 +75,7 @@ public class Building : MonoBehaviour, IDamageable
     {
         if (maxShield > 0 && currentShield < maxShield)
         {
-            if (_shieldRegenTimer > 0)
-            {
-                _shieldRegenTimer -= Time.deltaTime;
-            }
+            if (_shieldRegenTimer > 0) _shieldRegenTimer -= Time.deltaTime;
             else
             {
                 currentShield += Mathf.CeilToInt(shieldRegenRate * Time.deltaTime);
@@ -108,11 +110,7 @@ public class Building : MonoBehaviour, IDamageable
 
     public virtual bool HasEnergy(float amount) => currentEnergy >= amount;
 
-    // Вызывается Аура-башней
-    public virtual void AttachShieldBubble(ShieldBubble bubble)
-    {
-        _activeShieldBubble = bubble;
-    }
+    public virtual void AttachShieldBubble(ShieldBubble bubble) => _activeShieldBubble = bubble;
 
     public virtual void OnPlaced()
     {
@@ -139,15 +137,8 @@ public class Building : MonoBehaviour, IDamageable
     public virtual void TakeDamage(int amount)
     {
         if (!IsAlive) return;
+        if (_activeShieldBubble != null) { _activeShieldBubble.TakeDamage(amount); return; }
 
-        // Если есть аура-щит, весь урон идет в него
-        if (_activeShieldBubble != null)
-        {
-            _activeShieldBubble.TakeDamage(amount);
-            return; // Здание не получает урон
-        }
-
-        // Иначе урон идет в обычный щит
         if (amount > 0 && currentShield > 0)
         {
             int shieldDamage = Mathf.Min(currentShield, amount);
@@ -156,7 +147,6 @@ public class Building : MonoBehaviour, IDamageable
             _shieldRegenTimer = shieldRegenDelay; 
         }
 
-        // И остаток в HP
         if (amount > 0)
         {
             currentHealth -= amount;

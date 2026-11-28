@@ -740,7 +740,7 @@ TextureImporter:
         width: 12
         height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -748,6 +748,153 @@ TextureImporter:
       bones: []
       spriteID: 9e7b7baac62742f4fb597cf16c5e4afe
       internalID: 710036692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: B_Storage
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 638
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25d76bec2a2460e409f69154ab31b432
+      internalID: -750773598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: B_Trap
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 573
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1908410e37725b441badb417d970b36a
+      internalID: -1421414874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss 1
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 404
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b934e0780681dd47b174364fa9eac8c
+      internalID: 2131067455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss 2
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 417
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08d15a6df888df142a8f800eb5ccb10e
+      internalID: -723524938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss 3
+      rect:
+        serializedVersion: 2
+        x: 2146
+        y: 313
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57cf0beefd528f44cb007600a9176664
+      internalID: -736206600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss 4
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 248
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ed4caefc2317d24aa08c76d2b04b194
+      internalID: -764514346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss 5
+      rect:
+        serializedVersion: 2
+        x: 2211
+        y: 261
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73c9c5751048472458adc471dc8626f0
+      internalID: 1173449686
       vertices: []
       indices: 
       edges: []
@@ -770,7 +917,14 @@ TextureImporter:
       B_Cannon: -1736120266
       B_Gate: 1422772028
       B_Generator: -800597206
+      B_Storage: -750773598
+      B_Trap: -1421414874
       B_Wall: 1322584939
+      Boss 1: 2131067455
+      Boss 2: -723524938
+      Boss 3: -736206600
+      Boss 4: -764514346
+      Boss 5: 1173449686
       Cave: 697778741
       DottedRay: 487853049
       Enemy: 1671345824

@@ -5,7 +5,6 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Input")]
     [SerializeField] private int digMouseButton = 0;
-    [SerializeField] private float digCooldown = 0.25f;
     [SerializeField] private float digRadius = 2.5f;
     [SerializeField] private KeyCode sprintKey = KeyCode.LeftShift;
 
@@ -45,21 +44,13 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // Отмена сноса только по ПКМ
-        if (Input.GetMouseButtonDown(1) && IsDemolishMode)
-        {
-            SetDemolishMode(false);
-        }
+        if (Input.GetMouseButtonDown(1) && IsDemolishMode) SetDemolishMode(false);
 
         HandleMovementInput();
         HandleActionInput();
     }
 
-    // --- НОВЫЕ МЕТОДЫ ДЛЯ СНОСА ---
-    public void ToggleDemolishMode()
-    {
-        SetDemolishMode(!IsDemolishMode);
-    }
+    public void ToggleDemolishMode() => SetDemolishMode(!IsDemolishMode);
 
     public void SetDemolishMode(bool state)
     {
@@ -70,7 +61,6 @@ public class PlayerController : MonoBehaviour
         if (IsDemolishMode && _builder != null && _builder.CurrentSelection != null)
             _builder.ClearSelection();
     }
-    // -----------------------------
 
     private void HandleMovementInput()
     {
@@ -90,9 +80,9 @@ public class PlayerController : MonoBehaviour
 
         Vector3 mouseWorld = _camera.ScreenToWorldPoint(Input.mousePosition);
         mouseWorld.z = 0f;
-
-        bool isBuilding = _builder != null && _builder.CurrentSelection != null;
+        Vector2Int mouseCell = MapManager.Instance.WorldToGrid(mouseWorld);
         
+        bool isBuilding = _builder != null && _builder.CurrentSelection != null;
         if (isBuilding)
         {
             if (digHighlight != null) digHighlight.enabled = false;
@@ -100,23 +90,34 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        Vector2Int hitCell = UpdateRayAndGetHitCell(mouseWorld);
-
+        // --- ФИКС СНОСА ---
         if (IsDemolishMode)
         {
-            UpdateDemolishHighlight(hitCell);
-            
-            if (Input.GetMouseButtonDown(0) && hitCell.x != -999)
+            bool inRange = Vector2.Distance(transform.position, MapManager.Instance.GridToWorld(mouseCell)) <= digRadius + 0.5f;
+            bool hasBuilding = BuildingManager.Instance.IsOccupied(mouseCell);
+
+            UpdateHighlight(mouseCell, inRange && hasBuilding ? demolishColor : invalidColor);
+
+            // Рисуем луч прямо до мыши
+            if (rayLine != null)
             {
-                if (_builder != null) _builder.TryDemolish(hitCell);
-                // Режим сноса БОЛЬШЕ НЕ СБРАСЫВАЕТСЯ ЗДЕСЬ
+                rayLine.enabled = true;
+                rayLine.SetPosition(0, transform.position);
+                rayLine.SetPosition(1, MapManager.Instance.GridToWorld(mouseCell));
+            }
+
+            if (Input.GetMouseButtonDown(0) && inRange && hasBuilding)
+            {
+                _builder.TryDemolish(mouseCell);
             }
             return; 
         }
+        // ------------------
 
-        UpdateDigHighlight(hitCell);
+        Vector2Int hitCell = UpdateRayAndGetHitCell(mouseWorld);
 
-        // ... (остальной код открытия шахты, ворот и копания без изменений) ...
+        UpdateHighlight(hitCell, GetHighlightColor(hitCell));
+
         if (Input.GetMouseButtonDown(0) && hitCell.x != -999)
         {
             Building b = BuildingManager.Instance.GetBuilding(hitCell);
@@ -129,7 +130,7 @@ public class PlayerController : MonoBehaviour
 
         if (Input.GetMouseButtonDown(1) && hitCell.x != -999)
         {
-            Building b = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuilding(hitCell) : null;
+            Building b = BuildingManager.Instance.GetBuilding(hitCell);
             if (b is Gate gate) { gate.Toggle(); return; }
         }
 
@@ -141,7 +142,7 @@ public class PlayerController : MonoBehaviour
             _digTimer -= Time.deltaTime;
             if (_digTimer <= 0f)
             {
-                _digTimer = digCooldown;
+                _digTimer = _character.DigCooldown; // Берем из персонажа
                 _character.TryDigAt(hitCell);
             }
         }
@@ -160,19 +161,11 @@ public class PlayerController : MonoBehaviour
             Vector2 p = playerPos + dir * d;
             Vector2Int cell = MapManager.Instance.WorldToGrid(p);
             
-            if (IsDemolishMode)
+            if (MapManager.Instance.IsSolid(cell) || BuildingManager.Instance.IsOccupied(cell))
             {
-                if (BuildingManager.Instance != null && BuildingManager.Instance.IsOccupied(cell))
-                {
-                    hitCell = cell; lineEndPoint = MapManager.Instance.GridToWorld(cell); break;
-                }
-            }
-            else
-            {
-                if (MapManager.Instance.IsSolid(cell) || (BuildingManager.Instance != null && BuildingManager.Instance.IsOccupied(cell)))
-                {
-                    hitCell = cell; lineEndPoint = MapManager.Instance.GridToWorld(cell); break;
-                }
+                hitCell = cell; 
+                lineEndPoint = MapManager.Instance.GridToWorld(cell); 
+                break;
             }
         }
 
@@ -185,27 +178,22 @@ public class PlayerController : MonoBehaviour
         return hitCell;
     }
 
-    private void UpdateDigHighlight(Vector2Int cell)
+    private void UpdateHighlight(Vector2Int cell, Color color)
     {
         if (digHighlight == null) return;
         if (cell.x == -999) { digHighlight.enabled = false; return; }
         digHighlight.enabled = true;
         digHighlight.transform.position = MapManager.Instance.GridToWorld(cell);
-
-        TileData tile = MapManager.Instance.GetTile(cell);
-        Building b = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuilding(cell) : null;
-
-        if (b != null) digHighlight.color = demolishColor;
-        else if (tile.IsDestructible || tile.IsVein) digHighlight.color = validColor;
-        else digHighlight.color = invalidColor;
+        digHighlight.color = color;
     }
 
-    private void UpdateDemolishHighlight(Vector2Int cell)
+    private Color GetHighlightColor(Vector2Int cell)
     {
-        if (digHighlight == null) return;
-        if (cell.x == -999) { digHighlight.enabled = false; return; }
-        digHighlight.enabled = true;
-        digHighlight.transform.position = MapManager.Instance.GridToWorld(cell);
-        digHighlight.color = demolishColor; 
+        TileData tile = MapManager.Instance.GetTile(cell);
+        Building b = BuildingManager.Instance.GetBuilding(cell);
+
+        if (b != null) return demolishColor;
+        if (tile.IsDestructible || tile.IsVein) return validColor;
+        return invalidColor;
     }
 }
