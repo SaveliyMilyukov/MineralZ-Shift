@@ -22,17 +22,32 @@ public class BossHealthUI : MonoBehaviour
     public void ShowBoss(Enemy boss)
     {
         _currentBoss = boss;
+        if (bossNameText != null) bossNameText.text = boss.name.Replace("(Clone)", "").ToUpper();
         if (panel != null) panel.SetActive(true);
-        if (bossNameText != null) bossNameText.text = boss.name.Replace("(Clone)", "");
     }
 
     void Update()
     {
+        // Если босс умер, ушел в пул или его нет на сцене
         if (_currentBoss == null || !_currentBoss.IsAlive)
         {
-            if (panel != null && panel.activeSelf) panel.SetActive(false);
-            return;
+            // Пытаемся найти живого босса на карте, вдруг он просто переродился
+            Boss[] bosses = FindObjectsByType<Boss>(FindObjectsSortMode.None);
+            if (bosses.Length > 0)
+            {
+                _currentBoss = bosses[0];
+                if (bossNameText != null) bossNameText.text = _currentBoss.name.Replace("(Clone)", "").ToUpper();
+            }
+            else
+            {
+                if (panel != null && panel.activeSelf) panel.SetActive(false);
+                _currentBoss = null;
+                return;
+            }
         }
+
+        // Обновляем полоску
+        if (panel != null && !panel.activeSelf) panel.SetActive(true);
 
         if (healthFillImage != null && _currentBoss.MaxHealth > 0)
         {

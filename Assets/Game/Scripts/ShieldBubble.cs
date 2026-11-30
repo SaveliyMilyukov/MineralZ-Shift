@@ -9,6 +9,7 @@ public class ShieldBubble : MonoBehaviour
     private float _currentHealth;
     private float _lifetimeTimer;
     private Building _targetBuilding;
+    private WorldStatusBar _statusBar;
 
     public void Setup(Building building, float health, float duration)
     {
@@ -17,6 +18,12 @@ public class ShieldBubble : MonoBehaviour
         _currentHealth = maxHealth;
         lifetime = duration;
         _lifetimeTimer = lifetime;
+
+        // Инициализация полоски
+        _statusBar = GetComponentInChildren<WorldStatusBar>();
+        if (_statusBar == null) _statusBar = gameObject.AddComponent<WorldStatusBar>();
+        _statusBar.Initialize();
+        UpdateUI();
     }
 
     void Update()
@@ -27,24 +34,23 @@ public class ShieldBubble : MonoBehaviour
             return;
         }
 
-        // Следуем за зданием
         transform.position = _targetBuilding.transform.position;
 
-        // Таймер жизни
         _lifetimeTimer -= Time.deltaTime;
-        if (_lifetimeTimer <= 0)
-        {
-            Destroy(gameObject);
-        }
+        if (_lifetimeTimer <= 0) Destroy(gameObject);
     }
 
     public void TakeDamage(float damage)
     {
         _currentHealth -= damage;
-        if (_currentHealth <= 0)
-        {
-            // Визуальный эффект разрушения (можно добавить партиклы)
-            Destroy(gameObject);
-        }
+        UpdateUI();
+
+        if (_currentHealth <= 0) Destroy(gameObject);
+    }
+
+    private void UpdateUI()
+    {
+        if (_statusBar != null)
+            _statusBar.UpdateBars((int)_currentHealth, (int)maxHealth, 0, 0, 0, 0);
     }
 }

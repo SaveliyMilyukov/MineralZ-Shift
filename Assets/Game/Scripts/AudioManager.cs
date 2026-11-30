@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.IO;
 
 public class AudioManager : MonoBehaviour
 {
@@ -20,7 +19,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private SoundData[] digSounds;
     [SerializeField] private SoundData[] blockBreakSounds;
     [SerializeField] private SoundData[] shootSounds;
-    [SerializeField] private SoundData[] enemyAttackSounds; // НОВОЕ
+    [SerializeField] private SoundData[] enemyAttackSounds;
     [SerializeField] private SoundData[] enemyDeathSounds;
     [SerializeField] private SoundData[] pickupSounds;
     [SerializeField] private SoundData[] footstepSounds;
@@ -41,25 +40,15 @@ public class AudioManager : MonoBehaviour
     private int _currentSourceIndex = 0;
     private AudioSource _ambienceSource;
 
-    // --- АВТОСПАВН ---
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
     {
         if (Instance == null)
         {
-            // Пытаемся загрузить префаб из папки Resources
             GameObject prefab = Resources.Load<GameObject>("AudioManager");
-            if (prefab != null)
-            {
-                Instantiate(prefab);
-            }
-            else
-            {
-                Debug.LogWarning("AudioManager prefab not found in Resources folder! Please create one and put it in Assets/Resources/AudioManager.prefab");
-            }
+            if (prefab != null) Instantiate(prefab);
         }
     }
-    // ------------------
 
     void Awake()
     {
@@ -69,7 +58,7 @@ public class AudioManager : MonoBehaviour
 
         LoadSettings();
 
-        _sourcePool = new AudioSource[20]; // Увеличили пул
+        _sourcePool = new AudioSource[20];
         for (int i = 0; i < _sourcePool.Length; i++)
         {
             _sourcePool[i] = gameObject.AddComponent<AudioSource>();
@@ -97,7 +86,6 @@ public class AudioManager : MonoBehaviour
     private void PlayRandom(SoundData[] sounds, float categoryVolume, float pitchMult = 1f)
     {
         if (sounds == null || sounds.Length == 0) return;
-        
         SoundData data = sounds[Random.Range(0, sounds.Length)];
         if (data.Clip == null) return;
 
@@ -115,7 +103,6 @@ public class AudioManager : MonoBehaviour
     public void PlayEnemyDeath() => PlayRandom(enemyDeathSounds, sfxVolume);
     public void PlayPickup() => PlayRandom(pickupSounds, sfxVolume, 1.2f);
     public void PlayFootstep() => PlayRandom(footstepSounds, sfxVolume * 0.6f); 
-    
     public void PlayUIHover() => PlayRandom(uiHoverSounds, sfxVolume);
     public void PlayUIClick() => PlayRandom(uiClickSounds, sfxVolume);
 

@@ -15,12 +15,12 @@ public class GameManager : MonoBehaviour
     [Header("Rules")]
     [SerializeField] private bool clearEnemiesAtDawn = true;
 
-    [Header("Debug")]
-    [SerializeField] private bool logGameEvents = true;
-
     public GameState State { get; private set; }
     public int NightsSurvived { get; private set; }
-    public int NightsToSurvive => nightsToSurvive;
+    public int EnemiesKilled { get; private set; } 
+    public int BlocksDug { get; private set; } // Статистика блоков
+
+    public int NightsToSurvive => nightsToSurvive; 
 
     public event Action<GameState> OnStateChanged;
     public event Action OnGameWon;
@@ -30,46 +30,27 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
     }
 
     void Start()
     {
-        if (player == null)
-            player = FindFirstObjectByType<PlayerCharacter>();
+        if (player == null) player = FindFirstObjectByType<PlayerCharacter>();
+        if (enemyGenerator == null) enemyGenerator = FindFirstObjectByType<EnemyGenerator>();
 
-        if (enemyGenerator == null)
-            enemyGenerator = FindFirstObjectByType<EnemyGenerator>();
-
-        if (player != null)
-        {
-            _playerController = player.GetComponent<PlayerController>();
-
-            if (enemyGenerator != null)
-                enemyGenerator.Target = player.transform;
-        }
+        if (player != null) _playerController = player.GetComponent<PlayerController>();
 
         if (GameTime.Instance != null)
         {
             GameTime.Instance.OnNightStarted += HandleNightStarted;
             GameTime.Instance.OnNightEnded += HandleNightEnded;
-            GameTime.Instance.OnDayStarted += HandleDayStarted;
-        }
-        else
-        {
-            Debug.LogWarning("[GameManager] GameTime.Instance is null. Waves will not spawn.");
         }
 
         NightsSurvived = 0;
+        EnemiesKilled = 0;
+        BlocksDug = 0;
         SetState(GameState.Playing);
-
-        if (logGameEvents)
-            Debug.Log($"[GameManager] Started. Win after {nightsToSurvive} nights.");
     }
 
     void OnDestroy()
@@ -78,51 +59,48 @@ public class GameManager : MonoBehaviour
         {
             GameTime.Instance.OnNightStarted -= HandleNightStarted;
             GameTime.Instance.OnNightEnded -= HandleNightEnded;
-            GameTime.Instance.OnDayStarted -= HandleDayStarted;
         }
     }
 
     void Update()
     {
         if (State != GameState.Playing) return;
-
-        if (player != null && !player.IsAlive)
-            Lose();
+        if (player != null && !player.IsAlive) Lose();
     }
 
-    private void HandleDayStarted()
+    public void AddDugBlock()
     {
-        if (logGameEvents)
-            Debug.Log($"[GameManager] Day {GameTime.Instance.DayNumber} started. Nights survived: {NightsSurvived}/{nightsToSurvive}");
+        BlocksDug++;
     }
 
     private void HandleNightStarted()
     {
         if (State != GameState.Playing) return;
-
-        int nightNumber = GameTime.Instance.NightNumber;
-
-        if (logGameEvents)
-            Debug.Log($"[GameManager] Night {nightNumber} started.");
-
         if (enemyGenerator != null)
-            enemyGenerator.SpawnWave(nightNumber);
+        {
+            enemyGenerator.SpawnWave(GameTime.Instance.NightNumber);
+            
+            foreach (var e in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
+                e.OnDeath += OnEnemyDied;
+        }
+    }
+
+    private void OnEnemyDied(Enemy enemy)
+    {
+        enemy.OnDeath -= OnEnemyDied;
+        EnemiesKilled++; 
     }
 
     private void HandleNightEnded()
     {
         if (State != GameState.Playing) return;
-
         NightsSurvived++;
 
-        if (logGameEvents)
-            Debug.Log($"[GameManager] Night ended. Survived: {NightsSurvived}/{nightsToSurvive}");
+        foreach (var e in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
+            e.OnDeath -= OnEnemyDied;
 
-        if (clearEnemiesAtDawn && enemyGenerator != null)
-            enemyGenerator.ClearAll();
-
-        if (NightsSurvived >= nightsToSurvive)
-            Win();
+        if (clearEnemiesAtDawn && enemyGenerator != null) enemyGenerator.ClearAll();
+        if (NightsSurvived >= nightsToSurvive) Win();
     }
 
     private void Win()
@@ -130,10 +108,6 @@ public class GameManager : MonoBehaviour
         SetState(GameState.Won);
         if (GameTime.Instance != null) GameTime.Instance.Pause();
         if (_playerController != null) _playerController.enabled = false;
-
-        if (logGameEvents)
-            Debug.Log("[GameManager] VICTORY");
-
         OnGameWon?.Invoke();
     }
 
@@ -142,10 +116,6 @@ public class GameManager : MonoBehaviour
         SetState(GameState.Lost);
         if (GameTime.Instance != null) GameTime.Instance.Pause();
         if (_playerController != null) _playerController.enabled = false;
-
-        if (logGameEvents)
-            Debug.Log("[GameManager] DEFEAT");
-
         OnGameLost?.Invoke();
     }
 

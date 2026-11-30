@@ -13,16 +13,15 @@ public class PlayerResources : MonoBehaviour
     [Header("Base Capacity")]
     [SerializeField] private int baseCapacity = 100;
 
-    [Header("Logging")]
-    [SerializeField] private bool logChanges = true;
-
-    public event Action<OreType, int, int> OnResourceChanged; // Тип, текущее, максимум
+    public event Action<OreType, int, int> OnResourceChanged;
 
     private readonly Dictionary<OreType, int> _amounts = new Dictionary<OreType, int>();
     private readonly Dictionary<OreType, int> _maxCapacities = new Dictionary<OreType, int>();
-    
-    // Трекер дохода только с шахт за ночь
     private readonly Dictionary<OreType, int> _mineIncomeTonight = new Dictionary<OreType, int>();
+
+    // СТАТИСТИКА
+    private readonly Dictionary<OreType, int> _totalGathered = new Dictionary<OreType, int>();
+    private readonly Dictionary<OreType, int> _totalSpent = new Dictionary<OreType, int>();
 
     void Awake()
     {
@@ -34,16 +33,16 @@ public class PlayerResources : MonoBehaviour
             _amounts[t] = 0;
             _maxCapacities[t] = baseCapacity;
             _mineIncomeTonight[t] = 0;
+            _totalGathered[t] = 0;
+            _totalSpent[t] = 0;
         }
     }
 
     void Start()
     {
         if (giveStarterResources)
-        {
             foreach (var res in starterResources)
                 if (res.Amount > 0) Add(res.Type, res.Amount);
-        }
         
         if (GameTime.Instance != null)
             GameTime.Instance.OnDayStarted += ResetMineIncome;
@@ -64,10 +63,14 @@ public class PlayerResources : MonoBehaviour
     public int Get(OreType type) => _amounts.TryGetValue(type, out int v) ? v : 0;
     public int GetMax(OreType type) => _maxCapacities.TryGetValue(type, out int v) ? v : baseCapacity;
     public int GetMineIncome(OreType type) => _mineIncomeTonight.TryGetValue(type, out int v) ? v : 0;
+    
+    public int GetTotalGathered(OreType type) => _totalGathered.TryGetValue(type, out int v) ? v : 0;
+    public int GetTotalSpent(OreType type) => _totalSpent.TryGetValue(type, out int v) ? v : 0;
 
     public void AddCapacity(OreType type, int amount)
     {
-        _maxCapacities[type] += amount;
+        // Защита от отрицательного лимита
+        _maxCapacities[type] = Mathf.Max(0, GetMax(type) + amount);
         OnResourceChanged?.Invoke(type, Get(type), GetMax(type));
     }
 
@@ -76,13 +79,14 @@ public class PlayerResources : MonoBehaviour
         if (amount <= 0 || type == OreType.None) return;
 
         int max = GetMax(type);
-        _amounts[type] = Mathf.Min(Get(type) + amount, max);
+        // Защита от выхода за пределы (и снизу, и сверху)
+        _amounts[type] = Mathf.Clamp(Get(type) + amount, 0, max);
         
-        if (logChanges) Debug.Log($"[PlayerResources] +{amount} {type} (now {_amounts[type]}/{max})");
+        _totalGathered[type] += amount; 
+
         OnResourceChanged?.Invoke(type, _amounts[type], max);
     }
 
-    // Вызывается шахтами
     public void AddFromMine(OreType type, int amount)
     {
         Add(type, amount);
@@ -97,8 +101,10 @@ public class PlayerResources : MonoBehaviour
         int cur = Get(type);
         if (cur < amount) return false;
 
-        _amounts[type] = cur - amount;
-        if (logChanges) Debug.Log($"[PlayerResources] -{amount} {type} (now {_amounts[type]}/{GetMax(type)})");
+        // Защита от ухода в минус
+        _amounts[type] = Mathf.Max(0, cur - amount);
+        _totalSpent[type] += amount; 
+
         OnResourceChanged?.Invoke(type, _amounts[type], GetMax(type));
         return true;
     }

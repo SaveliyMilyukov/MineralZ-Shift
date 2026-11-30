@@ -21,6 +21,9 @@ public class MapManager : MonoBehaviour
     [SerializeField] private int borderThickness = 2;
     [SerializeField] private int destructibleHP = 3;
 
+    [Header("Cracks Regen")]
+    [SerializeField] private float crackRegenInterval = 3f;
+
     [Header("Ore Rocks")]
     [SerializeField] private int oreRockPatches = 6;
     [SerializeField] private int oreRockPatchRadius = 2;
@@ -52,13 +55,12 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Tilemap crackTilemap;
     [SerializeField] private TileBase tileEmpty;
     [SerializeField] private TileBase tileWall;
+    [SerializeField] private TileBase tileBorderWall; 
     [SerializeField] private TileBase tileVein;
-    [SerializeField] private TileBase tileOreBlue;
-    [SerializeField] private TileBase tileOrePurple;
-    [SerializeField] private TileBase tileOreGreen;
-    [SerializeField] private TileBase tileOreRed;
-    [SerializeField] private TileBase tileOreYellow;
-    [SerializeField] private TileBase tileOreOrange;
+
+    [Header("Custom Ore Sprites (Size 6)")]
+    [SerializeField] private TileBase[] oreRockTiles = new TileBase[6];
+    [SerializeField] private TileBase[] oreVeinTiles = new TileBase[6];
 
     [Header("Crack Tiles")]
     [SerializeField] private TileBase[] crackTiles;
@@ -72,6 +74,9 @@ public class MapManager : MonoBehaviour
     private TileData[,] _tiles;
     private System.Random _rng;
     private Dictionary<Vector2Int, VeinGlow> _activeGlows = new Dictionary<Vector2Int, VeinGlow>();
+    
+    private HashSet<Vector2Int> _damagedTiles = new HashSet<Vector2Int>();
+    private float _crackTimer;
 
     void Awake()
     {
@@ -83,13 +88,53 @@ public class MapManager : MonoBehaviour
 
         if (tilemap == null) { Debug.LogError("MapManager: tilemap missing!"); return; }
 
+        UnlockColor(tileWall);
         UnlockColor(tileVein);
+        UnlockColor(tileBorderWall);
 
         if (crackTilemap != null) crackTilemap.ClearAllTiles();
         tilemap.ClearAllTiles();
 
         GenerateMap();
         RenderAll();
+    }
+
+    void Update()
+    {
+        _crackTimer -= Time.deltaTime;
+        if (_crackTimer <= 0f)
+        {
+            _crackTimer = crackRegenInterval;
+            HealDamagedTiles();
+        }
+    }
+
+    private void HealDamagedTiles()
+    {
+        if (_damagedTiles.Count == 0) return;
+        
+        List<Vector2Int> toHeal = new List<Vector2Int>();
+        List<Vector2Int> toRemove = new List<Vector2Int>();
+
+        foreach (var pos in _damagedTiles)
+        {
+            TileData tile = _tiles[pos.x, pos.y];
+            if (tile.Type != TileType.Wall || tile.Health >= tile.MaxHealth || tile.MaxHealth == int.MaxValue)
+            {
+                toRemove.Add(pos);
+                continue;
+            }
+
+            tile.Health++;
+            _tiles[pos.x, pos.y] = tile;
+            toHeal.Add(pos);
+
+            if (tile.Health >= tile.MaxHealth)
+                toRemove.Add(pos);
+        }
+
+        foreach (var pos in toRemove) _damagedTiles.Remove(pos);
+        foreach (var pos in toHeal) RenderTile(pos);
     }
 
     private void UnlockColor(TileBase tileBase)
@@ -236,13 +281,36 @@ public class MapManager : MonoBehaviour
         TileBase asset = GetTileAssetForTile(tile);
         tilemap.SetTile(cellPos, asset);
 
-        if (tile.IsVein)
+        int oreIndex = (int)tile.Ore - 1; 
+        bool hasCustomVein = tile.IsVein && oreIndex >= 0 && oreIndex < oreVeinTiles.Length && oreVeinTiles[oreIndex] != null;
+        bool hasCustomRock = tile.IsOreRock && oreIndex >= 0 && oreIndex < oreRockTiles.Length && oreRockTiles[oreIndex] != null;
+
+        // Красим ТОЛЬКО если это руда и нет кастомного спрайта
+        if (tile.IsVein && !hasCustomVein)
         {
             Color c = GetOreColor(tile.Ore);
             if (tile.OreAmount <= 0 && !tile.OreInfinite) c.a = 0.3f; 
             tilemap.SetColor(cellPos, c);
         }
-        else tilemap.SetColor(cellPos, Color.white);
+        else if (tile.IsOreRock && !hasCustomRock)
+        {
+            Color c = GetOreColor(tile.Ore);
+            tilemap.SetColor(cellPos, c);
+        }
+        else
+        {
+            // Оставляем цвет, указанный в тайле! 
+            // НЕ используем Color.white. Берем цвет самого ассета, если это Tile.
+            if (asset is Tile standardTile)
+            {
+                tilemap.SetColor(cellPos, standardTile.color);
+            }
+            else
+            {
+                // Если ассет не Tile, а кастомный (RuleTile и т.д.), 
+                // просто не трогаем SetColor, чтобы сохранить оригинал.
+            }
+        }
 
         if (crackTilemap != null)
         {
@@ -259,17 +327,26 @@ public class MapManager : MonoBehaviour
     private TileBase GetTileAssetForTile(TileData tile)
     {
         if (tile.Type == TileType.Empty) return tileEmpty;
-        if (tile.IsVein) return tileVein;
-        switch (tile.Ore)
+        
+        int oreIndex = (int)tile.Ore - 1;
+
+        if (tile.IsVein)
         {
-            case OreType.Lapis:     return tileOreBlue;
-            case OreType.Amethyst:  return tileOrePurple;
-            case OreType.Malachite: return tileOreGreen;
-            case OreType.Ruby:      return tileOreRed;
-            case OreType.Sulfur:    return tileOreYellow;
-            case OreType.Calcite:   return tileOreOrange;
-            default:                return tileWall;
+            if (oreIndex >= 0 && oreIndex < oreVeinTiles.Length && oreVeinTiles[oreIndex] != null)
+                return oreVeinTiles[oreIndex];
+            return tileVein;
         }
+        
+        if (tile.IsOreRock)
+        {
+            if (oreIndex >= 0 && oreIndex < oreRockTiles.Length && oreRockTiles[oreIndex] != null)
+                return oreRockTiles[oreIndex];
+            return tileWall; 
+        }
+
+        if (tile.MaxHealth == int.MaxValue && tileBorderWall != null) return tileBorderWall;
+
+        return tileWall;
     }
 
     private Color GetOreColor(OreType ore)
@@ -296,7 +373,6 @@ public class MapManager : MonoBehaviour
     }
 
     public bool IsWalkable(Vector2Int pos) => InBounds(pos) && _tiles[pos.x, pos.y].IsWalkable;
-
     public bool IsSolid(Vector2Int pos) => !InBounds(pos) || _tiles[pos.x, pos.y].IsWall;
 
     public bool DamageTile(Vector2Int pos, int damage)
@@ -314,10 +390,14 @@ public class MapManager : MonoBehaviour
             _tiles[pos.x, pos.y] = TileData.CreateEmpty();
             RenderTile(pos);
             OnTileChanged?.Invoke(pos, TileData.CreateEmpty());
+            
             if (AudioManager.Instance != null) AudioManager.Instance.PlayBlockBreak();
+            if (GameManager.Instance != null) GameManager.Instance.AddDugBlock();
+            
             return true;
         }
 
+        _damagedTiles.Add(pos);
         _tiles[pos.x, pos.y] = tile;
         RenderTile(pos);
         OnTileChanged?.Invoke(pos, tile);
@@ -376,8 +456,6 @@ public class MapManager : MonoBehaviour
         while (current != end && steps < maxSteps)
         {
             steps++;
-
-            // ИСПРАВЛЕНО: UnityEngine.Random вместо просто Random
             if (UnityEngine.Random.value < 0.3f) 
             {
                 Vector2Int[] dirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
@@ -386,9 +464,7 @@ public class MapManager : MonoBehaviour
 
                 if (newPos.x >= borderThickness && newPos.x < width - borderThickness &&
                     newPos.y >= borderThickness && newPos.y < height - borderThickness)
-                {
                     current = newPos;
-                }
             }
             else
             {
@@ -418,6 +494,8 @@ public class MapManager : MonoBehaviour
 
     private void HandleTileDestroyed(Vector2Int pos, TileData destroyedTile)
     {
+        _damagedTiles.Remove(pos);
+
         if (destroyedTile.IsOreRock)
         {
             for (int i = 0; i < destroyedTile.OreAmount; i++)

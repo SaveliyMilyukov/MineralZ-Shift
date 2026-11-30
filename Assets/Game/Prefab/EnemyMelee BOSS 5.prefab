@@ -134,7 +134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f86de1cf6562e4641a33e3dfee2c8de8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 2
+  moveSpeed: 5
   maxHealth: 200
   currentHealth: 0
   attackDamage: 20
@@ -145,6 +145,7 @@ MonoBehaviour:
   targetScanInterval: 1
   visualRenderer: {fileID: 7024075452882205605}
   spriteFacesRight: 1
+  animator: {fileID: 0}
 --- !u!50 &3984209054035562397
 Rigidbody2D:
   serializedVersion: 4

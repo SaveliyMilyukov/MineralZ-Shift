@@ -5,6 +5,7 @@ public class Trap : Building
     [Header("Trap Stats")]
     [SerializeField] protected int damage = 5;
     [SerializeField] protected float cooldown = 1f;
+    [SerializeField] private Animator animator; // НОВОЕ
 
     protected float _cooldownTimer;
     
@@ -15,7 +16,9 @@ public class Trap : Building
         base.Awake();
         maxEnergy = 0; 
         maxShield = 0;
-        isInvisible = true; // Ловушки по умолчанию невидимы
+        isInvisible = true; 
+        
+        if (animator == null) animator = GetComponentInChildren<Animator>();
     }
 
     protected override void Update()
@@ -35,19 +38,13 @@ public class Trap : Building
         {
             if (!e.IsAlive) continue;
             
-            // Если враг стоит на клетке с ловушкой
             if (e.GridPosition == GridPosition)
             {
-                // Наносим урон
                 e.TakeDamage(damage);
-                
-                // Запускаем кулдаун
                 _cooldownTimer = cooldown;
                 
-                if (AudioManager.Instance != null) 
-                    AudioManager.Instance.PlayEnemyAttack();
-                
-                // ВАЖНО: Прерываем цикл, чтобы ударить только одного врага за раз
+                if (animator != null) animator.SetTrigger("Trap"); // АНИМАЦИЯ
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack();
                 break; 
             }
         }

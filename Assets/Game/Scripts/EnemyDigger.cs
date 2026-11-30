@@ -4,46 +4,70 @@ public class EnemyDigger : Enemy
 {
     protected override void FollowPath()
     {
-        if (currentPath == null || currentPath.Count == 0) { moveInput = Vector2.zero; return; }
+        // Если путь не найден (из-за стен), идем напрямую к цели
+        if (currentPath == null || currentPath.Count == 0)
+        {
+            if (target != null)
+            {
+                Vector2 dir = (target.position - transform.position).normalized;
+                
+                // Проверяем, не врезались ли мы в стену/здание
+                Vector2Int nextCell = GridPosition + new Vector2Int(Mathf.RoundToInt(dir.x), Mathf.RoundToInt(dir.y));
+                
+                if (MapManager.Instance.IsSolid(nextCell))
+                {
+                    moveInput = Vector2.zero;
+                    if (attackTimer <= 0)
+                    {
+                        attackTimer = attackCooldown;
+                        if (animator != null) animator.SetTrigger("Dig");
+                        MapManager.Instance.DamageTile(nextCell, attackDamage);
+                    }
+                }
+                else if (BuildingManager.Instance.IsOccupied(nextCell))
+                {
+                    moveInput = Vector2.zero;
+                    AttackBuilding(nextCell);
+                }
+                else
+                {
+                    moveInput = dir;
+                }
+            }
+            return;
+        }
+
         if (pathIndex >= currentPath.Count) { moveInput = Vector2.zero; return; }
 
-        Vector2Int nextCell = currentPath[pathIndex];
+        Vector2Int nextCellPath = currentPath[pathIndex];
 
-        // Если на пути стена — ломаем её
-        if (MapManager.Instance.IsSolid(nextCell))
+        if (MapManager.Instance.IsSolid(nextCellPath))
         {
             moveInput = Vector2.zero;
             if (attackTimer <= 0)
             {
                 attackTimer = attackCooldown;
-                MapManager.Instance.DamageTile(nextCell, attackDamage);
+                if (animator != null) animator.SetTrigger("Dig");
+                MapManager.Instance.DamageTile(nextCellPath, attackDamage);
             }
             return;
         }
         
-        // Если здание — ломаем
-        Building b = BuildingManager.Instance?.GetBuilding(nextCell);
+        Building b = BuildingManager.Instance?.GetBuilding(nextCellPath);
         if (b != null && b.IsBlockingPath)
         {
             moveInput = Vector2.zero;
-            AttackBuilding(nextCell);
+            AttackBuilding(nextCellPath);
             return;
         }
 
-        Vector3 nextWorld = MapManager.Instance.GridToWorld(nextCell);
-        Vector2 dir = nextWorld - transform.position;
-        if (dir.magnitude <= waypointThreshold) 
+        Vector3 nextWorld = MapManager.Instance.GridToWorld(nextCellPath);
+        Vector2 dirPath = nextWorld - transform.position;
+        if (dirPath.magnitude <= waypointThreshold) 
         { 
             pathIndex++; 
             return; 
         }
-        moveInput = dir.normalized;
-    }
-
-    protected override void TryAttack()
-    {
-        if (attackTimer > 0f) return;
-        attackTimer = attackCooldown;
-        AttackPlayer();
+        moveInput = dirPath.normalized;
     }
 }

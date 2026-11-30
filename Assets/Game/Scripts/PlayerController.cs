@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(PlayerCharacter))]
 public class PlayerController : MonoBehaviour
@@ -35,13 +36,28 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // Блокировка ввода при открытом UI шахты
         if (MineUI.Instance != null && MineUI.Instance.IsOpen)
         {
             _character.SetMoveInput(Vector2.zero);
             _character.SetSprint(false);
+            _character.SetDigging(false);
             if (digHighlight != null) digHighlight.enabled = false;
             if (rayLine != null) rayLine.enabled = false;
             return;
+        }
+
+        // Блокировка, если мышка над UI
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            // ФИКС: Останавливаем персонажа, чтобы он не "уезжал" по инерции
+            _character.SetMoveInput(Vector2.zero);
+            _character.SetSprint(false);
+            _character.SetDigging(false);
+            
+            if (digHighlight != null) digHighlight.enabled = false;
+            if (rayLine != null) rayLine.enabled = false;
+            return; 
         }
 
         if (Input.GetMouseButtonDown(1) && IsDemolishMode) SetDemolishMode(false);
@@ -85,20 +101,22 @@ public class PlayerController : MonoBehaviour
         bool isBuilding = _builder != null && _builder.CurrentSelection != null;
         if (isBuilding)
         {
+            _character.SetDigging(false);
             if (digHighlight != null) digHighlight.enabled = false;
             if (rayLine != null) rayLine.enabled = false;
             return;
         }
 
-        // --- ФИКС СНОСА ---
+        // --- РЕЖИМ СНОСА ---
         if (IsDemolishMode)
         {
+            _character.SetDigging(false);
+
             bool inRange = Vector2.Distance(transform.position, MapManager.Instance.GridToWorld(mouseCell)) <= digRadius + 0.5f;
             bool hasBuilding = BuildingManager.Instance.IsOccupied(mouseCell);
 
             UpdateHighlight(mouseCell, inRange && hasBuilding ? demolishColor : invalidColor);
 
-            // Рисуем луч прямо до мыши
             if (rayLine != null)
             {
                 rayLine.enabled = true;
@@ -139,14 +157,20 @@ public class PlayerController : MonoBehaviour
 
         if (digHeld && hitCell.x != -999)
         {
+            _character.SetDigging(true);
+            
             _digTimer -= Time.deltaTime;
             if (_digTimer <= 0f)
             {
-                _digTimer = _character.DigCooldown; // Берем из персонажа
+                _digTimer = _character.DigCooldown;
                 _character.TryDigAt(hitCell);
             }
         }
-        else { _digTimer = 0f; }
+        else 
+        { 
+            _digTimer = 0f; 
+            _character.SetDigging(false);
+        }
     }
 
     private Vector2Int UpdateRayAndGetHitCell(Vector3 mouseWorld)

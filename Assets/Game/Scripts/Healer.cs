@@ -11,7 +11,8 @@ public class Healer : Building, IHasRadius
     [SerializeField] private float healRange = 5f;
 
     [Header("Visuals")]
-    [SerializeField] private LineRenderer healBeam; // НОВОЕ
+    [SerializeField] private LineRenderer healBeam; 
+    [SerializeField] private ParticleSystem sparkleEffect; // НОВОЕ
 
     public float Radius => healRange;
 
@@ -32,7 +33,9 @@ public class Healer : Building, IHasRadius
                 {
                     TrySpendEnergy(energyCostPerHeal);
                     _healTimer = healInterval;
-                    _beamTimer = 0.2f; // Луч горит 0.2 сек
+                    _beamTimer = 0.3f; // Луч горит 0.3 сек
+                    
+                    if (sparkleEffect != null) sparkleEffect.Play(); // ИСКРЫ
                 }
             }
         }
@@ -65,7 +68,6 @@ public class Healer : Building, IHasRadius
             targets[i].Heal(Mathf.RoundToInt(healAmount));
         }
 
-        // Рисуем луч к первой цели (или можно сделать несколько лучей, но начнем с одного)
         if (healBeam != null && targets.Count > 0)
         {
             healBeam.enabled = true;

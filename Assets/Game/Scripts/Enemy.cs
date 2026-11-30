@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -21,6 +22,9 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     [SerializeField] protected SpriteRenderer visualRenderer;
     [SerializeField] protected bool spriteFacesRight = true;
 
+    [Header("Animation")]
+    [SerializeField] protected Animator animator;
+
     public event Action<Enemy> OnDeath;
 
     protected float speedMultiplier = 1f; 
@@ -37,6 +41,7 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     protected Vector2Int lastTargetGridPos;
     protected Rigidbody2D rb;
     protected Vector2 moveInput;
+    protected Collider2D _collider;
     
     protected WorldStatusBar _statusBar;
 
@@ -57,7 +62,11 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        _collider = GetComponent<Collider2D>();
+        
         if (visualRenderer == null) visualRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+        
         _statusBar = GetComponentInChildren<WorldStatusBar>();
         if (_statusBar == null) _statusBar = gameObject.AddComponent<WorldStatusBar>();
         _statusBar.Initialize();
@@ -86,6 +95,11 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
         slowTimer = 0f;
         moveInput = Vector2.zero;
         rb.velocity = Vector2.zero;
+        
+        if (_collider != null) _collider.enabled = true;
+        this.enabled = true;
+        
+        _statusBar?.UpdateBars(currentHealth, maxHealth, 0, 0, 0, 0);
     }
 
     public virtual void OnDespawn() => OnDeath = null;
@@ -169,6 +183,8 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     {
         if (!IsAlive) return;
 
+        if (animator != null) animator.SetFloat("Speed", moveInput.magnitude);
+
         if (visualRenderer != null && Mathf.Abs(moveInput.x) > 0.01f)
         {
             if (moveInput.x > 0) visualRenderer.flipX = !spriteFacesRight;
@@ -225,7 +241,10 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     {
         if (attackTimer > 0f) return;
         attackTimer = attackCooldown;
+        
+        if (animator != null) animator.SetTrigger("Attack");
         if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack();
+        
         Building b = BuildingManager.Instance.GetBuilding(pos);
         if (b != null) b.TakeDamage(attackDamage);
     }
@@ -244,10 +263,28 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
 
     protected virtual void Die()
     {
+        currentHealth = 0;
+        _statusBar?.UpdateBars(0, maxHealth, 0, 0, 0, 0); // Обнуляем полоску
+        
         DropLoot();
         OnDeath?.Invoke(this);
         if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyDeath();
-        PoolManager.Instance.Despawn(gameObject);
+        
+        StartCoroutine(DieRoutine());
+    }
+
+    private IEnumerator DieRoutine()
+    {
+        if (animator != null) animator.SetTrigger("Die");
+
+        if (_collider != null) _collider.enabled = false;
+        if (rb != null) rb.velocity = Vector2.zero;
+        this.enabled = false; 
+
+        yield return new WaitForSeconds(1f); 
+
+        if (PoolManager.Instance != null)
+            PoolManager.Instance.Despawn(gameObject);
     }
 
     protected virtual void DropLoot() { }
@@ -256,7 +293,10 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     {
         if (attackTimer > 0f) return;
         attackTimer = attackCooldown;
+        
+        if (animator != null) animator.SetTrigger("Attack");
         if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack();
+        
         AttackPlayer();
     }
 }

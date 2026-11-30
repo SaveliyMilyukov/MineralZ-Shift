@@ -19,6 +19,7 @@ public class MineUI : MonoBehaviour
     public bool IsOpen => panel != null && panel.activeSelf;
 
     private Mine _currentMine;
+    private OreType _previewOre = OreType.None; // НОВОЕ
 
     void Awake()
     {
@@ -33,6 +34,7 @@ public class MineUI : MonoBehaviour
     public void OpenPanel(Mine mine)
     {
         _currentMine = mine;
+        _previewOre = mine.AssignedOre; // Сбрасываем предпросмотр
         if (panel != null) panel.SetActive(true);
         UpdateUI();
     }
@@ -40,6 +42,7 @@ public class MineUI : MonoBehaviour
     public void ClosePanel()
     {
         _currentMine = null;
+        _previewOre = OreType.None;
         if (panel != null) panel.SetActive(false);
     }
 
@@ -59,21 +62,18 @@ public class MineUI : MonoBehaviour
                 infoText.text = $"Produces: {_currentMine.AssignedOre} ({maxLevel.ProductionAmount} per night)\n(Maximum)";
             }
             if (costText != null) costText.text = "";
-            
             if (upgradeButton != null) upgradeButton.gameObject.SetActive(false);
-            
             foreach (var btn in oreChoiceButtons) if (btn != null) btn.gameObject.SetActive(false);
             return;
         }
 
         if (_currentMine.CurrentLevel == 0)
         {
-            if (infoText != null) infoText.text = "Select resource to mine:";
+            if (infoText != null) infoText.text = _previewOre == OreType.None ? "Select resource to mine:" : $"Selected: {_previewOre}";
             
-            // ФИКС: Если ресурс Кальцит, не дублируем текст
             if (costText != null)
             {
-                if (_currentMine.AssignedOre == OreType.Calcite)
+                if (_previewOre == OreType.Calcite)
                 {
                     int total = nextLevel.RequiredOreAmount + nextLevel.RequiredCalciteAmount;
                     costText.text = $"Level 1 Cost: {total} Calcite";
@@ -84,7 +84,8 @@ public class MineUI : MonoBehaviour
                 }
             }
             
-            if (upgradeButton != null) upgradeButton.gameObject.SetActive(false); 
+            // Показываем кнопку Upgrade только если ресурс выбран
+            if (upgradeButton != null) upgradeButton.gameObject.SetActive(_previewOre != OreType.None); 
             
             foreach (var btn in oreChoiceButtons) if (btn != null) btn.gameObject.SetActive(true);
         }
@@ -93,7 +94,6 @@ public class MineUI : MonoBehaviour
             var prevLevel = _currentMine.Levels[_currentMine.CurrentLevel - 1];
             if (infoText != null) infoText.text = $"Produces: {_currentMine.AssignedOre} ({prevLevel.ProductionAmount} per night)";
             
-            // ФИКС: Если ресурс Кальцит, не дублируем текст
             if (costText != null)
             {
                 if (_currentMine.AssignedOre == OreType.Calcite)
@@ -108,11 +108,11 @@ public class MineUI : MonoBehaviour
             }
             
             if (upgradeButton != null) upgradeButton.gameObject.SetActive(true);
-
             foreach (var btn in oreChoiceButtons) if (btn != null) btn.gameObject.SetActive(false);
         }
     }
 
+    // МЕТОДЫ ДЛЯ КНОПОК
     public void SelectLapis()     => TrySelectOre(OreType.Lapis);
     public void SelectAmethyst()  => TrySelectOre(OreType.Amethyst);
     public void SelectMalachite() => TrySelectOre(OreType.Malachite);
@@ -124,6 +124,10 @@ public class MineUI : MonoBehaviour
     {
         if (_currentMine == null || _currentMine.CurrentLevel > 0) return;
         
+        _previewOre = chosenOre; // Сохраняем выбор
+        UpdateUI();
+
+        // Пытаемся улучшить (если хватает ресурсов)
         if (_currentMine.TryUpgrade(chosenOre))
         {
             UpdateUI();
@@ -133,7 +137,7 @@ public class MineUI : MonoBehaviour
     private void OnUpgradeClicked()
     {
         if (_currentMine == null) return;
-        if (_currentMine.TryUpgrade())
+        if (_currentMine.TryUpgrade(_previewOre))
         {
             UpdateUI();
         }

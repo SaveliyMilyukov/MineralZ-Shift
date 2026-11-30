@@ -15,7 +15,16 @@ public class Cannon : Building, IHasRadius
     [SerializeField] protected AttackType attackType = AttackType.HitScan;
     [SerializeField] protected Projectile projectilePrefab;
 
+    [Header("Turret Visuals")]
+    [Tooltip("Трансформ вращающейся части пушки (ствола). Если пусто - пушка вращаться не будет.")]
+    [SerializeField] protected Transform turretTransform;
+    [SerializeField] protected float rotationSpeed = 10f;
+    [Tooltip("Смещение угла, если спрайт ствола изначально смотрит не вправо.")]
+    [SerializeField] protected float rotationOffset = -90f; 
+
     protected float _fireTimer;
+    protected Transform _currentTarget;
+
     public float Radius => range;
 
     protected override void Update()
@@ -24,11 +33,15 @@ public class Cannon : Building, IHasRadius
         if (!IsAlive) return;
         
         _fireTimer -= Time.deltaTime;
+        
+        // Ищем цель каждый кадр для поворота
+        _currentTarget = FindTarget();
 
-        if (_fireTimer <= 0f)
+        if (_currentTarget != null)
         {
-            Transform target = FindTarget();
-            if (target != null)
+            RotateTurret();
+            
+            if (_fireTimer <= 0f)
             {
                 bool isBuffed = AuraDamageTower.GetAuraAt(transform.position) != null;
                 float currentEnergyCost = energyCostPerShot + (isBuffed ? extraEnergyCostIfBuffed : 0f);
@@ -37,10 +50,21 @@ public class Cannon : Building, IHasRadius
                 {
                     _fireTimer = fireRate;
                     TrySpendEnergy(currentEnergyCost);
-                    PerformAttack(target, isBuffed ? damage * 2 : damage);
+                    PerformAttack(_currentTarget, isBuffed ? damage * 2 : damage);
                 }
             }
         }
+    }
+
+    protected virtual void RotateTurret()
+    {
+        if (turretTransform == null || _currentTarget == null) return;
+
+        Vector3 dir = _currentTarget.position - transform.position;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + rotationOffset;
+        Quaternion targetRot = Quaternion.Euler(0, 0, angle);
+
+        turretTransform.rotation = Quaternion.Slerp(turretTransform.rotation, targetRot, rotationSpeed * Time.deltaTime);
     }
 
     protected virtual Transform FindTarget()

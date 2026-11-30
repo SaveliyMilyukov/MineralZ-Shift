@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -28,12 +29,15 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     [SerializeField] private SpriteRenderer visualRenderer;
     [SerializeField] private bool spriteFacesRight = true;
 
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
+
     public int CurrentHealth { get; private set; }
     public int MaxHealth => maxHealth;
     public bool IsAlive => CurrentHealth > 0;
     public float CurrentStamina { get; private set; }
     public float MaxStamina => maxStamina;
-    public float DigCooldown => digCooldown; // Геттер для контроллера
+    public float DigCooldown => digCooldown;
 
     public Vector2Int GridPosition
     {
@@ -49,17 +53,19 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     private bool _isSprinting;
     private float _regenTimer;
     private Rigidbody2D _rb;
+    private Collider2D _collider;
     private Camera _camera;
 
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _collider = GetComponent<Collider2D>();
         CurrentHealth = maxHealth;
         CurrentStamina = maxStamina;
         _camera = Camera.main;
 
-        if (visualRenderer == null)
-            visualRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (visualRenderer == null) visualRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
     }
 
     void Start()
@@ -89,6 +95,11 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
 
     public void SetSprint(bool sprint) => _wantsToSprint = sprint;
 
+    public void SetDigging(bool isDigging)
+    {
+        if (animator != null) animator.SetBool("IsDigging", isDigging);
+    }
+
     void Update()
     {
         if (visualRenderer != null && _camera != null)
@@ -97,6 +108,9 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
             if (mouseWorld.x > transform.position.x) visualRenderer.flipX = !spriteFacesRight;
             else if (mouseWorld.x < transform.position.x) visualRenderer.flipX = spriteFacesRight;
         }
+        
+        if (animator != null && _rb != null) 
+            animator.SetFloat("Speed", _rb.velocity.magnitude);
     }
 
     void FixedUpdate()
@@ -149,6 +163,23 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     protected virtual void Die()
     {
         Debug.Log($"{name} died");
+        StartCoroutine(DieRoutine());
+    }
+
+    private IEnumerator DieRoutine()
+    {
+        if (animator != null) animator.SetTrigger("Die");
+
+        if (_collider != null) _collider.enabled = false;
+        if (_rb != null) _rb.velocity = Vector2.zero;
+
+        // Отключаем управление
+        var controller = GetComponent<PlayerController>();
+        if (controller != null) controller.enabled = false;
+
+        this.enabled = false;
+
+        yield return new WaitForSeconds(1.5f); // Ждем анимацию
         gameObject.SetActive(false);
     }
 }

@@ -130,12 +130,10 @@ public class EnemyGenerator : MonoBehaviour
         {
             for (int i = 0; i < entry.Count; i++)
             {
-                // Ожидание, если превышен лимит врагов на карте (кроме боссов)
                 if (!entry.IsBoss)
                 {
                     while (_aliveEnemies.Count >= maxConcurrentEnemies)
                     {
-                        // Ждем полсекунды и проверяем снова
                         yield return new WaitForSeconds(0.5f); 
                     }
                 }
@@ -181,9 +179,12 @@ public class EnemyGenerator : MonoBehaviour
         if (_spawnRoutine != null) StopCoroutine(_spawnRoutine);
         for (int i = _aliveEnemies.Count - 1; i >= 0; i--)
         {
-            if (_aliveEnemies[i] != null) 
+            // Боссы не исчезают при наступлении дня
+            if (_aliveEnemies[i] != null && !(_aliveEnemies[i] is Boss))
+            {
                 PoolManager.Instance.Despawn(_aliveEnemies[i].gameObject);
+                _aliveEnemies.RemoveAt(i);
+            }
         }
-        _aliveEnemies.Clear();
     }
 }
