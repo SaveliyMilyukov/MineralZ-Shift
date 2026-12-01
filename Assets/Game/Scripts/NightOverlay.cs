@@ -16,7 +16,7 @@ public class NightOverlay : MonoBehaviour
         
         // Инициализация по текущей фазе
         if (GameTime.Instance != null)
-            _targetAlpha = GameTime.Instance.CurrentPhase == GamePhase.Night ? nightAlpha : dayAlpha;
+            _targetAlpha = GetTargetForPhase(GameTime.Instance.CurrentPhase);
         else
             _targetAlpha = dayAlpha;
 
@@ -37,12 +37,24 @@ public class NightOverlay : MonoBehaviour
 
     private void HandlePhaseChanged(GamePhase phase)
     {
-        _targetAlpha = phase == GamePhase.Night ? nightAlpha : dayAlpha;
+        _targetAlpha = GetTargetForPhase(phase);
+    }
+
+    /// Целевая альфа для фазы. Ночь: база + мутатор «Блэкаут» (сверху до 1).
+    private float GetTargetForPhase(GamePhase phase)
+    {
+        if (phase == GamePhase.Night)
+            return Mathf.Clamp01(nightAlpha + MutatorSystem.Mods.NightDarknessAdd);
+        return dayAlpha;
     }
 
     void Update()
     {
         if (overlayRenderer == null) return;
+
+        // Блэкаут активируется/деактивируется на лету — цель пересчитываем каждый кадр
+        float target = GetTargetForPhase(GameTime.Instance != null ? GameTime.Instance.CurrentPhase : GamePhase.Day);
+        if (Mathf.Abs(target - _targetAlpha) > 0.001f) _targetAlpha = target;
 
         Color c = overlayRenderer.color;
         if (Mathf.Abs(c.a - _targetAlpha) > 0.01f)

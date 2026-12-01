@@ -162,7 +162,8 @@ public class PlayerController : MonoBehaviour
             _digTimer -= Time.deltaTime;
             if (_digTimer <= 0f)
             {
-                _digTimer = _character.DigCooldown;
+                // Мутатор «Закалённая порода»: копание медленнее (множитель в EffectiveDigCooldown)
+                _digTimer = _character.EffectiveDigCooldown;
                 _character.TryDigAt(hitCell);
             }
         }

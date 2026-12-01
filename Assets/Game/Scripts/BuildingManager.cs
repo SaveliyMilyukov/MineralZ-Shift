@@ -1,11 +1,12 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BuildingManager : MonoBehaviour
 {
     public static BuildingManager Instance { get; private set; }
 
-    // Срабатывает после успешной регистрации здания (в том числе для туториала)
+    // Fired after a building is successfully registered (used by the tutorial and other systems)
     public event Action<Building, Vector2Int> OnBuildingRegistered;
 
     private Building[,] _buildings;
@@ -56,6 +57,14 @@ public class BuildingManager : MonoBehaviour
         if (!InBounds(pos) || _buildings == null) return;
         if (_buildings[pos.x, pos.y] == b)
             _buildings[pos.x, pos.y] = null;
+    }
+
+    /// Iterates over all registered buildings (used by the Erosion mutator and UpgradeInteractor)
+    public IEnumerable<Building> GetAllBuildings()
+    {
+        if (_buildings == null) yield break;
+        foreach (var b in _buildings)
+            if (b != null) yield return b;
     }
 
     public static bool IsCellSolid(Vector2Int pos)

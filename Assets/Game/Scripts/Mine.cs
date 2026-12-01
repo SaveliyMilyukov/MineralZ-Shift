@@ -14,14 +14,14 @@ public class Mine : Building
 {
     [Header("Mine Settings")]
     public List<MineLevelData> Levels = new List<MineLevelData>();
-    
+
     public OreType AssignedOre { get; private set; } = OreType.None;
     public int CurrentLevel { get; private set; } = 0;
 
     [Header("Icon Settings")]
     [SerializeField] private SpriteRenderer oreIconRenderer;
-    [Tooltip("Опционально: Спрайты иконок в порядке Enum (Lapis, Amethyst, Malachite, Ruby, Sulfur, Calcite)")]
-    [SerializeField] private Sprite[] oreSprites; 
+    [Tooltip("Optional: sprite icons in enum order (Lapis, Amethyst, Malachite, Ruby, Sulfur, Calcite)")]
+    [SerializeField] private Sprite[] oreSprites;
 
     protected override void Awake()
     {
@@ -38,7 +38,7 @@ public class Mine : Building
         }
 
         oreIconRenderer.sortingOrder = 15;
-        oreIconRenderer.enabled = false; 
+        oreIconRenderer.enabled = false;
     }
 
     void Start()
@@ -64,10 +64,18 @@ public class Mine : Building
         if (PlayerResources.Instance != null)
         {
             PlayerResources.Instance.Add(AssignedOre, amount);
-            
+
             if (FloatingTextSystem.Instance != null)
                 FloatingTextSystem.ShowResourceGain(AssignedOre, amount, transform.position + Vector3.up * 0.5f);
         }
+    }
+
+    /// Level cost with the "Greed" mutator applied
+    public static void GetLevelCost(MineLevelData level, out int requiredOre, out int requiredCalcite)
+    {
+        float mult = MutatorSystem.Mods.BuildCostMult;
+        requiredOre = Mathf.CeilToInt(level.RequiredOreAmount * mult);
+        requiredCalcite = Mathf.CeilToInt(level.RequiredCalciteAmount * mult);
     }
 
     public MineLevelData GetNextLevelData()
@@ -79,39 +87,48 @@ public class Mine : Building
     public bool TryUpgrade(OreType chosenOre = OreType.None)
     {
         if (CurrentLevel >= Levels.Count) return false;
-        
+
         MineLevelData nextLevel = Levels[CurrentLevel];
 
-        if (CurrentLevel == 0)
-        {
-            if (chosenOre == OreType.None) return false; 
-            AssignedOre = chosenOre;
-            
-            // Включаем и красим иконку
-            oreIconRenderer.enabled = true;
-            UpdateIconVisuals();
-        }
-        else
-        {
-            chosenOre = AssignedOre;
-        }
+        // The first level requires an explicit ore choice
+        if (CurrentLevel == 0 && chosenOre == OreType.None) return false;
 
+        OreType targetOre = CurrentLevel == 0 ? chosenOre : AssignedOre;
+        GetLevelCost(nextLevel, out int requiredOre, out int requiredCalcite);
+
+        // Payment check BEFORE assigning the ore and enabling the icon:
+        // if resources are insufficient, the ore stays unchosen and the player can try again
         if (PlayerResources.Instance != null)
         {
-            if (chosenOre == OreType.Calcite)
+            if (targetOre == OreType.Calcite)
             {
-                int totalCalciteNeeded = nextLevel.RequiredOreAmount + nextLevel.RequiredCalciteAmount;
+                int totalCalciteNeeded = requiredOre + requiredCalcite;
                 if (PlayerResources.Instance.Get(OreType.Calcite) < totalCalciteNeeded) return false;
-                PlayerResources.Instance.TrySpend(OreType.Calcite, totalCalciteNeeded);
             }
             else
             {
-                if (PlayerResources.Instance.Get(chosenOre) < nextLevel.RequiredOreAmount) return false;
-                if (PlayerResources.Instance.Get(OreType.Calcite) < nextLevel.RequiredCalciteAmount) return false;
-
-                PlayerResources.Instance.TrySpend(chosenOre, nextLevel.RequiredOreAmount);
-                PlayerResources.Instance.TrySpend(OreType.Calcite, nextLevel.RequiredCalciteAmount);
+                if (PlayerResources.Instance.Get(targetOre) < requiredOre) return false;
+                if (PlayerResources.Instance.Get(OreType.Calcite) < requiredCalcite) return false;
             }
+
+            // Spending
+            if (targetOre == OreType.Calcite)
+            {
+                PlayerResources.Instance.TrySpend(OreType.Calcite, requiredOre + requiredCalcite);
+            }
+            else
+            {
+                PlayerResources.Instance.TrySpend(targetOre, requiredOre);
+                PlayerResources.Instance.TrySpend(OreType.Calcite, requiredCalcite);
+            }
+        }
+
+        // Only after successful payment assign the ore and show the icon
+        if (CurrentLevel == 0)
+        {
+            AssignedOre = targetOre;
+            oreIconRenderer.enabled = true;
+            UpdateIconVisuals();
         }
 
         CurrentLevel++;
@@ -121,8 +138,8 @@ public class Mine : Building
     private void UpdateIconVisuals()
     {
         int index = (int)AssignedOre - 1; // 1=Lapis, 2=Amethyst...
-        
-        // Если в инспекторе назначены спрайты — используем их
+
+        // If sprites are assigned in the inspector - use them
         if (oreSprites != null && index >= 0 && index < oreSprites.Length && oreSprites[index] != null)
         {
             oreIconRenderer.sprite = oreSprites[index];
@@ -130,14 +147,14 @@ public class Mine : Building
         }
         else
         {
-            // Иначе используем цветной квадрат
+            // Otherwise use a colored square
             oreIconRenderer.color = GetOreColor(AssignedOre);
         }
     }
 
     private Color GetOreColor(OreType ore)
     {
-        switch(ore)
+        switch (ore)
         {
             case OreType.Lapis: return new Color(0.20f, 0.40f, 1.00f);
             case OreType.Amethyst: return new Color(0.90f, 0.40f, 0.90f);

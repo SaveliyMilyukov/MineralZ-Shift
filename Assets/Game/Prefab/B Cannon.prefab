@@ -14,7 +14,8 @@ GameObject:
   - component: {fileID: -8632679457145389335}
   - component: {fileID: 396642830971640027}
   - component: {fileID: 7283604332367067352}
-  m_Layer: 0
+  - component: {fileID: -4269139960274656082}
+  m_Layer: 7
   m_Name: B Cannon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -253,6 +254,64 @@ MonoBehaviour:
   lineWidth: 0.05
   filledAreaSprite: {fileID: -2413806693520163455, guid: 12b1f336d8f609048bd1ce245f789371, type: 3}
   fillColor: {r: 0.4333334, g: 0, b: 1, a: 0.15}
+--- !u!114 &-4269139960274656082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5490456736094737755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d27943049e56d4fb529ba5881c2a1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _levels:
+  - Cost:
+    - Type: 2
+      Amount: 10
+    HpBonus: 0
+    ShieldBonus: 1
+    EnergyBonus: 10
+    DamageBonus: 1
+    FireRateMult: 0.95
+    RangeBonus: 0.05
+  - Cost:
+    - Type: 2
+      Amount: 20
+    HpBonus: 0
+    ShieldBonus: 1
+    EnergyBonus: 10
+    DamageBonus: 1
+    FireRateMult: 0.95
+    RangeBonus: 0.05
+  - Cost:
+    - Type: 2
+      Amount: 40
+    HpBonus: 0
+    ShieldBonus: 1
+    EnergyBonus: 10
+    DamageBonus: 2
+    FireRateMult: 0.95
+    RangeBonus: 0.05
+  - Cost:
+    - Type: 2
+      Amount: 80
+    HpBonus: 0
+    ShieldBonus: 1
+    EnergyBonus: 10
+    DamageBonus: 5
+    FireRateMult: 0.95
+    RangeBonus: 0.05
+  - Cost:
+    - Type: 2
+      Amount: 160
+    HpBonus: 0
+    ShieldBonus: 1
+    EnergyBonus: 10
+    DamageBonus: 5
+    FireRateMult: 0.95
+    RangeBonus: 0.05
 --- !u!1 &6907922752529148886
 GameObject:
   m_ObjectHideFlags: 0

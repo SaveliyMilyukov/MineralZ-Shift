@@ -96,7 +96,8 @@ GameObject:
   - component: {fileID: 4320930073331515256}
   - component: {fileID: 7524082963339087203}
   - component: {fileID: 3648335900782932056}
-  m_Layer: 0
+  - component: {fileID: 8542325204875965852}
+  m_Layer: 7
   m_Name: B Gate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -208,6 +209,64 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statusBar: {fileID: 3755931058554290051}
   alwaysShow: 0
+--- !u!114 &8542325204875965852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8527710154820802933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d27943049e56d4fb529ba5881c2a1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _levels:
+  - Cost:
+    - Type: 1
+      Amount: 20
+    HpBonus: 5
+    ShieldBonus: 5
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 1
+      Amount: 40
+    HpBonus: 10
+    ShieldBonus: 10
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 1
+      Amount: 80
+    HpBonus: 20
+    ShieldBonus: 10
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 1
+      Amount: 160
+    HpBonus: 40
+    ShieldBonus: 10
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 1
+      Amount: 480
+    HpBonus: 80
+    ShieldBonus: 10
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
 --- !u!1 &8658820965467799237
 GameObject:
   m_ObjectHideFlags: 0

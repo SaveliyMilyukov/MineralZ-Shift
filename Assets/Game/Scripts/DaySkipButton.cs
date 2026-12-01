@@ -1,17 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// Кнопка «Пропустить день»: немедленно включает ночь.
-/// Активна только когда день реально идёт и не заморожен туториалом.
-/// Есть горячая клавиша (по умолчанию N).
+/// "Skip Day" button: instantly turns on the night.
+/// Only active while the day is actually running and not frozen by the tutorial.
+/// Has a hotkey (N by default).
 public class DaySkipButton : MonoBehaviour
 {
-    [Header("Ссылки")]
+    [Header("References")]
     [SerializeField] private Button _button;
 
-    [Header("Настройки")]
+    [Header("Settings")]
     [SerializeField] private KeyCode _skipHotkey = KeyCode.N;
-    [Tooltip("Необязательно: текст кнопки, в него допишется горячая клавиша")]
+    [Tooltip("Optional: button label; the hotkey is appended to it")]
     [SerializeField] private Text _label;
 
     private void Awake()
@@ -20,7 +20,7 @@ public class DaySkipButton : MonoBehaviour
             _button.onClick.AddListener(HandleClicked);
 
         if (_label != null)
-            _label.text = $"Пропустить день ({_skipHotkey})";
+            _label.text = $"Пропустить день ({_skipHotkey})"; // player-facing, will be localized later
     }
 
     private void OnDestroy()

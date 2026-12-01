@@ -18,7 +18,7 @@ public class GameManager : MonoBehaviour
     public GameState State { get; private set; }
     public int NightsSurvived { get; private set; }
     public int EnemiesKilled { get; private set; }
-    public int BlocksDug { get; private set; } // Статистика блоков
+    public int BlocksDug { get; private set; } // Blocks dug statistic
 
     public int NightsToSurvive => nightsToSurvive;
 

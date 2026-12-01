@@ -9,17 +9,17 @@ public class PlayerBuilderEditor : Editor
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
-        
-        // Рисуем базовые настройки
+
+        // Draw base settings
         EditorGUILayout.PropertyField(serializedObject.FindProperty("buildRadius"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("validColor"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("invalidColor"));
-        
-        // ВОТ ЭТА СТРОКА ДОБАВЛЕНА:
+
+        // Mine limit on the map
         EditorGUILayout.PropertyField(serializedObject.FindProperty("maxMines"));
 
         EditorGUILayout.Space();
-        
+
         SerializedProperty listProp = serializedObject.FindProperty("availableBuildings");
         _showList = EditorGUILayout.Foldout(_showList, $"Available Buildings ({listProp.arraySize})", true);
 
@@ -32,7 +32,7 @@ public class PlayerBuilderEditor : Editor
                 SerializedProperty nameProp = element.FindPropertyRelative("Name");
 
                 EditorGUILayout.BeginVertical("box");
-                
+
                 EditorGUILayout.BeginHorizontal();
                 element.isExpanded = EditorGUILayout.Foldout(element.isExpanded, string.IsNullOrEmpty(nameProp.stringValue) ? $"Building {i}" : nameProp.stringValue, true);
                 if (GUILayout.Button("X", GUILayout.Width(24)))
@@ -48,8 +48,8 @@ public class PlayerBuilderEditor : Editor
                     EditorGUILayout.PropertyField(nameProp);
                     EditorGUILayout.PropertyField(element.FindPropertyRelative("Prefab"));
                     EditorGUILayout.PropertyField(element.FindPropertyRelative("Icon"));
-                    
-                    // Отрисовка галочки Is Mine
+
+                    // Is Mine checkbox
                     EditorGUILayout.PropertyField(element.FindPropertyRelative("IsMine"));
 
                     SerializedProperty costsProp = element.FindPropertyRelative("Costs");
@@ -76,14 +76,17 @@ public class PlayerBuilderEditor : Editor
                     }
                     EditorGUI.indentLevel--;
                 }
-                
+
                 EditorGUILayout.EndVertical();
             }
-            
+
             if (GUILayout.Button("Add Building Entry"))
             {
                 listProp.InsertArrayElementAtIndex(listProp.arraySize);
+                SerializedProperty newElement = listProp.GetArrayElementAtIndex(listProp.arraySize - 1);
+                newElement.FindPropertyRelative("Name").stringValue = $"Building {listProp.arraySize}";
             }
+
             EditorGUI.indentLevel--;
         }
 

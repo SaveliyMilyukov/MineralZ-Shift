@@ -8,7 +8,8 @@ public class EnemyMeleeEditor : Editor
     {
         serializedObject.Update();
 
-        // Рисуем все поля, кроме lootTable
+        // Draw all fields except lootTable (it gets a custom table below).
+        // Fields inherited from Enemy (including base stats) are drawn automatically.
         SerializedProperty iterator = serializedObject.GetIterator();
         bool enterChildren = true;
         while (iterator.NextVisible(enterChildren))
@@ -18,12 +19,12 @@ public class EnemyMeleeEditor : Editor
             EditorGUILayout.PropertyField(iterator, true);
         }
 
-        // Кастомная таблица лута
+        // Custom loot table editor
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Loot Table", EditorStyles.boldLabel);
 
         SerializedProperty lootTableProp = serializedObject.FindProperty("lootTable");
-        
+
         float totalChance = 0f;
 
         for (int i = 0; i < lootTableProp.arraySize; i++)
@@ -34,17 +35,17 @@ public class EnemyMeleeEditor : Editor
             SerializedProperty probProp = entry.FindPropertyRelative("Probability");
 
             EditorGUILayout.BeginHorizontal();
-            
-            // Тип ресурса
+
+            // Resource type
             EditorGUILayout.PropertyField(typeProp, GUIContent.none, GUILayout.Width(100));
-            
-            // Количество
+
+            // Amount
             EditorGUILayout.PropertyField(amountProp, GUIContent.none, GUILayout.Width(40));
 
-            // Вероятность (ввод вручную)
+            // Probability (manual input)
             EditorGUILayout.PropertyField(probProp, GUIContent.none);
 
-            // Кнопка удаления
+            // Remove button
             if (GUILayout.Button("-", GUILayout.Width(24)))
             {
                 lootTableProp.DeleteArrayElementAtIndex(i);
@@ -52,24 +53,24 @@ public class EnemyMeleeEditor : Editor
             }
 
             EditorGUILayout.EndHorizontal();
-            
+
             if (probProp.floatValue > 0)
                 totalChance += probProp.floatValue;
         }
 
         EditorGUILayout.BeginHorizontal();
-        
+
         if (GUILayout.Button("Add Loot Entry"))
         {
             lootTableProp.InsertArrayElementAtIndex(lootTableProp.arraySize);
             SerializedProperty newEntry = lootTableProp.GetArrayElementAtIndex(lootTableProp.arraySize - 1);
-            newEntry.FindPropertyRelative("OreType").enumValueIndex = 1; // По умолчанию Lapis
+            newEntry.FindPropertyRelative("OreType").enumValueIndex = 1; // Default: Lapis
             newEntry.FindPropertyRelative("Amount").intValue = 1;
             newEntry.FindPropertyRelative("Probability").floatValue = 0.5f;
         }
 
         EditorGUILayout.LabelField($"Total Chance: {totalChance * 100f:F1}%", GUILayout.Width(150));
-        
+
         EditorGUILayout.EndHorizontal();
 
         serializedObject.ApplyModifiedProperties();

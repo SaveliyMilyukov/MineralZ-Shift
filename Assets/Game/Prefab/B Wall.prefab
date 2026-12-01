@@ -179,7 +179,8 @@ GameObject:
   - component: {fileID: 5705046290564111064}
   - component: {fileID: 8760255245650957757}
   - component: {fileID: -8911715835549106323}
-  m_Layer: 0
+  - component: {fileID: 1222773876448892612}
+  m_Layer: 7
   m_Name: B Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,6 +288,64 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statusBar: {fileID: 657315242750127415}
   alwaysShow: 0
+--- !u!114 &1222773876448892612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7079394884955874916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d27943049e56d4fb529ba5881c2a1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _levels:
+  - Cost:
+    - Type: 1
+      Amount: 20
+    HpBonus: 5
+    ShieldBonus: 5
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 1
+      Amount: 40
+    HpBonus: 10
+    ShieldBonus: 10
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 1
+      Amount: 80
+    HpBonus: 20
+    ShieldBonus: 10
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 1
+      Amount: 160
+    HpBonus: 40
+    ShieldBonus: 10
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 1
+      Amount: 480
+    HpBonus: 80
+    ShieldBonus: 10
+    EnergyBonus: 0
+    DamageBonus: 0
+    FireRateMult: 0
+    RangeBonus: 0
 --- !u!1001 &1912946268895278290
 PrefabInstance:
   m_ObjectHideFlags: 0

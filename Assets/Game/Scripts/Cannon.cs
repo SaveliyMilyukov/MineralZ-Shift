@@ -16,41 +16,61 @@ public class Cannon : Building, IHasRadius
     [SerializeField] protected Projectile projectilePrefab;
 
     [Header("Turret Visuals")]
-    [Tooltip("Трансформ вращающейся части пушки (ствола). Если пусто - пушка вращаться не будет.")]
+    [Tooltip("Transform of the rotating turret (barrel). If empty - the cannon will not rotate.")]
     [SerializeField] protected Transform turretTransform;
     [SerializeField] protected float rotationSpeed = 10f;
-    [Tooltip("Смещение угла, если спрайт ствола изначально смотрит не вправо.")]
-    [SerializeField] protected float rotationOffset = -90f; 
+    [Tooltip("Angle offset if the barrel sprite does not initially face right.")]
+    [SerializeField] protected float rotationOffset = -90f;
 
     protected float _fireTimer;
     protected Transform _currentTarget;
+    protected BuildingUpgrade _upgrade;
 
-    public float Radius => range;
+    public float Radius => EffectiveRange;
+
+    /// Actual firing range: base x mutators + upgrades.
+    /// The radius circle in PlayerBuilder is drawn from Radius, so the circle matches real combat.
+    public float EffectiveRange => range * MutatorSystem.Mods.CannonRangeMult + (_upgrade != null ? _upgrade.GetTotalRangeBonus() : 0f);
+
+    protected virtual void Start()
+    {
+        _upgrade = GetComponent<BuildingUpgrade>();
+    }
 
     protected override void Update()
     {
         base.Update();
         if (!IsAlive) return;
-        
+
         _fireTimer -= Time.deltaTime;
-        
-        // Ищем цель каждый кадр для поворота
+
+        // Scan for a target every frame for turret rotation
         _currentTarget = FindTarget();
 
         if (_currentTarget != null)
         {
             RotateTurret();
-            
+
             if (_fireTimer <= 0f)
             {
-                bool isBuffed = AuraDamageTower.GetAuraAt(transform.position) != null;
-                float currentEnergyCost = energyCostPerShot + (isBuffed ? extraEnergyCostIfBuffed : 0f);
+                // Damage aura: multiplier (2.0 for the base tower, higher with upgrades) or 0 if no aura
+                float buffMult = AuraDamageTower.GetBuffMultiplierAt(transform.position);
+                float buff = buffMult > 1f ? buffMult : 1f; // no aura - no buff
+
+                // Damage: base + upgrades, then aura, then mutators
+                int finalDamage = damage + (_upgrade != null ? Mathf.RoundToInt(_upgrade.GetTotalDamageBonus()) : 0);
+                finalDamage = Mathf.Max(1, Mathf.RoundToInt(finalDamage * buff * MutatorSystem.Mods.CannonDamageMult));
+
+                // Energy: base cost + aura surcharge, all x the "Polarity Shift" mutator
+                float currentEnergyCost = (energyCostPerShot + (buffMult > 1f ? extraEnergyCostIfBuffed : 0f)) * MutatorSystem.Mods.CannonEnergyCostMult;
 
                 if (HasEnergy(currentEnergyCost))
                 {
-                    _fireTimer = fireRate;
+                    // Reload time with upgrade (attack speed)
+                    float cooldown = fireRate * (_upgrade != null ? _upgrade.GetTotalFireRateMult() : 1f);
+                    _fireTimer = cooldown;
                     TrySpendEnergy(currentEnergyCost);
-                    PerformAttack(_currentTarget, isBuffed ? damage * 2 : damage);
+                    PerformAttack(_currentTarget, finalDamage);
                 }
             }
         }
@@ -71,7 +91,7 @@ public class Cannon : Building, IHasRadius
     {
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         Transform best = null;
-        float minDist = range;
+        float minDist = EffectiveRange;
 
         foreach (var e in enemies)
         {
@@ -85,7 +105,7 @@ public class Cannon : Building, IHasRadius
     protected virtual void PerformAttack(Transform target, int finalDamage)
     {
         if (target == null) return;
-        if (Vector2.Distance(transform.position, target.position) > range + 0.5f) return;
+        if (Vector2.Distance(transform.position, target.position) > EffectiveRange + 0.5f) return;
 
         if (AudioManager.Instance != null) AudioManager.Instance.PlayShoot();
 
@@ -105,6 +125,6 @@ public class Cannon : Building, IHasRadius
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, range);
+        Gizmos.DrawWireSphere(transform.position, EffectiveRange);
     }
 }

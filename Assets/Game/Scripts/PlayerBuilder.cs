@@ -39,6 +39,11 @@ public class PlayerBuilder : MonoBehaviour
     private System.Type _selectedBuildingType;
     private bool _selectedUsesEnergy;
 
+    // МУТАТОР «ЖАДНОСТЬ»: цена выбранного здания с учётом множителя.
+    // Считается один раз при выборе, используется в проверке средств,
+    // цвете призрака, списании и SetBuildCosts (для честного возврата при сносе).
+    private List<ResourceCost> _currentScaledCosts;
+
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
@@ -76,6 +81,7 @@ public class PlayerBuilder : MonoBehaviour
     public void ClearSelection()
     {
         CurrentSelection = null;
+        _currentScaledCosts = null;
         _ghost.SetActive(false);
         _ghostRadius.Hide();
         HideAllRadii();
@@ -88,12 +94,15 @@ public class PlayerBuilder : MonoBehaviour
 
     public void SelectBuilding(BuildingEntry entry)
     {
-        if (!_resources.CanAfford(entry.Costs)) return;
+        // Цена с учётом мутатора «Жадность» — проверяем средства именно по ней
+        List<ResourceCost> scaled = MutatorSystem.ApplyCostMult(entry.Costs);
+        if (!_resources.CanAfford(scaled)) return;
         if (entry.IsMine && GetCurrentMineCount() >= maxMines) return;
 
         CurrentSelection = entry;
+        _currentScaledCosts = scaled;
         _ghost.SetActive(true);
-        
+
         SpriteRenderer prefabSr = entry.Prefab.GetComponentInChildren<SpriteRenderer>();
         if (prefabSr != null) _ghostRenderer.sprite = prefabSr.sprite;
 
@@ -116,7 +125,8 @@ public class PlayerBuilder : MonoBehaviour
         var allMono = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
         foreach (var mono in allMono)
         {
-            // 1. Радиусы того же типа здания (например, пушки при постройке пушки)
+            // 1. Радиусы того же типа здания (например, пушки при постройке пушки).
+            //    IHasRadius.Radius уже включает прокачку и мутаторы — круги честные.
             if (mono.GetType() == _selectedBuildingType && mono is IHasRadius hasRadius)
             {
                 RadiusCircle circle = mono.GetComponent<RadiusCircle>();
@@ -130,7 +140,7 @@ public class PlayerBuilder : MonoBehaviour
             else if (mono is Generator gen)
             {
                 bool showGenRadii = false;
-                
+
                 // Если строим генератор - показываем нормально
                 if (_selectedBuildingType == typeof(Generator))
                     showGenRadii = true;
@@ -153,11 +163,11 @@ public class PlayerBuilder : MonoBehaviour
 
         // Применяем базовые альфы и затухание при большом количестве
         float fadeMultiplier = _activeRadii.Count > 3 ? 1f / Mathf.Sqrt(_activeRadii.Count) : 1f;
-        
+
         foreach (var circle in _activeRadii)
         {
             float baseAlpha = 0.3f; // По умолчанию нормальный
-            
+
             // Если это генератор, но строим НЕ генератор (а потребитель), делаем тусклым
             if (circle.GetComponent<Generator>() != null && _selectedBuildingType != typeof(Generator))
             {
@@ -187,10 +197,13 @@ public class PlayerBuilder : MonoBehaviour
     {
         Vector2Int cell = GetTargetCell();
         _ghost.transform.position = MapManager.Instance.GridToWorld(cell);
-        
+
         bool canPlace = CanPlaceAt(cell);
         if (CurrentSelection.IsMine && GetCurrentMineCount() >= maxMines) canPlace = false;
-        
+
+        // МУТАТОР «ЖАДНОСТЬ»: если с мутатором ресурсов уже не хватает — призрак краснеет
+        if (canPlace && _currentScaledCosts != null && !_resources.CanAfford(_currentScaledCosts)) canPlace = false;
+
         _ghostRenderer.color = canPlace ? validColor : invalidColor;
         if (_currentGhostRadius > 0f) _ghostRadius.Show(_currentGhostRadius);
     }
@@ -207,16 +220,25 @@ public class PlayerBuilder : MonoBehaviour
     {
         Vector2Int cell = GetTargetCell();
         if (!CanPlaceAt(cell) || (CurrentSelection.IsMine && GetCurrentMineCount() >= maxMines)) return;
+        if (_currentScaledCosts == null) return;
 
-        if (_resources.Spend(CurrentSelection.Costs))
+        // Списываем масштабированную цену (учитывает мутатор «Жадность»)
+        if (_resources.Spend(_currentScaledCosts))
         {
             Vector3 world = MapManager.Instance.GridToWorld(cell);
             GameObject go = Instantiate(CurrentSelection.Prefab, world, Quaternion.identity);
             Building b = go.GetComponent<Building>();
-            if (b != null) { b.GridPosition = cell; b.SetBuildCosts(CurrentSelection.Costs); b.OnPlaced(); }
+            if (b != null)
+            {
+                b.GridPosition = cell;
+                // Запоминаем именно масштабированную цену: возврат 50% при сносе
+                // считается от реально потраченного, а не от базовой цены
+                b.SetBuildCosts(_currentScaledCosts);
+                b.OnPlaced(); // внутри Register — оттуда слушает туториал (OnBuildingRegistered)
+            }
 
             RefreshActiveRadii();
-            if (!_resources.CanAfford(CurrentSelection.Costs)) ClearSelection();
+            if (!_resources.CanAfford(_currentScaledCosts)) ClearSelection();
         }
     }
 

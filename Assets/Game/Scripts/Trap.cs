@@ -5,19 +5,24 @@ public class Trap : Building
     [Header("Trap Stats")]
     [SerializeField] protected int damage = 5;
     [SerializeField] protected float cooldown = 1f;
-    [SerializeField] private Animator animator; // НОВОЕ
+    [SerializeField] private Animator animator;
+
+    /// Trap damage: base + upgrades (DamageBonus)
+    protected int EffectiveDamage => damage + (_upgrade != null ? Mathf.RoundToInt(_upgrade.GetTotalDamageBonus()) : 0);
 
     protected float _cooldownTimer;
-    
+    private BuildingUpgrade _upgrade;
+
     public override bool IsBlockingPath => false;
 
     protected override void Awake()
     {
         base.Awake();
-        maxEnergy = 0; 
+        maxEnergy = 0;
         maxShield = 0;
-        isInvisible = true; 
-        
+        isInvisible = true;
+
+        _upgrade = GetComponent<BuildingUpgrade>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
     }
 
@@ -37,19 +42,19 @@ public class Trap : Building
         foreach (var e in enemies)
         {
             if (!e.IsAlive) continue;
-            
+
             if (e.GridPosition == GridPosition)
             {
-                e.TakeDamage(damage);
+                e.TakeDamage(EffectiveDamage);
                 _cooldownTimer = cooldown;
-                
-                if (animator != null) animator.SetTrigger("Trap"); // АНИМАЦИЯ
+
+                if (animator != null) animator.SetTrigger("Trap");
                 if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack();
-                break; 
+                break;
             }
         }
     }
-    
+
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;

@@ -97,7 +97,8 @@ GameObject:
   - component: {fileID: 8226932406623985954}
   - component: {fileID: 7709205734426290531}
   - component: {fileID: 8255774953523164857}
-  m_Layer: 0
+  - component: {fileID: 3887239596076509230}
+  m_Layer: 7
   m_Name: B AuraSlow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -330,6 +331,74 @@ MonoBehaviour:
   lineWidth: 0.05
   filledAreaSprite: {fileID: -2413806693520163455, guid: 12b1f336d8f609048bd1ce245f789371, type: 3}
   fillColor: {r: 0.8352941, g: 0.57078433, b: 0, a: 0.15}
+--- !u!114 &3887239596076509230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7203176773316922846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d27943049e56d4fb529ba5881c2a1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _levels:
+  - Cost:
+    - Type: 5
+      Amount: 40
+    - Type: 3
+      Amount: 20
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 0.1
+    FireRateMult: 0
+    RangeBonus: 0.2
+  - Cost:
+    - Type: 5
+      Amount: 80
+    - Type: 3
+      Amount: 40
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 0.1
+    FireRateMult: 0
+    RangeBonus: 0.2
+  - Cost:
+    - Type: 5
+      Amount: 160
+    - Type: 3
+      Amount: 80
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 0.1
+    FireRateMult: 0
+    RangeBonus: 0.2
+  - Cost:
+    - Type: 5
+      Amount: 320
+    - Type: 3
+      Amount: 160
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 0.1
+    FireRateMult: 0
+    RangeBonus: 0.2
+  - Cost:
+    - Type: 5
+      Amount: 640
+    - Type: 3
+      Amount: 320
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 0.1
+    FireRateMult: 0
+    RangeBonus: 0.2
 --- !u!1 &9050533897563585610
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,7 +472,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 3
-  m_Sprite: {fileID: -59759429, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 834a503d4c503f045a6a57645a99d265, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

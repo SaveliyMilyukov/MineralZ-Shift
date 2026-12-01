@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1962085208588378115}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.125, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -73,7 +73,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: -479887556, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
+  m_Sprite: {fileID: -664637531, guid: 91a0567569264fe448130037ba0bd1f5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 9071753147404474545}
   - component: {fileID: 8699626907364930149}
   - component: {fileID: -4482691026924865449}
+  - component: {fileID: 8403073554589635022}
   m_Layer: 0
   m_Name: EnemyMelee_TEMP 3
   m_TagString: Enemy
@@ -135,7 +136,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 3
-  maxHealth: 1
+  maxHealth: 5
   currentHealth: 0
   attackDamage: 1
   attackCooldown: 1
@@ -145,6 +146,7 @@ MonoBehaviour:
   targetScanInterval: 1
   visualRenderer: {fileID: 7024075452882205605}
   spriteFacesRight: 1
+  animator: {fileID: 0}
   orePickupPrefab: {fileID: 8690341558576115703, guid: bfeda7d700d011547acb437274d8d13b, type: 3}
   lootTable:
   - OreType: 5
@@ -245,6 +247,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PrefabSource: {fileID: 0}
+--- !u!95 &8403073554589635022
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042098567645450038}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ccd1e2e60b369a24faf88d9979bd5501, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1562291620543743719
 PrefabInstance:
   m_ObjectHideFlags: 0

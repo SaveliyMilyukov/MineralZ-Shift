@@ -179,7 +179,7 @@ GameObject:
   - component: {fileID: 434015481915952143}
   - component: {fileID: 8760255245650957757}
   - component: {fileID: -8911715835549106323}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: B Storage
   m_TagString: Untagged
   m_Icon: {fileID: 0}

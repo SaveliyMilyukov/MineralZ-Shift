@@ -27,8 +27,13 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
 
     public event Action<Enemy> OnDeath;
 
-    protected float speedMultiplier = 1f; 
+    protected float speedMultiplier = 1f;
     protected float slowTimer = 0f;
+
+    // Inspector HP value. Scaling multipliers are computed from it on every spawn,
+    // not from the already-scaled HP - otherwise the pool would accumulate growth.
+    protected int baseMaxHealth;
+    protected float _hpRegenAccumulator;
 
     protected Transform target;
     protected IDamageable targetDamageable;
@@ -42,7 +47,7 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     protected Rigidbody2D rb;
     protected Vector2 moveInput;
     protected Collider2D _collider;
-    
+
     protected WorldStatusBar _statusBar;
 
     public bool IsAlive => currentHealth > 0;
@@ -63,10 +68,12 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     {
         rb = GetComponent<Rigidbody2D>();
         _collider = GetComponent<Collider2D>();
-        
+
+        baseMaxHealth = maxHealth;
+
         if (visualRenderer == null) visualRenderer = GetComponentInChildren<SpriteRenderer>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
-        
+
         _statusBar = GetComponentInChildren<WorldStatusBar>();
         if (_statusBar == null) _statusBar = gameObject.AddComponent<WorldStatusBar>();
         _statusBar.Initialize();
@@ -76,7 +83,14 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     {
         this.target = defaultTarget;
         this.targetDamageable = defaultTarget != null ? defaultTarget.GetComponent<IDamageable>() : null;
+
+        // HP scaling: wave (night number) x mutators. Computed from the base value, not cumulative.
+        // A boss additionally gets the "Warlord" mutator.
+        float hpMult = EnemyGenerator.CurrentHpMultiplier;
+        if (this is Boss) hpMult *= MutatorSystem.Mods.BossHpMult;
+        maxHealth = Mathf.Max(1, Mathf.RoundToInt(baseMaxHealth * hpMult));
         currentHealth = maxHealth;
+        _hpRegenAccumulator = 0f;
 
         if (pathfinding == null && MapManager.Instance != null) pathfinding = new Pathfinding(MapManager.Instance);
         FindClosestTarget();
@@ -93,12 +107,13 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
         targetScanTimer = 0f;
         speedMultiplier = 1f;
         slowTimer = 0f;
+        _hpRegenAccumulator = 0f;
         moveInput = Vector2.zero;
         rb.velocity = Vector2.zero;
-        
+
         if (_collider != null) _collider.enabled = true;
         this.enabled = true;
-        
+
         _statusBar?.UpdateBars(currentHealth, maxHealth, 0, 0, 0, 0);
     }
 
@@ -121,6 +136,19 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
         {
             slowTimer -= Time.deltaTime;
             if (slowTimer <= 0) speedMultiplier = 1f;
+        }
+
+        // "Regeneration" mutator: enemies heal a percentage of max HP per second
+        float regenPct = MutatorSystem.Mods.EnemyHpRegenPctPerSec;
+        if (regenPct > 0f && currentHealth < maxHealth)
+        {
+            _hpRegenAccumulator += maxHealth * regenPct * Time.deltaTime;
+            if (_hpRegenAccumulator >= 1f)
+            {
+                int heal = Mathf.FloorToInt(_hpRegenAccumulator);
+                currentHealth = Mathf.Min(currentHealth + heal, maxHealth);
+                _hpRegenAccumulator -= heal;
+            }
         }
 
         attackTimer -= Time.deltaTime;
@@ -164,7 +192,7 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
         foreach (var b in buildings)
         {
             if (!b.IsAlive) continue;
-            if (b.IsInvisible && !b.IsRevealed) continue; 
+            if (b.IsInvisible && !b.IsRevealed) continue;
 
             float d = Vector2.Distance(transform.position, b.transform.position);
             if (d < minDist)
@@ -191,7 +219,8 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
             else visualRenderer.flipX = spriteFacesRight;
         }
 
-        float currentSpeed = moveSpeed * speedMultiplier;
+        // "Speed Demons" mutator (plus the dynamic "Avenger" bonus computed in MutatorSystem)
+        float currentSpeed = moveSpeed * speedMultiplier * MutatorSystem.Mods.EnemySpeedMult;
         rb.MovePosition(rb.position + moveInput * currentSpeed * Time.fixedDeltaTime);
     }
 
@@ -237,26 +266,51 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
             pathIndex = 1;
     }
 
+    /// Attack damage with the "Bloodlust" mutator applied
+    protected virtual int GetAttackDamage()
+    {
+        return Mathf.Max(1, Mathf.RoundToInt(attackDamage * MutatorSystem.Mods.EnemyDamageMult));
+    }
+
+    /// "LifeSteal" mutator: heal a fraction of dealt damage
+    protected void ApplyLifeSteal(int damageDealt)
+    {
+        float frac = MutatorSystem.Mods.EnemyLifeStealFrac;
+        if (frac <= 0f || damageDealt <= 0) return;
+        currentHealth = Mathf.Min(maxHealth, currentHealth + Mathf.RoundToInt(damageDealt * frac));
+    }
+
     protected virtual void AttackBuilding(Vector2Int pos)
     {
         if (attackTimer > 0f) return;
         attackTimer = attackCooldown;
-        
+
         if (animator != null) animator.SetTrigger("Attack");
         if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack();
-        
+
+        int damage = GetAttackDamage();
         Building b = BuildingManager.Instance.GetBuilding(pos);
-        if (b != null) b.TakeDamage(attackDamage);
+        if (b != null) b.TakeDamage(damage);
+        ApplyLifeSteal(damage);
     }
 
     protected virtual void AttackPlayer()
     {
-        if (targetDamageable != null && targetDamageable.IsAlive) targetDamageable.TakeDamage(attackDamage);
+        if (targetDamageable != null && targetDamageable.IsAlive)
+        {
+            int damage = GetAttackDamage();
+            targetDamageable.TakeDamage(damage);
+            ApplyLifeSteal(damage);
+        }
     }
 
     public virtual void TakeDamage(int amount)
     {
         if (!IsAlive) return;
+
+        // "Fortified" mutator: incoming damage reduced
+        amount = Mathf.Max(1, Mathf.RoundToInt(amount * MutatorSystem.Mods.EnemyDamageTakenMult));
+
         currentHealth -= amount;
         if (currentHealth <= 0) { currentHealth = 0; Die(); }
     }
@@ -264,12 +318,12 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     protected virtual void Die()
     {
         currentHealth = 0;
-        _statusBar?.UpdateBars(0, maxHealth, 0, 0, 0, 0); // Обнуляем полоску
-        
+        _statusBar?.UpdateBars(0, maxHealth, 0, 0, 0, 0); // Reset the health bar
+
         DropLoot();
         OnDeath?.Invoke(this);
         if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyDeath();
-        
+
         StartCoroutine(DieRoutine());
     }
 
@@ -279,9 +333,9 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
 
         if (_collider != null) _collider.enabled = false;
         if (rb != null) rb.velocity = Vector2.zero;
-        this.enabled = false; 
+        this.enabled = false;
 
-        yield return new WaitForSeconds(1f); 
+        yield return new WaitForSeconds(1f);
 
         if (PoolManager.Instance != null)
             PoolManager.Instance.Despawn(gameObject);
@@ -293,10 +347,10 @@ public class Enemy : MonoBehaviour, IDamageable, IPoolable
     {
         if (attackTimer > 0f) return;
         attackTimer = attackCooldown;
-        
+
         if (animator != null) animator.SetTrigger("Attack");
         if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyAttack();
-        
+
         AttackPlayer();
     }
 }

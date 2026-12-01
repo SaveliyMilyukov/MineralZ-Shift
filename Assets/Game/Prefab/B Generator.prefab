@@ -97,7 +97,8 @@ GameObject:
   - component: {fileID: 6877026001616472756}
   - component: {fileID: 6831699863188987425}
   - component: {fileID: 783328735180946667}
-  m_Layer: 0
+  - component: {fileID: -6180068067359759453}
+  m_Layer: 7
   m_Name: B Generator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -336,6 +337,64 @@ MonoBehaviour:
   lineWidth: 0.05
   filledAreaSprite: {fileID: -2413806693520163455, guid: 12b1f336d8f609048bd1ce245f789371, type: 3}
   fillColor: {r: 0.70199996, g: 0, b: 0, a: 0.2}
+--- !u!114 &-6180068067359759453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7203176773316922846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d27943049e56d4fb529ba5881c2a1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _levels:
+  - Cost:
+    - Type: 4
+      Amount: 10
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 1
+    FireRateMult: 0
+    RangeBonus: 0.1
+  - Cost:
+    - Type: 4
+      Amount: 20
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 1
+    FireRateMult: 0
+    RangeBonus: 0.2
+  - Cost:
+    - Type: 4
+      Amount: 40
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 2
+    FireRateMult: 0
+    RangeBonus: 0.2
+  - Cost:
+    - Type: 4
+      Amount: 80
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 3
+    FireRateMult: 0
+    RangeBonus: 0.1
+  - Cost:
+    - Type: 4
+      Amount: 160
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 5
+    FireRateMult: 0
+    RangeBonus: 0.2
 --- !u!1 &8604524635937781897
 GameObject:
   m_ObjectHideFlags: 0

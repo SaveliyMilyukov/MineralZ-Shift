@@ -73,8 +73,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: -736206600, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 2131067455, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
+  m_Color: {r: 0, g: 0.3333335, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -98,8 +98,9 @@ GameObject:
   - component: {fileID: 9071753147404474545}
   - component: {fileID: 8699626907364930149}
   - component: {fileID: 5134752219560815443}
+  - component: {fileID: 1618511441485663085}
   m_Layer: 0
-  m_Name: EnemyMelee BOSS 3
+  m_Name: BOSS 1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -134,11 +135,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f86de1cf6562e4641a33e3dfee2c8de8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 3.5
-  maxHealth: 80
+  moveSpeed: 3
+  maxHealth: 50
   currentHealth: 0
-  attackDamage: 5
-  attackCooldown: 0.5
+  attackDamage: 3
+  attackCooldown: 1
   attackRange: 0.75
   repathInterval: 0.4
   waypointThreshold: 0.2
@@ -235,6 +236,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PrefabSource: {fileID: 0}
+--- !u!95 &1618511441485663085
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042098567645450038}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ccd1e2e60b369a24faf88d9979bd5501, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1562291620543743719
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -3,16 +3,16 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// Вью туториала: панель с текстом, печатающийся текст, кнопка «Пропустить».
-/// Висит на отдельном объекте внутри Canvas, работает и на паузе (unscaled-время).
+/// Tutorial view: panel with text, typewriter effect and a Skip button.
+/// Sits on a separate object inside the Canvas, works during pause too (unscaled time).
 public class TutorialUI : MonoBehaviour
 {
-    [Header("Ссылки")]
+    [Header("References")]
     [SerializeField] private CanvasGroup _canvasGroup;
     [SerializeField] private Text _stepText;
     [SerializeField] private Button _skipButton;
 
-    [Header("Настройки")]
+    [Header("Settings")]
     [SerializeField] private float _fadeDuration = 0.35f;
     [SerializeField] private float _charDelay = 0.02f;
 
@@ -26,7 +26,7 @@ public class TutorialUI : MonoBehaviour
         if (_skipButton != null)
             _skipButton.onClick.AddListener(() => SkipClicked?.Invoke());
 
-        // Клик по тексту не должен перехватывать копание игрока
+        // Clicking the text must not intercept player digging input
         if (_stepText != null)
             _stepText.raycastTarget = false;
 
@@ -90,7 +90,7 @@ public class TutorialUI : MonoBehaviour
         _stepText.text = "";
         for (int i = 0; i <= text.Length; i++)
         {
-            // Клик или любая клавиша — мгновенно показать весь текст, не мучаем игрока
+            // Click or any key instantly reveals the full text - no need to torment the player
             if (Input.GetMouseButtonDown(0) || Input.anyKeyDown)
                 break;
 

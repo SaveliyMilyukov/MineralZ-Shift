@@ -6,12 +6,12 @@ public class Building : MonoBehaviour, IDamageable
     [Header("Stats")]
     [SerializeField] protected int maxHealth = 100;
     [SerializeField] protected int currentHealth;
-    
+
     [Header("Regular Shield")]
     [SerializeField] protected int maxShield = 0;
     [SerializeField] protected int currentShield;
-    [SerializeField] protected float shieldRegenDelay = 3f; 
-    [SerializeField] protected float shieldRegenRate = 5f; 
+    [SerializeField] protected float shieldRegenDelay = 3f;
+    [SerializeField] protected float shieldRegenRate = 5f;
 
     [Header("Energy")]
     [SerializeField] protected float maxEnergy = 100f;
@@ -25,8 +25,8 @@ public class Building : MonoBehaviour, IDamageable
     [Header("Stealth System")]
     [SerializeField] protected bool isInvisible = false;
     public bool IsInvisible => isInvisible;
-    
-    // Если true, враги могут видеть здание (например, рядом детектор)
+
+    // If true, enemies can see this building (e.g. a detector is nearby)
     public bool IsRevealed { get; set; } = false;
 
     public Vector2Int GridPosition { get; set; }
@@ -52,7 +52,7 @@ public class Building : MonoBehaviour, IDamageable
         currentShield = maxShield;
         currentEnergy = 0;
         _shieldRegenTimer = 0f;
-        
+
         _statusBar = GetComponentInChildren<WorldStatusBar>();
         if (_statusBar == null) _statusBar = gameObject.AddComponent<WorldStatusBar>();
         _statusBar.Initialize();
@@ -63,7 +63,7 @@ public class Building : MonoBehaviour, IDamageable
     protected virtual void Update()
     {
         if (!IsAlive) return;
-        
+
         RegenHealth();
         RegenShields();
         UpdateStatusUI();
@@ -78,7 +78,8 @@ public class Building : MonoBehaviour, IDamageable
             if (_shieldRegenTimer > 0) _shieldRegenTimer -= Time.deltaTime;
             else
             {
-                currentShield += Mathf.CeilToInt(shieldRegenRate * Time.deltaTime);
+                // "Toxic Sludge" mutator: shield regen slowed down
+                currentShield += Mathf.CeilToInt(shieldRegenRate * MutatorSystem.Mods.ShieldRegenMult * Time.deltaTime);
                 currentShield = Mathf.Min(currentShield, maxShield);
             }
         }
@@ -101,7 +102,7 @@ public class Building : MonoBehaviour, IDamageable
     }
 
     public virtual void AddEnergy(float amount) => currentEnergy = Mathf.Min(currentEnergy + amount, maxEnergy);
-    
+
     public virtual bool TrySpendEnergy(float amount)
     {
         if (currentEnergy >= amount) { currentEnergy -= amount; return true; }
@@ -112,6 +113,26 @@ public class Building : MonoBehaviour, IDamageable
 
     public virtual void AttachShieldBubble(ShieldBubble bubble) => _activeShieldBubble = bubble;
 
+    /// Upgrade bonuses (called from BuildingUpgrade.Upgrade)
+    public virtual void ApplyUpgradeBonuses(int hpBonus, int shieldBonus, int energyBonus)
+    {
+        if (hpBonus != 0)
+        {
+            maxHealth += hpBonus;
+            currentHealth = Mathf.Min(currentHealth + hpBonus, maxHealth);
+        }
+        if (shieldBonus != 0)
+        {
+            maxShield += shieldBonus;
+            currentShield = Mathf.Min(currentShield + shieldBonus, maxShield);
+        }
+        if (energyBonus != 0)
+        {
+            maxEnergy += energyBonus;
+            currentEnergy = Mathf.Min(currentEnergy + energyBonus, maxEnergy);
+        }
+    }
+
     public virtual void OnPlaced()
     {
         if (BuildingManager.Instance != null) BuildingManager.Instance.Register(this, GridPosition);
@@ -119,15 +140,33 @@ public class Building : MonoBehaviour, IDamageable
 
     public virtual void Demolish()
     {
-        if (PlayerResources.Instance != null && _buildCosts != null)
+        if (PlayerResources.Instance != null)
         {
-            foreach (var cost in _buildCosts)
+            // Refund for the building itself (50%)
+            if (_buildCosts != null)
             {
-                int refundAmount = Mathf.CeilToInt(cost.Amount * 0.5f);
-                if (refundAmount > 0)
+                foreach (var cost in _buildCosts)
                 {
-                    PlayerResources.Instance.Add(cost.Type, refundAmount);
-                    if (FloatingTextSystem.Instance != null) FloatingTextSystem.ShowResourceGain(cost.Type, refundAmount, transform.position);
+                    int refundAmount = Mathf.CeilToInt(cost.Amount * 0.5f);
+                    if (refundAmount > 0)
+                    {
+                        PlayerResources.Instance.Add(cost.Type, refundAmount);
+                        if (FloatingTextSystem.Instance != null) FloatingTextSystem.ShowResourceGain(cost.Type, refundAmount, transform.position);
+                    }
+                }
+            }
+
+            // Refund for upgrades (50% of everything spent on levels)
+            BuildingUpgrade upgrade = GetComponent<BuildingUpgrade>();
+            if (upgrade != null)
+            {
+                foreach (var refund in upgrade.GetRefundCosts())
+                {
+                    if (refund.Amount > 0)
+                    {
+                        PlayerResources.Instance.Add(refund.Type, refund.Amount);
+                        if (FloatingTextSystem.Instance != null) FloatingTextSystem.ShowResourceGain(refund.Type, refund.Amount, transform.position);
+                    }
                 }
             }
         }
@@ -139,12 +178,14 @@ public class Building : MonoBehaviour, IDamageable
         if (!IsAlive) return;
         if (_activeShieldBubble != null) { _activeShieldBubble.TakeDamage(amount); return; }
 
-        if (amount > 0 && currentShield > 0)
+        // "Venom Fangs" mutator: enemy attacks ignore the regular shield.
+        // The ShieldBubble from the aura tower still absorbs damage.
+        if (amount > 0 && currentShield > 0 && !MutatorSystem.Mods.EnemiesIgnoreShields)
         {
             int shieldDamage = Mathf.Min(currentShield, amount);
             currentShield -= shieldDamage;
             amount -= shieldDamage;
-            _shieldRegenTimer = shieldRegenDelay; 
+            _shieldRegenTimer = shieldRegenDelay;
         }
 
         if (amount > 0)

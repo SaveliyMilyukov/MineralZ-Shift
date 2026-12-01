@@ -233,7 +233,8 @@ GameObject:
   - component: {fileID: 8226932406623985954}
   - component: {fileID: 7709205734426290531}
   - component: {fileID: 8255774953523164857}
-  m_Layer: 0
+  - component: {fileID: -3493737919825137782}
+  m_Layer: 7
   m_Name: B Healer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -471,6 +472,64 @@ MonoBehaviour:
   lineWidth: 0.05
   filledAreaSprite: {fileID: -2413806693520163455, guid: 12b1f336d8f609048bd1ce245f789371, type: 3}
   fillColor: {r: 0.06974993, g: 0.83699995, b: 0, a: 0.15}
+--- !u!114 &-3493737919825137782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7203176773316922846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d27943049e56d4fb529ba5881c2a1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _levels:
+  - Cost:
+    - Type: 3
+      Amount: 15
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 10
+    DamageBonus: 3
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 3
+      Amount: 30
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 10
+    DamageBonus: 3
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 3
+      Amount: 60
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 10
+    DamageBonus: 6
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 3
+      Amount: 120
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 10
+    DamageBonus: 6
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 3
+      Amount: 300
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 10
+    DamageBonus: 10
+    FireRateMult: 0
+    RangeBonus: 0
 --- !u!1 &8417659274827007945
 GameObject:
   m_ObjectHideFlags: 0

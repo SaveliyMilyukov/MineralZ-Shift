@@ -13,19 +13,27 @@ public class EnemyGeneratorEditor : Editor
         EditorGUILayout.PropertyField(serializedObject.FindProperty("spawnPointsToCreate"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("edgePadding"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("minDistanceFromBase"));
-        
+
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Tunnel Settings", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(serializedObject.FindProperty("minTunnelWidth"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("maxTunnelWidth"));
-        
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Limits", EditorStyles.boldLabel);
+        // Concurrent enemies limit on the map
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("maxConcurrentEnemies"));
+
+        EditorGUILayout.Space();
+        // HP scaling: growth per night, multiplied by mutators at spawn time
+        EditorGUILayout.LabelField("HP Scaling", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("hpGrowthPerWavePercent"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("hpGrowthPerWaveFlat"));
+
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Wave Settings", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(serializedObject.FindProperty("target"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("spawnInterval"));
-        
-        // НОВОЕ ПОЛЕ: Лимит врагов на карте
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("maxConcurrentEnemies"));
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Waves Setup", EditorStyles.boldLabel);
@@ -63,7 +71,7 @@ public class EnemyGeneratorEditor : Editor
 
                     EditorGUILayout.PropertyField(entry.FindPropertyRelative("EnemyPrefab"), GUIContent.none, GUILayout.Width(160));
                     EditorGUILayout.PropertyField(entry.FindPropertyRelative("Count"), GUIContent.none, GUILayout.Width(40));
-                    
+
                     SerializedProperty isBossProp = entry.FindPropertyRelative("IsBoss");
                     isBossProp.boolValue = EditorGUILayout.ToggleLeft("Boss", isBossProp.boolValue, GUILayout.Width(50));
 
@@ -75,12 +83,14 @@ public class EnemyGeneratorEditor : Editor
                     EditorGUILayout.EndHorizontal();
                 }
 
-                if (GUILayout.Button("Add Enemy to Wave"))
+                if (GUILayout.Button("Add Enemy Entry"))
                 {
                     entriesProp.InsertArrayElementAtIndex(entriesProp.arraySize);
                 }
+
                 EditorGUI.indentLevel--;
             }
+
             EditorGUILayout.EndVertical();
         }
 

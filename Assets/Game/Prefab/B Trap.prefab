@@ -73,7 +73,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 3
-  m_Sprite: {fileID: -1421414874, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
+  m_Sprite: {fileID: 758422794, guid: 5a457880e50ff1f4f93bf1df7295c709, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -179,7 +179,9 @@ GameObject:
   - component: {fileID: 3607319226778187659}
   - component: {fileID: 8760255245650957757}
   - component: {fileID: -8911715835549106323}
-  m_Layer: 0
+  - component: {fileID: -6648091933904383492}
+  - component: {fileID: 6180220347580509762}
+  m_Layer: 7
   m_Name: B Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -230,6 +232,7 @@ MonoBehaviour:
   isInvisible: 1
   damage: 1
   cooldown: 2.5
+  animator: {fileID: 0}
 --- !u!61 &8760255245650957757
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -289,6 +292,95 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statusBar: {fileID: 657315242750127415}
   alwaysShow: 0
+--- !u!114 &-6648091933904383492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7079394884955874916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d27943049e56d4fb529ba5881c2a1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _levels:
+  - Cost:
+    - Type: 5
+      Amount: 10
+    - Type: 2
+      Amount: 5
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 1
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 5
+      Amount: 20
+    - Type: 2
+      Amount: 10
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 2
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 5
+      Amount: 40
+    - Type: 2
+      Amount: 20
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 3
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 5
+      Amount: 80
+    - Type: 2
+      Amount: 40
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 5
+    FireRateMult: 0
+    RangeBonus: 0
+  - Cost:
+    - Type: 5
+      Amount: 160
+    - Type: 2
+      Amount: 80
+    HpBonus: 0
+    ShieldBonus: 0
+    EnergyBonus: 0
+    DamageBonus: 10
+    FireRateMult: 0
+    RangeBonus: 0
+--- !u!95 &6180220347580509762
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7079394884955874916}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a7f7f263f60b4c648a65a233fb6fdfae, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1912946268895278290
 PrefabInstance:
   m_ObjectHideFlags: 0

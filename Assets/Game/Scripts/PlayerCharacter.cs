@@ -39,6 +39,10 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
     public float MaxStamina => maxStamina;
     public float DigCooldown => digCooldown;
 
+    /// Фактический кулдаун копания: база × мутатор «Закалённая порода».
+    /// PlayerController читает именно его — множитель живёт в одном месте.
+    public float EffectiveDigCooldown => digCooldown * MutatorSystem.Mods.DigCooldownMult;
+
     public Vector2Int GridPosition
     {
         get
@@ -121,7 +125,8 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
         if (_wantsToSprint && isMoving && CurrentStamina > 0)
         {
             _isSprinting = true;
-            CurrentStamina -= staminaDrainRate * Time.fixedDeltaTime;
+            // Мутатор «Голод»: стамина тратится быстрее
+            CurrentStamina -= staminaDrainRate * MutatorSystem.Mods.StaminaDrainMult * Time.fixedDeltaTime;
             _regenTimer = staminaRegenDelay;
             if (CurrentStamina <= 0) { CurrentStamina = 0; _isSprinting = false; }
         }
@@ -129,10 +134,12 @@ public class PlayerCharacter : MonoBehaviour, IDamageable
         {
             _isSprinting = false;
             if (_regenTimer > 0) _regenTimer -= Time.fixedDeltaTime;
-            else CurrentStamina = Mathf.Min(CurrentStamina + staminaRegenRate * Time.fixedDeltaTime, maxStamina);
+            // Мутатор «Голод»: стамина восстанавливается медленнее
+            else CurrentStamina = Mathf.Min(CurrentStamina + staminaRegenRate * MutatorSystem.Mods.StaminaRegenMult * Time.fixedDeltaTime, maxStamina);
         }
 
-        float currentSpeed = moveSpeed * (_isSprinting ? sprintMultiplier : 1f);
+        // Мутатор «Песчаная буря»: скорость игрока снижается
+        float currentSpeed = moveSpeed * MutatorSystem.Mods.PlayerSpeedMult * (_isSprinting ? sprintMultiplier : 1f);
         _rb.velocity = _moveInput * currentSpeed;
     }
 

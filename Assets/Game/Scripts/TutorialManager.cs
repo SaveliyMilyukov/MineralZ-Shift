@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// Центральный узел туториала.
-/// Не блокирует игру: подсказки показываются поверх геймплея и закрываются,
-/// когда игрок выполнил требуемое действие (или по таймеру).
-/// На шагах 0–4 замораживает таймер суток (GameTime.IsFrozen), мир при этом живёт.
-/// Реплики шагов настраиваются в инспекторе (список StepLine, по порядку 0–9).
+/// Central hub of the tutorial.
+/// Does not block gameplay: hints appear on top of the game and close
+/// when the player performs the required action (or after a timer).
+/// On steps 0-4 it freezes the day/night timer (GameTime.IsFrozen) while the world keeps running.
+/// Step lines are configured in the inspector (StepLine list, in order 0-9).
 public class TutorialManager : MonoBehaviour
 {
     public static TutorialManager Instance { get; private set; }
@@ -15,17 +15,17 @@ public class TutorialManager : MonoBehaviour
     public class StepLine
     {
         [TextArea(2, 4)]
-        [Tooltip("Текст подсказки. Пустое поле — используется встроенная реплика по умолчанию.")]
+        [Tooltip("Hint text. If empty, the built-in default line is used.")]
         public string Text;
     }
 
-    [Header("Ссылки")]
+    [Header("References")]
     [SerializeField] private TutorialUI _tutorialUI;
 
-    [Header("Реплики шагов (по порядку)")]
-    [Tooltip("0 — приветствие, 1 — движение, 2 — копание, 3 — ресурсы, 4 — стройка, " +
-             "5 — время пошло, 6 — первая ночь, 7 — рассвет и шахты, 8 — аура-башни, 9 — финал. " +
-             "Если в списке меньше 10 записей или текст пуст — берётся встроенная реплика.")]
+    [Header("Step lines (in order)")]
+    [Tooltip("0 - greeting, 1 - movement, 2 - digging, 3 - resources, 4 - building, " +
+             "5 - time flows, 6 - first night, 7 - dawn and mines, 8 - aura towers, 9 - finale. " +
+             "If the list is shorter than 10 entries or a text is empty, the built-in default is used.")]
     [SerializeField] private List<StepLine> _stepTexts = new List<StepLine>
     {
         new StepLine { Text = "Смена началась, шахтёр. Пока светло — копай и строй.\nКогда стемнеет — держись." },
@@ -40,37 +40,37 @@ public class TutorialManager : MonoBehaviour
         new StepLine { Text = "Основы освоены — дальше сам.\nКаждая ночь сильнее. Удачной смены, шахтёр!" }
     };
 
-    [Header("Настройки")]
-    [Tooltip("Сколько секунд игрок должен непрерывно двигаться, чтобы пройти шаг про перемещение")]
+    [Header("Settings")]
+    [Tooltip("How many seconds the player must move continuously to complete the movement step")]
     [SerializeField] private float _moveHoldSeconds = 1.5f;
 
     private const string PrefsKey = "ShiftDig_TutorialDone";
 
-    /// Пройден ли туториал (по флагу в PlayerPrefs).
-    /// Используется кнопкой сброса и другими системами.
+    /// Whether the tutorial has been completed (flag in PlayerPrefs).
+    /// Used by the reset button and other systems.
     public static bool HasCompleted => PlayerPrefs.GetInt(PrefsKey, 0) == 1;
 
-    // Индекс первого шага, на котором время суток начинает идти.
-    // Всё, что ниже — обучающая зона с замороженным таймером.
+    // Index of the first step where the day/night timer starts running.
+    // Everything below is the training zone with a frozen timer.
     private const int FirstTimedStepIndex = 5;
 
-    // --- Счётчики действий игрока ---
+    // --- Player action counters ---
     private static int _dugCount;
     private static int _builtCount;
     private static int _mineBuiltCount;
     private static int _nightsStarted;
     private static int _nightsSurvived;
 
-    // --- Снимки счётчиков на момент показа текущего шага ---
-    // Шаг закрывается только действием, совершённым УЖЕ ПОСЛЕ его показа
+    // --- Counter snapshots taken when the current step is shown ---
+    // A step only closes on actions performed AFTER it was shown
     private int _startDug;
     private int _startBuilt;
     private int _startMine;
     private int _startNightsStarted;
     private int _startNightsSurvived;
 
-    // Встроенные реплики по умолчанию (порядок совпадает с _stepTexts).
-    // Используются, если в инспекторе список короче или поле текста пустое.
+    // Built-in default lines (order matches _stepTexts).
+    // Used when the inspector list is shorter or a text field is empty.
     private static readonly string[] _defaultTexts =
     {
         "Смена началась, шахтёр. Пока светло — копай и строй.\nКогда стемнеет — держись.",
@@ -85,11 +85,11 @@ public class TutorialManager : MonoBehaviour
         "Основы освоены — дальше сам.\nКаждая ночь сильнее. Удачной смены, шахтёр!"
     };
 
-    // Условия завершения шагов — логика, не текст: живёт в коде и идёт параллельно списку реплик
+    // Step completion conditions - logic, not text: lives in code, parallel to the line list
     private class TutorialStep
     {
-        public Func<bool> CompleteCondition; // null — шаг завершается только по таймеру
-        public float AutoCompleteSeconds;    // 0 — без запасного таймера
+        public Func<bool> CompleteCondition; // null - the step only completes on its timer
+        public float AutoCompleteSeconds;    // 0 - no fallback timer
     }
 
     private List<TutorialStep> _steps;
@@ -116,7 +116,7 @@ public class TutorialManager : MonoBehaviour
         if (_tutorialUI != null)
             _tutorialUI.SkipClicked += OnSkipClicked;
 
-        // Туториал уже пройден — молча отключаемся, ничего не показываем и время не морозим
+        // Tutorial already completed - silently disable, show nothing and do not freeze time
         if (PlayerPrefs.GetInt(PrefsKey, 0) == 1)
         {
             if (_tutorialUI != null) _tutorialUI.gameObject.SetActive(false);
@@ -124,7 +124,7 @@ public class TutorialManager : MonoBehaviour
             return;
         }
 
-        // Подписки на события мира
+        // World event subscriptions
         if (GameTime.Instance != null)
         {
             GameTime.Instance.OnNightStarted += HandleNightStarted;
@@ -153,23 +153,23 @@ public class TutorialManager : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    // ================== ПУБЛИЧНЫЕ ХУКИ ДЛЯ ДРУГИХ СИСТЕМ ==================
+    // ================== PUBLIC HOOKS FOR OTHER SYSTEMS ==================
 
-    /// Игрок выкопал блок породы (вызывается из GameManager.AddDugBlock).
+    /// The player dug a block (called from GameManager.AddDugBlock).
     public static void NotifyDug()
     {
         _dugCount++;
     }
 
-    /// Ночь закончилась, игрок дожил до рассвета.
+    /// Night ended, the player survived until dawn.
     public static void NotifyNightEnded()
     {
         _nightsSurvived++;
     }
 
-    /// Ран завершился (победа или поражение).
-    /// Флаг «пройдено» ставим, только если игрок дошёл хотя бы до разморозки времени —
-    /// тогда после смерти в обучающей зоне обучение начнётся заново, а после — нет.
+    /// The run ended (win or loss).
+    /// The "completed" flag is only set if the player reached the time-unfreeze point -
+    /// dying in the training zone restarts the tutorial, dying later does not.
     public static void NotifyRunEnded()
     {
         if (Instance == null) return;
@@ -179,14 +179,14 @@ public class TutorialManager : MonoBehaviour
             Instance.AbortSilently();
     }
 
-    /// Сброс туториала — из настроек или для отладки.
+    /// Reset the tutorial - from settings or for debugging.
     public static void ResetTutorial()
     {
         PlayerPrefs.DeleteKey(PrefsKey);
         PlayerPrefs.Save();
     }
 
-    // ================== ЛОГИКА ШАГОВ ==================
+    // ================== STEP LOGIC ==================
 
     private void HandleNightStarted()
     {
@@ -216,38 +216,38 @@ public class TutorialManager : MonoBehaviour
     {
         _steps = new List<TutorialStep>
         {
-            // 0 — ритм смены
+            // 0 - phase rhythm
             new TutorialStep { AutoCompleteSeconds = 3f },
-            // 1 — движение
+            // 1 - movement
             new TutorialStep { CompleteCondition = () => _moveTimer >= _moveHoldSeconds },
-            // 2 — копание
+            // 2 - digging
             new TutorialStep { CompleteCondition = () => _dugCount > _startDug },
-            // 3 — ресурсы
+            // 3 - resources
             new TutorialStep { AutoCompleteSeconds = 8f },
-            // 4 — стройка. Последний шаг с замороженным временем
+            // 4 - building. Last step with frozen time
             new TutorialStep
             {
                 CompleteCondition = () => _builtCount > _startBuilt,
                 AutoCompleteSeconds = 12f
             },
-            // 5 — время пошло. Шаг держится до начала ночи
+            // 5 - time flows. Step holds until night begins
             new TutorialStep { CompleteCondition = () => _nightsStarted > _startNightsStarted },
-            // 6 — первая ночь
+            // 6 - first night
             new TutorialStep { CompleteCondition = () => _nightsSurvived > _startNightsSurvived },
-            // 7 — рассвет и шахты
+            // 7 - dawn and mines
             new TutorialStep
             {
                 CompleteCondition = () => _mineBuiltCount > _startMine,
                 AutoCompleteSeconds = 12f
             },
-            // 8 — аура-башни, коротко
+            // 8 - aura towers, briefly
             new TutorialStep { AutoCompleteSeconds = 12f },
-            // 9 — финал
+            // 9 - finale
             new TutorialStep { AutoCompleteSeconds = 6f }
         };
     }
 
-    /// Реплика шага: из инспектора, а если её там нет — встроенная по умолчанию.
+    /// Step line: from the inspector, or the built-in default if missing.
     private string GetStepText(int index)
     {
         if (index < _defaultTexts.Length)
@@ -264,14 +264,14 @@ public class TutorialManager : MonoBehaviour
         _currentIndex = index;
         _autoTimer = 0f;
 
-        // Снимок: шаг закроется только действиями, совершёнными после его показа
+        // Snapshot: the step only closes on actions performed after it was shown
         _startDug = _dugCount;
         _startBuilt = _builtCount;
         _startMine = _mineBuiltCount;
         _startNightsStarted = _nightsStarted;
         _startNightsSurvived = _nightsSurvived;
 
-        // На первом «временном» шаге отпускаем часы
+        // On the first "timed" step, release the clock
         if (index >= FirstTimedStepIndex && GameTime.Instance != null)
             GameTime.Instance.IsFrozen = false;
 
@@ -284,8 +284,8 @@ public class TutorialManager : MonoBehaviour
         if (!_active || _finished || _tutorialUI == null || _steps == null || _currentIndex < 0)
             return;
 
-        // Накопление времени непрерывного движения для шага про перемещение.
-        // Мир на заморозке живёт, так что deltaTime тут честный.
+        // Accumulate continuous movement time for the movement step.
+        // The world lives during the freeze, so deltaTime is honest here.
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
         if (Mathf.Abs(horizontal) > 0.1f || Mathf.Abs(vertical) > 0.1f)
@@ -328,7 +328,7 @@ public class TutorialManager : MonoBehaviour
         _finished = true;
         _active = false;
 
-        if (GameTime.Instance != null) GameTime.Instance.IsFrozen = false; // страховка: не оставляем часы стоять
+        if (GameTime.Instance != null) GameTime.Instance.IsFrozen = false; // safety: never leave the clock frozen
         MarkDone();
     }
 
@@ -341,7 +341,7 @@ public class TutorialManager : MonoBehaviour
         enabled = false;
     }
 
-    /// Закрыть туториал без выставления флага «пройдено» (ранний конец рана).
+    /// Close the tutorial without setting the "completed" flag (early run end).
     private void AbortSilently()
     {
         _finished = true;

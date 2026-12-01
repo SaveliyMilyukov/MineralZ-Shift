@@ -2,26 +2,26 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// Кнопка «Сбросить туториал» для меню настроек/паузы.
-/// Стирает флаг «пройдено» — после перезапуска сцены туториал пойдёт заново.
-/// У игроков, которые ещё не проходили туториал, кнопка спрятана (она им не нужна).
+/// "Reset Tutorial" button for the settings/pause menu.
+/// Clears the "completed" flag - after a scene reload the tutorial runs again.
+/// Hidden for players who have not completed the tutorial yet (they don't need it).
 public class TutorialResetButton : MonoBehaviour
 {
-    [Header("Ссылки")]
+    [Header("References")]
     [SerializeField] private Button _button;
-    [Tooltip("Необязательно: текст кнопки, в него пишется подтверждение после сброса")]
+    [Tooltip("Optional: button label; shows the confirmation text after reset")]
     [SerializeField] private Text _label;
 
-    [Header("Настройки")]
-    [Tooltip("Спрятать кнопку, если туториал ещё не пройден")]
+    [Header("Settings")]
+    [Tooltip("Hide the button if the tutorial has not been completed yet")]
     [SerializeField] private bool hideIfNotCompleted = true;
-    [Tooltip("Сразу перезапустить сцену после сброса — игрок сразу увидит туториал")]
+    [Tooltip("Reload the scene right after reset - the player immediately sees the tutorial")]
     [SerializeField] private bool reloadSceneAfterReset = false;
 
     [TextArea(2, 3)]
-    [SerializeField] private string _defaultLabel = "Сбросить туториал";
+    [SerializeField] private string _defaultLabel = "Сбросить туториал";      // player-facing, localized later
     [TextArea(2, 3)]
-    [SerializeField] private string _resetDoneLabel = "Сброшено!\nПерезапусти игру,\nчтобы пройти заново";
+    [SerializeField] private string _resetDoneLabel = "Сброшено!\nПерезапусти игру,\nчтобы пройти заново"; // player-facing, localized later
 
     private bool _resetDone;
 
@@ -30,7 +30,7 @@ public class TutorialResetButton : MonoBehaviour
         if (_button != null)
             _button.onClick.AddListener(HandleClicked);
 
-        // Кнопка нужна только тем, кто туториал уже прошёл (или скипнул)
+        // Only players who already completed (or skipped) the tutorial need this button
         if (hideIfNotCompleted && !TutorialManager.HasCompleted)
         {
             gameObject.SetActive(false);
@@ -62,7 +62,7 @@ public class TutorialResetButton : MonoBehaviour
 
         if (reloadSceneAfterReset)
         {
-            // Перезагрузка активной сцены: работает и под паузой (timeScale = 0 не мешает загрузке)
+            // Reload the active scene: works during pause too (timeScale = 0 does not block loading)
             Scene activeScene = SceneManager.GetActiveScene();
             SceneManager.LoadScene(activeScene.buildIndex);
         }
