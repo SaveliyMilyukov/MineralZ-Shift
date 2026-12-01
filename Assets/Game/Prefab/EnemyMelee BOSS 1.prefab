@@ -135,7 +135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 3
-  maxHealth: 20
+  maxHealth: 30
   currentHealth: 0
   attackDamage: 3
   attackCooldown: 1

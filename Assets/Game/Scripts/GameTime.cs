@@ -6,7 +6,7 @@ public class GameTime : MonoBehaviour
     public static GameTime Instance { get; private set; }
 
     [Header("Durations (seconds)")]
-    [SerializeField] private float firstDayDuration = 60f; // НОВОЕ
+    [SerializeField] private float firstDayDuration = 90f; // первый день — обучающий, дольше обычного
     [SerializeField] private float dayDuration = 30f;
     [SerializeField] private float nightDuration = 45f;
 
@@ -17,6 +17,10 @@ public class GameTime : MonoBehaviour
 
     [Header("Debug")]
     [SerializeField] private bool logPhaseChanges = true;
+
+    [Header("Tutorial")]
+    [Tooltip("Заморозка таймера суток (используется туториалом). Мир продолжает жить, но фазы не сменяются.")]
+    public bool IsFrozen = false;
 
     public GamePhase CurrentPhase { get; private set; }
     public float PhaseDuration { get; private set; }
@@ -34,6 +38,9 @@ public class GameTime : MonoBehaviour
             return 1f - Mathf.Clamp01(TimeRemaining / PhaseDuration);
         }
     }
+
+    // Пропустить день можно только когда день реально идёт и не заморожен
+    public bool CanSkipDay => HasStarted && IsRunning && !IsFrozen && CurrentPhase == GamePhase.Day;
 
     public event Action<GamePhase> OnPhaseChanged;
     public event Action OnDayStarted;
@@ -54,7 +61,7 @@ public class GameTime : MonoBehaviour
         CurrentPhase = startPhase;
         DayNumber = startPhase == GamePhase.Day ? 1 : 0;
         NightNumber = startPhase == GamePhase.Night ? 1 : 0;
-        
+
         PhaseDuration = GetDurationForPhase(CurrentPhase, DayNumber);
         TimeRemaining = PhaseDuration;
         _startDelayTimer = startDelay;
@@ -64,6 +71,10 @@ public class GameTime : MonoBehaviour
 
     void Update()
     {
+        // Пока туториал держит заморозку — таймер суток стоит на месте.
+        // Мир (движение, копание, стройка) при этом живёт.
+        if (IsFrozen) return;
+
         if (!HasStarted)
         {
             _startDelayTimer -= Time.deltaTime;
@@ -95,6 +106,19 @@ public class GameTime : MonoBehaviour
     public void Pause() => IsRunning = false;
     public void Resume() { if (HasStarted) IsRunning = true; }
 
+    /// Немедленно завершает текущий день и включает ночь.
+    /// Возвращает true, если переход произошёл.
+    public bool SkipDay()
+    {
+        if (!CanSkipDay) return false;
+
+        if (logPhaseChanges)
+            Debug.Log($"[GameTime] Day skipped by player. Remaining was {TimeRemaining:F1}s.");
+
+        AdvancePhase();
+        return true;
+    }
+
     private void AdvancePhase()
     {
         FirePhaseEndEvent(CurrentPhase);
@@ -123,7 +147,7 @@ public class GameTime : MonoBehaviour
 
     private float GetDurationForPhase(GamePhase phase, int dayNum)
     {
-        if (phase == GamePhase.Day) 
+        if (phase == GamePhase.Day)
         {
             // Если это первый день, выдаем ему кастомную длину
             if (dayNum == 1) return firstDayDuration;

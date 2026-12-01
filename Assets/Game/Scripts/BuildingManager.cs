@@ -1,8 +1,12 @@
+using System;
 using UnityEngine;
 
 public class BuildingManager : MonoBehaviour
 {
     public static BuildingManager Instance { get; private set; }
+
+    // Срабатывает после успешной регистрации здания (в том числе для туториала)
+    public event Action<Building, Vector2Int> OnBuildingRegistered;
 
     private Building[,] _buildings;
 
@@ -44,6 +48,7 @@ public class BuildingManager : MonoBehaviour
         if (!InBounds(pos) || _buildings == null) return;
         _buildings[pos.x, pos.y] = b;
         b.GridPosition = pos;
+        OnBuildingRegistered?.Invoke(b, pos);
     }
 
     public void Unregister(Building b, Vector2Int pos)

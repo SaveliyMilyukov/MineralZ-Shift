@@ -17,10 +17,10 @@ public class GameManager : MonoBehaviour
 
     public GameState State { get; private set; }
     public int NightsSurvived { get; private set; }
-    public int EnemiesKilled { get; private set; } 
+    public int EnemiesKilled { get; private set; }
     public int BlocksDug { get; private set; } // Статистика блоков
 
-    public int NightsToSurvive => nightsToSurvive; 
+    public int NightsToSurvive => nightsToSurvive;
 
     public event Action<GameState> OnStateChanged;
     public event Action OnGameWon;
@@ -71,6 +71,7 @@ public class GameManager : MonoBehaviour
     public void AddDugBlock()
     {
         BlocksDug++;
+        TutorialManager.NotifyDug();
     }
 
     private void HandleNightStarted()
@@ -79,7 +80,7 @@ public class GameManager : MonoBehaviour
         if (enemyGenerator != null)
         {
             enemyGenerator.SpawnWave(GameTime.Instance.NightNumber);
-            
+
             foreach (var e in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
                 e.OnDeath += OnEnemyDied;
         }
@@ -88,7 +89,7 @@ public class GameManager : MonoBehaviour
     private void OnEnemyDied(Enemy enemy)
     {
         enemy.OnDeath -= OnEnemyDied;
-        EnemiesKilled++; 
+        EnemiesKilled++;
     }
 
     private void HandleNightEnded()
@@ -100,12 +101,14 @@ public class GameManager : MonoBehaviour
             e.OnDeath -= OnEnemyDied;
 
         if (clearEnemiesAtDawn && enemyGenerator != null) enemyGenerator.ClearAll();
+        TutorialManager.NotifyNightEnded();
         if (NightsSurvived >= nightsToSurvive) Win();
     }
 
     private void Win()
     {
         SetState(GameState.Won);
+        TutorialManager.NotifyRunEnded();
         if (GameTime.Instance != null) GameTime.Instance.Pause();
         if (_playerController != null) _playerController.enabled = false;
         OnGameWon?.Invoke();
@@ -114,6 +117,7 @@ public class GameManager : MonoBehaviour
     private void Lose()
     {
         SetState(GameState.Lost);
+        TutorialManager.NotifyRunEnded();
         if (GameTime.Instance != null) GameTime.Instance.Pause();
         if (_playerController != null) _playerController.enabled = false;
         OnGameLost?.Invoke();
