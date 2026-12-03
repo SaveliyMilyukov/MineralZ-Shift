@@ -15,6 +15,8 @@ public class TutorialUI : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float _fadeDuration = 0.35f;
     [SerializeField] private float _charDelay = 0.02f;
+    [Tooltip("Key that instantly reveals the full text. Intentionally not LMB / not WASD, because those are used for movement and building.")]
+    [SerializeField] private KeyCode _skipTypeKey = KeyCode.Space;
 
     public event Action SkipClicked;
 
@@ -90,8 +92,9 @@ public class TutorialUI : MonoBehaviour
         _stepText.text = "";
         for (int i = 0; i <= text.Length; i++)
         {
-            // Click or any key instantly reveals the full text - no need to torment the player
-            if (Input.GetMouseButtonDown(0) || Input.anyKeyDown)
+            // Only Space skips the typewriter. WASD/E/LMB are gameplay input -
+            // letting them skip made the text unusable during the movement step.
+            if (i > 0 && Input.GetKeyDown(_skipTypeKey))
                 break;
 
             _stepText.text = text.Substring(0, i);

@@ -28,6 +28,18 @@ public class ResourcesUI : MonoBehaviour
             PlayerResources.Instance.OnResourceChanged -= OnResourceChanged;
     }
 
+    private void OnEnable()
+    {
+        LocalisationManager.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalisationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged() => UpdateUI();
+
     private void OnResourceChanged(OreType type, int current, int max) => UpdateUI();
 
     private void UpdateUI()
@@ -52,6 +64,6 @@ public class ResourcesUI : MonoBehaviour
         if (cur <= 0 && max <= 0) return;
 
         string hex = ColorUtility.ToHtmlStringRGB(color);
-        sb.AppendLine($"<color=#{hex}>{type}: {cur}/{max}</color>");
+        sb.AppendLine($"<color=#{hex}>{Loc.Ore(type)}: {cur}/{max}</color>");
     }
 }

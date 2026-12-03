@@ -58,7 +58,11 @@ public class TooltipSystem : MonoBehaviour
     {
         if (Instance == null) return;
         
-        Instance.tooltipText.text = Instance.ParseTags(text);
+        // If a translation key matching the raw text exists - use it, otherwise keep the text as is.
+        // Color tags like <lap>/<amt> are part of the string and pass through untouched.
+        string localized = Loc.T(text, text);
+
+        Instance.tooltipText.text = Instance.ParseTags(localized);
         Instance.tooltipPanel.SetActive(true);
     }
 

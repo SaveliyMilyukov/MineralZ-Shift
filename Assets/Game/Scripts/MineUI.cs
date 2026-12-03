@@ -19,7 +19,7 @@ public class MineUI : MonoBehaviour
     public bool IsOpen => panel != null && panel.activeSelf;
 
     private Mine _currentMine;
-    private OreType _previewOre = OreType.None; // НОВОЕ
+    private OreType _previewOre = OreType.None;
 
     void Awake()
     {
@@ -31,10 +31,26 @@ public class MineUI : MonoBehaviour
         if (closeButton != null) closeButton.onClick.AddListener(ClosePanel);
     }
 
+    private void OnEnable()
+    {
+        LocalisationManager.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalisationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged()
+    {
+        // Re-render the open panel in the new language
+        if (IsOpen && _currentMine != null) UpdateUI();
+    }
+
     public void OpenPanel(Mine mine)
     {
         _currentMine = mine;
-        _previewOre = mine.AssignedOre; // Сбрасываем предпросмотр
+        _previewOre = mine.AssignedOre;
         if (panel != null) panel.SetActive(true);
         UpdateUI();
     }
@@ -50,7 +66,7 @@ public class MineUI : MonoBehaviour
     {
         if (_currentMine == null) return;
 
-        if (levelText != null) levelText.text = $"Mine Level: {_currentMine.CurrentLevel}";
+        if (levelText != null) levelText.text = Loc.TF("mine_level", _currentMine.CurrentLevel);
 
         MineLevelData nextLevel = _currentMine.GetNextLevelData();
 
@@ -59,7 +75,7 @@ public class MineUI : MonoBehaviour
             if (infoText != null) 
             {
                 var maxLevel = _currentMine.Levels[_currentMine.CurrentLevel - 1];
-                infoText.text = $"Produces: {_currentMine.AssignedOre} ({maxLevel.ProductionAmount} per night)\n(Maximum)";
+                infoText.text = Loc.TF("mine_produces_max", GetOreName(_currentMine.AssignedOre), maxLevel.ProductionAmount);
             }
             if (costText != null) costText.text = "";
             if (upgradeButton != null) upgradeButton.gameObject.SetActive(false);
@@ -69,18 +85,23 @@ public class MineUI : MonoBehaviour
 
         if (_currentMine.CurrentLevel == 0)
         {
-            if (infoText != null) infoText.text = _previewOre == OreType.None ? "Select resource to mine:" : $"Selected: {_previewOre}";
+            if (infoText != null)
+            {
+                infoText.text = _previewOre == OreType.None
+                    ? Loc.T("mine_select", "Select resource to mine:")
+                    : Loc.TF("mine_selected", GetOreName(_previewOre));
+            }
             
             if (costText != null)
             {
                 if (_previewOre == OreType.Calcite)
                 {
                     int total = nextLevel.RequiredOreAmount + nextLevel.RequiredCalciteAmount;
-                    costText.text = $"Level 1 Cost: {total} Calcite";
+                    costText.text = Loc.TF("mine_cost_l1_calcite", total);
                 }
                 else
                 {
-                    costText.text = $"Level 1 Cost: {nextLevel.RequiredOreAmount} Resource and {nextLevel.RequiredCalciteAmount} Calcite";
+                    costText.text = Loc.TF("mine_cost_l1", nextLevel.RequiredOreAmount, nextLevel.RequiredCalciteAmount);
                 }
             }
             
@@ -92,24 +113,32 @@ public class MineUI : MonoBehaviour
         else
         {
             var prevLevel = _currentMine.Levels[_currentMine.CurrentLevel - 1];
-            if (infoText != null) infoText.text = $"Produces: {_currentMine.AssignedOre} ({prevLevel.ProductionAmount} per night)";
+            if (infoText != null) infoText.text = Loc.TF("mine_produces", GetOreName(_currentMine.AssignedOre), prevLevel.ProductionAmount);
             
             if (costText != null)
             {
                 if (_currentMine.AssignedOre == OreType.Calcite)
                 {
                     int total = nextLevel.RequiredOreAmount + nextLevel.RequiredCalciteAmount;
-                    costText.text = $"Cost: {total} Calcite";
+                    costText.text = Loc.TF("mine_cost_calcite", total);
                 }
                 else
                 {
-                    costText.text = $"Cost: {nextLevel.RequiredOreAmount} {_currentMine.AssignedOre} and {nextLevel.RequiredCalciteAmount} Calcite";
+                    costText.text = Loc.TF("mine_cost", nextLevel.RequiredOreAmount, GetOreName(_currentMine.AssignedOre), nextLevel.RequiredCalciteAmount);
                 }
             }
             
             if (upgradeButton != null) upgradeButton.gameObject.SetActive(true);
             foreach (var btn in oreChoiceButtons) if (btn != null) btn.gameObject.SetActive(false);
         }
+    }
+
+    /// Ore display name: localized via the "ore_<name>" key, English enum name as fallback.
+    private static string GetOreName(OreType ore)
+    {
+        if (ore == OreType.None) return Loc.T("ore_none", "None");
+        string key = "ore_" + ore.ToString().ToLower();
+        return Loc.T(key, ore.ToString());
     }
 
     // МЕТОДЫ ДЛЯ КНОПОК
@@ -124,7 +153,7 @@ public class MineUI : MonoBehaviour
     {
         if (_currentMine == null || _currentMine.CurrentLevel > 0) return;
         
-        _previewOre = chosenOre; // Сохраняем выбор
+        _previewOre = chosenOre;
         UpdateUI();
 
         // Пытаемся улучшить (если хватает ресурсов)

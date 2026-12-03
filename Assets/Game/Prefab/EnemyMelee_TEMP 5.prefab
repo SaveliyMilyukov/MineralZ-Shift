@@ -73,8 +73,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: -565882768, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
-  m_Color: {r: 0, g: 0.6, b: 0, a: 1}
+  m_Sprite: {fileID: -664637531, guid: 91a0567569264fe448130037ba0bd1f5, type: 3}
+  m_Color: {r: 0, g: 0.84400004, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -147,6 +147,7 @@ MonoBehaviour:
   visualRenderer: {fileID: 7024075452882205605}
   spriteFacesRight: 1
   animator: {fileID: 0}
+  _preferDigOverAttack: 1
 --- !u!50 &3984209054035562397
 Rigidbody2D:
   serializedVersion: 4

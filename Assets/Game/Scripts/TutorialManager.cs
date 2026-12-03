@@ -6,7 +6,8 @@ using UnityEngine;
 /// Does not block gameplay: hints appear on top of the game and close
 /// when the player performs the required action (or after a timer).
 /// On steps 0-4 it freezes the day/night timer (GameTime.IsFrozen) while the world keeps running.
-/// Step lines are configured in the inspector (StepLine list, in order 0-9).
+/// Step texts come from the localisation keys tutorial_step_0..tutorial_step_9.
+/// A non-empty Text field in the inspector overrides the translation (useful for quick testing).
 public class TutorialManager : MonoBehaviour
 {
     public static TutorialManager Instance { get; private set; }
@@ -15,30 +16,18 @@ public class TutorialManager : MonoBehaviour
     public class StepLine
     {
         [TextArea(2, 4)]
-        [Tooltip("Hint text. If empty, the built-in default line is used.")]
+        [Tooltip("Hint text override. If empty, the localized line (tutorial_step_N) is used.")]
         public string Text;
     }
 
     [Header("References")]
     [SerializeField] private TutorialUI _tutorialUI;
 
-    [Header("Step lines (in order)")]
+    [Header("Step line overrides (in order)")]
     [Tooltip("0 - greeting, 1 - movement, 2 - digging, 3 - resources, 4 - building, " +
              "5 - time flows, 6 - first night, 7 - dawn and mines, 8 - aura towers, 9 - finale. " +
-             "If the list is shorter than 10 entries or a text is empty, the built-in default is used.")]
-    [SerializeField] private List<StepLine> _stepTexts = new List<StepLine>
-    {
-        new StepLine { Text = "Смена началась, шахтёр. Пока светло — копай и строй.\nКогда стемнеет — держись." },
-        new StepLine { Text = "Двигайся — WASD или стрелки." },
-        new StepLine { Text = "Зажми левую кнопку мыши у породы — копай.\nРуды — твоё богатство." },
-        new StepLine { Text = "Добыча копится вот здесь, на панели ресурсов." },
-        new StepLine { Text = "Открой панель строительства и поставь стену.\nСнос вернёт половину ресурсов — не бойся ошибаться." },
-        new StepLine { Text = "Время пошло. Успей достроить оборону —\nскоро стемнеет. (Клавиша N или кнопка внизу — пропустить день.)" },
-        new StepLine { Text = "Ночь! Враги уже близко. Пушки стреляют сами —\nтвоя задача не дать им пройти к шахтам." },
-        new StepLine { Text = "Рассвет! Шахты приносят доход раз в сутки.\nПоставь шахту и выбери ресурс." },
-        new StepLine { Text = "Есть и особые башни — ауры: щитовая латает щиты соседей,\nбоевая усиливает пушки, замедляющая тормозит врагов.\nНаведи курсор на иконку — расскажет подробнее." },
-        new StepLine { Text = "Основы освоены — дальше сам.\nКаждая ночь сильнее. Удачной смены, шахтёр!" }
-    };
+             "Leave Text empty to use localized lines; a filled field overrides the translation.")]
+    [SerializeField] private List<StepLine> _stepTexts = new List<StepLine>();
 
     [Header("Settings")]
     [Tooltip("How many seconds the player must move continuously to complete the movement step")]
@@ -69,20 +58,20 @@ public class TutorialManager : MonoBehaviour
     private int _startNightsStarted;
     private int _startNightsSurvived;
 
-    // Built-in default lines (order matches _stepTexts).
-    // Used when the inspector list is shorter or a text field is empty.
+    // Built-in English fallbacks (used when the translation key is missing).
+    // Order matches the step list 0-9.
     private static readonly string[] _defaultTexts =
     {
-        "Смена началась, шахтёр. Пока светло — копай и строй.\nКогда стемнеет — держись.",
-        "Двигайся — WASD или стрелки.",
-        "Зажми левую кнопку мыши у породы — копай.\nРуды — твоё богатство.",
-        "Добыча копится вот здесь, на панели ресурсов.",
-        "Открой панель строительства и поставь стену.\nСнос вернёт половину ресурсов — не бойся ошибаться.",
-        "Время пошло. Успей достроить оборону —\nскоро стемнеет. (Клавиша N или кнопка внизу — пропустить день.)",
-        "Ночь! Враги уже близко. Пушки стреляют сами —\nтвоя задача не дать им пройти к шахтам.",
-        "Рассвет! Шахты приносят доход раз в сутки.\nПоставь шахту и выбери ресурс.",
-        "Есть и особые башни — ауры: щитовая латает щиты соседей,\nбоевая усиливает пушки, замедляющая тормозит врагов.\nНаведи курсор на иконку — расскажет подробнее.",
-        "Основы освоены — дальше сам.\nКаждая ночь сильнее. Удачной смены, шахтёр!"
+        "Your shift has started, miner. While it is light - dig and build.\nWhen it gets dark - hold the line.",
+        "Move - WASD or arrow keys.",
+        "Hold the left mouse button near rock - dig.\nOre is your wealth.",
+        "Your yield piles up here, on the resource panel.",
+        "Open the build panel and place a wall.\nDemolish refunds half the resources - don't be afraid to make mistakes.",
+        "Time is flowing. Finish your defenses before dark.\n(Press N or the button below to skip the day.)",
+        "Night! Enemies are close. Cannons fire on their own -\nyour job is not to let them reach the mines.",
+        "Dawn! Mines generate income once per day.\nPlace a mine and pick a resource.",
+        "There are special towers too - auras: the shield aura patches nearby shields,\nthe damage aura powers cannons, the slow aura hinders enemies.\nHover the cursor over the icon to learn more.",
+        "Basics learned - the rest is up to you.\nEvery night is stronger. Good luck on your shift, miner!"
     };
 
     // Step completion conditions - logic, not text: lives in code, parallel to the line list
@@ -134,6 +123,8 @@ public class TutorialManager : MonoBehaviour
         if (BuildingManager.Instance != null)
             BuildingManager.Instance.OnBuildingRegistered += HandleBuildingRegistered;
 
+        LocalisationManager.OnLanguageChanged += HandleLanguageChanged;
+
         StartTutorial();
     }
 
@@ -149,6 +140,8 @@ public class TutorialManager : MonoBehaviour
 
         if (BuildingManager.Instance != null)
             BuildingManager.Instance.OnBuildingRegistered -= HandleBuildingRegistered;
+
+        LocalisationManager.OnLanguageChanged -= HandleLanguageChanged;
 
         if (Instance == this) Instance = null;
     }
@@ -187,6 +180,13 @@ public class TutorialManager : MonoBehaviour
     }
 
     // ================== STEP LOGIC ==================
+
+    private void HandleLanguageChanged()
+    {
+        // Re-render the current step in the new language
+        if (!_active || _finished || _tutorialUI == null || _currentIndex < 0) return;
+        _tutorialUI.Show(GetStepText(_currentIndex));
+    }
 
     private void HandleNightStarted()
     {
@@ -247,17 +247,26 @@ public class TutorialManager : MonoBehaviour
         };
     }
 
-    /// Step line: from the inspector, or the built-in default if missing.
-    private string GetStepText(int index)
+    /// Step line: localized via the tutorial_step_N key (English fallback if missing),
+/// or the inspector override if the Text field is not empty.
+/// If the override contains a translation key (e.g. "tutorial_step_3"), it is
+/// translated too - so pasting a key into the inspector works as expected.
+private string GetStepText(int index)
+{
+    if (index < _stepTexts.Count && !string.IsNullOrWhiteSpace(_stepTexts[index].Text))
     {
-        if (index < _defaultTexts.Length)
-        {
-            if (index < _stepTexts.Count && !string.IsNullOrWhiteSpace(_stepTexts[index].Text))
-                return _stepTexts[index].Text;
-            return _defaultTexts[index];
-        }
-        return string.Empty;
+        string t = _stepTexts[index].Text.Trim();
+        // A key pasted into the override field: translate it instead of showing raw
+        if (t.StartsWith("tutorial_step_") || Loc.HasKey(t))
+            return Loc.T(t, t);
+        // Otherwise it's a literal text override (quick testing)
+        return t;
     }
+
+    string fallback = index < _defaultTexts.Length ? _defaultTexts[index] : string.Empty;
+    return Loc.T("tutorial_step_" + index, fallback);
+}
+
 
     private void ShowStep(int index)
     {
@@ -303,18 +312,17 @@ public class TutorialManager : MonoBehaviour
             complete = true;
 
         if (complete)
-            AdvanceStep();
+            Advance();
     }
 
-    private void AdvanceStep()
+    private void Advance()
     {
-        int next = _currentIndex + 1;
-        if (next >= _steps.Count)
+        if (_currentIndex >= _steps.Count - 1)
         {
             FinishTutorial();
             return;
         }
-        ShowStep(next);
+        ShowStep(_currentIndex + 1);
     }
 
     private void OnSkipClicked()
@@ -324,24 +332,23 @@ public class TutorialManager : MonoBehaviour
 
     private void FinishTutorial()
     {
-        if (_finished) return;
         _finished = true;
         _active = false;
-
-        if (GameTime.Instance != null) GameTime.Instance.IsFrozen = false; // safety: never leave the clock frozen
         MarkDone();
+
+        if (GameTime.Instance != null) GameTime.Instance.IsFrozen = false;
+        if (_tutorialUI != null) _tutorialUI.Hide();
+        enabled = false;
     }
 
     private void MarkDone()
     {
         PlayerPrefs.SetInt(PrefsKey, 1);
         PlayerPrefs.Save();
-
-        if (_tutorialUI != null) _tutorialUI.Hide();
-        enabled = false;
     }
 
-    /// Close the tutorial without setting the "completed" flag (early run end).
+    /// Quiet stop: used when the run ends early in the training zone.
+    /// Nothing is saved, the tutorial restarts with the next run.
     private void AbortSilently()
     {
         _finished = true;

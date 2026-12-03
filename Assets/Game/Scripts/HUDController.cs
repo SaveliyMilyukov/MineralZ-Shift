@@ -23,6 +23,8 @@ public class HUDController : MonoBehaviour
     [SerializeField] private Text nightsLabel;
 
     private int _cachedHp = -1;
+    private GamePhase _lastPhase = GamePhase.Day;
+    private bool _phaseInitialized = false;
 
     void Start()
     {
@@ -44,6 +46,8 @@ public class HUDController : MonoBehaviour
         if (GameManager.Instance != null)
             GameManager.Instance.OnStateChanged += HandleGameStateChanged;
 
+        LocalisationManager.OnLanguageChanged += HandleLanguageChanged;
+
         UpdateHPUI(true);
         UpdateNightsLabel();
     }
@@ -54,6 +58,7 @@ public class HUDController : MonoBehaviour
             GameTime.Instance.OnPhaseChanged -= HandlePhaseChanged;
         if (GameManager.Instance != null)
             GameManager.Instance.OnStateChanged -= HandleGameStateChanged;
+        LocalisationManager.OnLanguageChanged -= HandleLanguageChanged;
     }
 
     void Update()
@@ -61,6 +66,14 @@ public class HUDController : MonoBehaviour
         UpdateTimer();
         UpdateHPUI(false);
         UpdateNightsLabel();
+    }
+
+    private void HandleLanguageChanged()
+    {
+        // Phase label updates only on the phase event - redraw it for the new language
+        if (_phaseInitialized)
+            RefreshPhaseLabel();
+        // nightsLabel is refreshed every frame in Update() - nothing to do here
     }
 
     private void UpdateTimer()
@@ -103,18 +116,24 @@ public class HUDController : MonoBehaviour
         if (nightsLabel == null) return;
         if (GameManager.Instance == null) return;
 
-        nightsLabel.text = $"Nights: {GameManager.Instance.NightsSurvived}/{GameManager.Instance.NightsToSurvive}";
+        nightsLabel.text = Loc.TF("hud_nights", GameManager.Instance.NightsSurvived, GameManager.Instance.NightsToSurvive);
+    }
+
+    private void RefreshPhaseLabel()
+    {
+        if (phaseLabel == null || GameTime.Instance == null) return;
+
+        if (_lastPhase == GamePhase.Day)
+            phaseLabel.text = Loc.TF("hud_day", GameTime.Instance.DayNumber);
+        else
+            phaseLabel.text = Loc.TF("hud_night", GameTime.Instance.NightNumber);
     }
 
     private void HandlePhaseChanged(GamePhase phase)
     {
-        if (phaseLabel != null && GameTime.Instance != null)
-        {
-            if (phase == GamePhase.Day)
-                phaseLabel.text = $"DAY {GameTime.Instance.DayNumber}";
-            else
-                phaseLabel.text = $"NIGHT {GameTime.Instance.NightNumber}";
-        }
+        _lastPhase = phase;
+        _phaseInitialized = true;
+        RefreshPhaseLabel();
 
         if (phaseBackground != null)
         {
@@ -124,6 +143,6 @@ public class HUDController : MonoBehaviour
 
     private void HandleGameStateChanged(GameState state)
     {
-        // Задел для будущего: можно менять цвет таймера или скрывать элементы
+        // Reserved for the future: timer color changes, hiding elements, etc.
     }
 }

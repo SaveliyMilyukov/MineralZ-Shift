@@ -9,6 +9,10 @@ public class AuraSlowTower : Building, IHasRadius
     [SerializeField] private float slowDuration = 0.5f;
     [SerializeField] private float energyCostPerSecond = 2f;
 
+    [Header("Visuals")]
+    [Tooltip("Particle effect played while at least one enemy is slowed (looping recommended).")]
+    [SerializeField] private ParticleSystem sparkleEffect;
+
     public float Radius => EffectiveRange;
 
     /// Aura range: base + upgrades
@@ -29,10 +33,18 @@ public class AuraSlowTower : Building, IHasRadius
     protected override void Update()
     {
         base.Update();
-        if (!IsAlive) return;
+        if (!IsAlive)
+        {
+            StopSparkle();
+            return;
+        }
 
         // "Null Fields" mutator: auras are disabled for this night
-        if (MutatorSystem.Mods.AurasDisabled) return;
+        if (MutatorSystem.Mods.AurasDisabled)
+        {
+            StopSparkle();
+            return;
+        }
 
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         bool didSlow = false;
@@ -50,6 +62,18 @@ public class AuraSlowTower : Building, IHasRadius
         // Only spend energy when something is actually slowed
         if (didSlow)
             TrySpendEnergy(energyCostPerSecond * Time.deltaTime);
+
+        // Sparkle while enemies are inside the aura, like the Healer beam
+        if (sparkleEffect != null)
+        {
+            if (didSlow) { if (!sparkleEffect.isPlaying) sparkleEffect.Play(); }
+            else if (sparkleEffect.isPlaying) sparkleEffect.Stop();
+        }
+    }
+
+    private void StopSparkle()
+    {
+        if (sparkleEffect != null && sparkleEffect.isPlaying) sparkleEffect.Stop();
     }
 
     void OnDrawGizmosSelected()

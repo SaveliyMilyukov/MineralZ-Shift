@@ -26,7 +26,7 @@ public class UpgradePanelUI : MonoBehaviour
     [SerializeField] private Button _upgradeButton;
     [SerializeField] private Button _closeButton;
 
-    [Header("Labels (player-facing, localized later)")]
+    [Header("Labels (fallback if the translation key is missing)")]
     [SerializeField] private string _titleString = "Upgrade";
     [SerializeField] private string _upgradeButtonString = "Upgrade";
     [SerializeField] private string _maxLevelString = "Max";
@@ -66,6 +66,22 @@ public class UpgradePanelUI : MonoBehaviour
         if (_closeButton != null) _closeButton.onClick.RemoveListener(Hide);
     }
 
+    private void OnEnable()
+    {
+        LocalisationManager.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalisationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged()
+    {
+        // Refresh() runs every frame while the panel is open,
+        // so the button label and texts pick up the new language automatically
+    }
+
     /// Called by UpgradeInteractor with the upgrade component of the clicked building
     public void Show(BuildingUpgrade upgrade)
     {
@@ -98,7 +114,7 @@ public class UpgradePanelUI : MonoBehaviour
     private void Refresh()
     {
         if (_titleText != null)
-            _titleText.text = _titleString;
+            _titleText.text = Loc.T("ui_upgrade_title", _titleString);
 
         int levelCount = _current.LevelCount;
         int currentIndex = _current.CurrentLevelIndex;
@@ -106,19 +122,19 @@ public class UpgradePanelUI : MonoBehaviour
         if (currentIndex >= levelCount)
         {
             // Max level: cost and bonuses show the "max" label, the button is disabled
-            if (_levelText != null) _levelText.text = $"{_maxLevelString} ({currentIndex}/{levelCount})";
-            if (_costText != null) _costText.text = _maxLevelString;
+            if (_levelText != null) _levelText.text = $"{Loc.T("ui_max", _maxLevelString)} ({currentIndex}/{levelCount})";
+            if (_costText != null) _costText.text = Loc.T("ui_max", _maxLevelString);
             if (_bonusText != null) _bonusText.text = string.Empty;
             if (_upgradeButton != null)
             {
                 _upgradeButton.interactable = false;
                 var btnLabel = _upgradeButton.GetComponentInChildren<Text>();
-                if (btnLabel != null) btnLabel.text = _maxLevelString;
+                if (btnLabel != null) btnLabel.text = Loc.T("ui_max", _maxLevelString);
             }
             return;
         }
 
-        if (_levelText != null) _levelText.text = $"Level {currentIndex} / {levelCount}";
+        if (_levelText != null) _levelText.text = Loc.TF("ui_level", currentIndex, levelCount);
 
         BuildingUpgradeLevel next = _current.GetNextLevel();
         if (next == null) return;
@@ -133,7 +149,7 @@ public class UpgradePanelUI : MonoBehaviour
         {
             _upgradeButton.interactable = PlayerResources.Instance != null && PlayerResources.Instance.CanAfford(scaledCosts);
             var btnLabel = _upgradeButton.GetComponentInChildren<Text>();
-            if (btnLabel != null) btnLabel.text = _upgradeButtonString;
+            if (btnLabel != null) btnLabel.text = Loc.T("ui_upgrade_btn", _upgradeButtonString);
         }
     }
 
@@ -146,9 +162,9 @@ public class UpgradePanelUI : MonoBehaviour
 
     private string BuildCostText(List<ResourceCost> costs)
     {
-        if (costs == null || costs.Count == 0) return _freeString;
+        if (costs == null || costs.Count == 0) return Loc.T("ui_free", _freeString);
 
-        StringBuilder sb = new StringBuilder(_costPrefix);
+        StringBuilder sb = new StringBuilder(Loc.T("ui_cost_prefix", _costPrefix));
         bool first = true;
         foreach (var c in costs)
         {
@@ -165,7 +181,7 @@ public class UpgradePanelUI : MonoBehaviour
     /// TooltipSystem in the scene the name stays plain text - no raw tags ever.
     private string ColoredResource(OreType type)
     {
-        string name = type.ToString();
+        string name = Loc.Ore(type);
 
         string tag = null;
         if (_resourceTags != null)
@@ -188,12 +204,12 @@ public class UpgradePanelUI : MonoBehaviour
     {
         List<string> parts = new List<string>();
 
-        if (level.DamageBonus != 0) parts.Add($"+damage: {level.DamageBonus}");
-        if (level.HpBonus != 0) parts.Add($"+HP: {level.HpBonus}");
-        if (level.ShieldBonus != 0) parts.Add($"+shield: {level.ShieldBonus}");
-        if (level.EnergyBonus != 0) parts.Add($"+energy: {level.EnergyBonus}");
-        if (!Mathf.Approximately(level.FireRateMult, 1f)) parts.Add($"attack speed: x{level.FireRateMult:0.00}");
-        if (level.RangeBonus != 0) parts.Add($"+range: {level.RangeBonus:0.0}");
+        if (level.DamageBonus != 0) parts.Add(Loc.TF("upgrade_bonus_damage", level.DamageBonus));
+        if (level.HpBonus != 0) parts.Add(Loc.TF("upgrade_bonus_hp", level.HpBonus));
+        if (level.ShieldBonus != 0) parts.Add(Loc.TF("upgrade_bonus_shield", level.ShieldBonus));
+        if (level.EnergyBonus != 0) parts.Add(Loc.TF("upgrade_bonus_energy", level.EnergyBonus));
+        if (!Mathf.Approximately(level.FireRateMult, 1f)) parts.Add(Loc.TF("upgrade_bonus_fire_rate", level.FireRateMult.ToString("0.00")));
+        if (level.RangeBonus != 0) parts.Add(Loc.TF("upgrade_bonus_range", level.RangeBonus.ToString("0.0")));
 
         return parts.Count > 0 ? string.Join("\n", parts) : "-";
     }

@@ -9,6 +9,9 @@ public class PlayerBuilder : MonoBehaviour
     public class BuildingEntry
     {
         public string Name;
+        [Tooltip("Localization key for the building name. If empty, the key is built " +
+                 "automatically from Name: \"Shield Aura Tower\" -> \"building_shield_aura_tower\".")]
+        public string NameKey;
         public GameObject Prefab;
         public Sprite Icon;
         public List<ResourceCost> Costs = new List<ResourceCost>();
@@ -76,6 +79,25 @@ public class PlayerBuilder : MonoBehaviour
             UpdateGhostPosition();
             if (Input.GetMouseButtonDown(0)) TryPlaceBuilding();
         }
+    }
+
+    /// Localized display name of a building. NameKey wins; otherwise the key is
+    /// derived from Name ("Wall" -> building_wall). Final fallback is raw Name.
+    public string GetDisplayName(BuildingEntry entry)
+    {
+        if (entry == null) return string.Empty;
+        if (!string.IsNullOrEmpty(entry.NameKey))
+            return Loc.T(entry.NameKey, entry.Name);
+        string autoKey = "building_" + entry.Name.Trim().ToLower().Replace(' ', '_');
+        return Loc.T(autoKey, entry.Name);
+    }
+
+    /// Same logic for the optional description key (building_<name>_desc).
+    public string GetDescriptionKey(BuildingEntry entry)
+    {
+        if (entry == null) return string.Empty;
+        return (!string.IsNullOrEmpty(entry.NameKey) ? entry.NameKey
+               : "building_" + entry.Name.Trim().ToLower().Replace(' ', '_')) + "_desc";
     }
 
     public void ClearSelection()

@@ -18,11 +18,6 @@ public class TutorialResetButton : MonoBehaviour
     [Tooltip("Reload the scene right after reset - the player immediately sees the tutorial")]
     [SerializeField] private bool reloadSceneAfterReset = false;
 
-    [TextArea(2, 3)]
-    [SerializeField] private string _defaultLabel = "Сбросить туториал";      // player-facing, localized later
-    [TextArea(2, 3)]
-    [SerializeField] private string _resetDoneLabel = "Сброшено!\nПерезапусти игру,\nчтобы пройти заново"; // player-facing, localized later
-
     private bool _resetDone;
 
     private void Awake()
@@ -37,14 +32,38 @@ public class TutorialResetButton : MonoBehaviour
             return;
         }
 
-        if (_label != null)
-            _label.text = _defaultLabel;
+        RefreshLabel();
     }
 
     private void OnDestroy()
     {
         if (_button != null)
             _button.onClick.RemoveListener(HandleClicked);
+        LocalisationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void OnEnable()
+    {
+        LocalisationManager.OnLanguageChanged += HandleLanguageChanged;
+        if (!_resetDone)
+            RefreshLabel();
+    }
+
+    private void OnDisable()
+    {
+        LocalisationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged()
+    {
+        if (!_resetDone)
+            RefreshLabel();
+    }
+
+    private void RefreshLabel()
+    {
+        if (_label != null)
+            _label.text = Loc.T("ui_reset_tutorial", "Reset Tutorial");
     }
 
     private void HandleClicked()
@@ -55,7 +74,7 @@ public class TutorialResetButton : MonoBehaviour
         _resetDone = true;
 
         if (_label != null)
-            _label.text = _resetDoneLabel;
+            _label.text = Loc.T("ui_reset_tutorial_done", "Reset!\nRestart the game\nto play it again");
 
         if (_button != null)
             _button.interactable = false;

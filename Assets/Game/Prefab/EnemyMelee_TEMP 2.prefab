@@ -73,7 +73,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: 688599062, guid: fb1c56b5a5967e147bfc9c0733b7944e, type: 3}
+  m_Sprite: {fileID: -1016448913, guid: e097ca0d49d22cc4596dd205154487f9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -98,7 +98,7 @@ GameObject:
   - component: {fileID: 9071753147404474545}
   - component: {fileID: 8699626907364930149}
   - component: {fileID: 6362493501170824803}
-  - component: {fileID: 426172061815037704}
+  - component: {fileID: 4615351371639413370}
   m_Layer: 0
   m_Name: EnemyMelee_TEMP 2
   m_TagString: Enemy
@@ -247,7 +247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PrefabSource: {fileID: 0}
---- !u!95 &426172061815037704
+--- !u!95 &4615351371639413370
 Animator:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -257,7 +257,7 @@ Animator:
   m_GameObject: {fileID: 2042098567645450038}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ccd1e2e60b369a24faf88d9979bd5501, type: 2}
+  m_Controller: {fileID: 9100000, guid: 9c46e5e69ff0d3945ab0e7d892df3563, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

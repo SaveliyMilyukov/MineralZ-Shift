@@ -26,6 +26,9 @@ public class IncomeUI : MonoBehaviour
     [Header("Tag Mappings")]
     [SerializeField] private List<TagMapping> tagMappings = new List<TagMapping>();
 
+    [Header("Labels (fallback if the translation key is missing)")]
+    [SerializeField] private string _titleString = "Mines Income:";
+
     private RectTransform _textRect;
     private Coroutine _animRoutine;
 
@@ -57,14 +60,14 @@ public class IncomeUI : MonoBehaviour
         if (PlayerResources.Instance == null || incomeText == null) return;
 
         StringBuilder sb = new StringBuilder();
-        sb.Append("<b>Mines Income:</b>\n");
+        sb.Append("<b>").Append(Loc.T("income_title", _titleString)).Append("</b>\n");
         bool hasIncome = false;
 
         foreach (OreType type in Enum.GetValues(typeof(OreType)))
         {
             if (type == OreType.None) continue;
-            
-            // Берем ТОЛЬКО доход с шахт
+
+            // Mine income only
             int diff = PlayerResources.Instance.GetMineIncome(type);
 
             if (diff > 0)
@@ -73,7 +76,7 @@ public class IncomeUI : MonoBehaviour
                 foreach (var mapping in tagMappings)
                     if (mapping.Type == type) { tag = mapping.Tag; break; }
 
-                sb.Append($"<{tag}>+{diff} {type}</{tag}>  ");
+                sb.Append($"<{tag}>+{diff} {Loc.Ore(type)}</{tag}>  ");
                 hasIncome = true;
             }
         }
@@ -93,9 +96,9 @@ public class IncomeUI : MonoBehaviour
         incomeText.text = text;
         incomeText.gameObject.SetActive(true);
         incomeText.color = new Color(incomeText.color.r, incomeText.color.g, incomeText.color.b, 1f);
-        
+
         _textRect.anchoredPosition = startPos;
-        
+
         float t = 0;
         while (t < 0.5f)
         {

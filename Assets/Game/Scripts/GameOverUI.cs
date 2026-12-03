@@ -17,12 +17,15 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] private Button restartButton;
     [SerializeField] private Button mainMenuButton;
 
-    [Header("Colors & Text")]
+    [Header("Colors & Text (fallback if the translation key is missing)")]
     [SerializeField] private Color winColor = new Color(0.30f, 0.90f, 0.40f);
     [SerializeField] private Color loseColor = new Color(0.95f, 0.30f, 0.30f);
     [SerializeField] private string winTitle = "VICTORY";
     [SerializeField] private string loseTitle = "DEFEAT";
     [SerializeField] private string mainMenuSceneName = "MainMenu";
+
+    private bool _lastWin;
+    private bool _shown;
 
     void Start()
     {
@@ -47,23 +50,53 @@ public class GameOverUI : MonoBehaviour
         }
     }
 
-    private void HandleWin() => ShowPanel(winTitle, winColor, true);
-    private void HandleLose() => ShowPanel(loseTitle, loseColor, false);
-
-    private void ShowPanel(string title, Color color, bool isWin)
+    private void OnEnable()
     {
+        LocalisationManager.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalisationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged()
+    {
+        // Re-render the shown panel in the new language
+        if (_shown) ShowPanel(_lastWin);
+    }
+
+    private void HandleWin() => ShowPanel(true);
+    private void HandleLose() => ShowPanel(false);
+
+    private void ShowPanel(bool isWin)
+    {
+        _lastWin = isWin;
+        _shown = true;
+
+        string title = isWin
+            ? Loc.T("gameover_win_title", winTitle)
+            : Loc.T("gameover_lose_title", loseTitle);
+        Color color = isWin ? winColor : loseColor;
+
         if (panel != null) panel.SetActive(true);
         if (titleLabel != null) { titleLabel.text = title; titleLabel.color = color; }
-        if (subtitleLabel != null) subtitleLabel.text = isWin ? "You survived the night." : "The night was too dark.";
+        if (subtitleLabel != null)
+        {
+            subtitleLabel.text = isWin
+                ? Loc.T("gameover_subtitle_win", "You survived the night.")
+                : Loc.T("gameover_subtitle_lose", "The night was too dark.");
+        }
 
         if (statsLabel != null && GameManager.Instance != null)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine($"Nights Survived: {GameManager.Instance.NightsSurvived}");
-            sb.AppendLine($"Enemies Killed: {GameManager.Instance.EnemiesKilled}");
-            sb.AppendLine($"Blocks Dug: {GameManager.Instance.BlocksDug}");
-            
-            sb.AppendLine("\nResources Gathered:");
+            sb.AppendLine(Loc.TF("gameover_stat_nights", GameManager.Instance.NightsSurvived));
+            sb.AppendLine(Loc.TF("gameover_stat_kills", GameManager.Instance.EnemiesKilled));
+            sb.AppendLine(Loc.TF("gameover_stat_blocks", GameManager.Instance.BlocksDug));
+
+            sb.AppendLine();
+            sb.AppendLine(Loc.T("gameover_stat_resources", "Resources Gathered:"));
             if (PlayerResources.Instance != null)
             {
                 foreach (OreType type in System.Enum.GetValues(typeof(OreType)))
@@ -73,7 +106,7 @@ public class GameOverUI : MonoBehaviour
                     if (gathered > 0)
                     {
                         string hex = GetColorHex(type);
-                        sb.AppendLine($"  <color=#{hex}>{type}: {gathered}</color>");
+                        sb.AppendLine($"  <color=#{hex}>{Loc.Ore(type)}: {gathered}</color>");
                     }
                 }
             }
