@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 using System.Collections.Generic;
 
 public class LocalisationSetter : MonoBehaviour
@@ -9,18 +10,23 @@ public class LocalisationSetter : MonoBehaviour
 
     private bool _filled = false;
 
-    // The manager loads the translation file in its own Start(), which may run
-    // after this script's Start(). So instead of a one-shot Start we poll
-    // in Update and fill the dropdown as soon as the language list is ready.
-    private void Update()
+    private void OnEnable()
     {
-        if (_filled) return;
+        LocalisationManager.OnTranslationLoaded += FillWhenReady;
+        LocalisationManager.OnLanguageChanged += RefreshValue;
         FillWhenReady();
     }
 
+    private void OnDisable()
+    {
+        LocalisationManager.OnTranslationLoaded -= FillWhenReady;
+        LocalisationManager.OnLanguageChanged -= RefreshValue;
+    }
+
+    /// Fills the dropdown options as soon as the manager is ready.
     private void FillWhenReady()
     {
-        if (drop == null) return;
+        if (_filled || drop == null) return;
         if (LocalisationManager.instance == null) return;
 
         localisationLangKeys = LocalisationManager.instance.languageKeys;
@@ -36,12 +42,23 @@ public class LocalisationSetter : MonoBehaviour
         drop.ClearOptions();
         drop.AddOptions(list);
 
-        // Restore the saved language by KEY, not by index
-        int savedIndex = System.Array.IndexOf(localisationLangKeys, LocalisationManager.instance.languageKey);
-        drop.value = savedIndex >= 0 ? savedIndex : 0;
+        // Restore the current language by KEY, not by index.
+        // SetValueWithoutNotify: no onValueChanged event -> no feedback loop.
+        int savedIndex = Array.IndexOf(localisationLangKeys, LocalisationManager.instance.languageKey);
+        drop.SetValueWithoutNotify(savedIndex >= 0 ? savedIndex : 0);
         drop.RefreshShownValue();
 
         _filled = true;
+    }
+
+    /// Keeps the selected option in sync if the language changes elsewhere.
+    private void RefreshValue()
+    {
+        if (!_filled || drop == null) return;
+        if (localisationLangKeys == null) return;
+
+        int idx = Array.IndexOf(localisationLangKeys, LocalisationManager.instance.languageKey);
+        drop.SetValueWithoutNotify(idx >= 0 ? idx : 0);
     }
 
     public void SetLangKey(int index_)
@@ -55,6 +72,8 @@ public class LocalisationSetter : MonoBehaviour
     {
         if (LocalisationManager.instance == null) return;
         LocalisationManager.instance.SetLanguageKey(key_);
+        // Objects translate themselves via OnLanguageChanged;
+        // UpdateLocalisationObjects() below is just a safety net.
         UpdateLocalisationObjects();
     }
 

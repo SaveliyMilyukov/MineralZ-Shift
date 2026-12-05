@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd5e70e5e9807442be4c1cb28cf91ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  database: {fileID: 11400000, guid: 1d846b31be4a3074ba435e699288a4da, type: 2}
   languageKey: english
   words: []
   loadSomeSceneOnStart: 0
@@ -51,3 +52,4 @@ MonoBehaviour:
   languageKeys:
   - Slowness Aura Tower
   dropdownValues: []
+  languageDropdown: {fileID: 0}

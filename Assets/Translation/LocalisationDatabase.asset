@@ -1,0 +1,4405 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 970e12d4b4dce5449b66b2101c5db2f1, type: 3}
+  m_Name: LocalisationDatabase
+  m_EditorClassIdentifier: 
+  _languages:
+  - languageKey: english
+    entries:
+    - key: building_cannon
+      text: Cannon
+    - key: building_damage_aura_tower
+      text: Damage Aura Tower
+    - key: building_gate
+      text: Gate
+    - key: building_generator
+      text: Generator
+    - key: building_healer
+      text: Healer
+    - key: building_mine
+      text: Mine
+    - key: building_shield_aura_tower
+      text: Shield Aura Tower
+    - key: building_slowness_aura_tower
+      text: Slowness Aura Tower
+    - key: building_spikes_trap
+      text: Spikes Trap
+    - key: building_storage
+      text: Storage
+    - key: building_wall
+      text: Wall
+    - key: gameover_lose_title
+      text: DEFEAT
+    - key: gameover_stat_blocks
+      text: 'Blocks mined: {0}'
+    - key: gameover_stat_kills
+      text: 'Enemies slain: {0}'
+    - key: gameover_stat_nights
+      text: 'Nights survived: {0}'
+    - key: gameover_stat_resources
+      text: 'Resources collected:'
+    - key: gameover_subtitle_lose
+      text: The night was too dark.
+    - key: gameover_subtitle_win
+      text: You survived the night.
+    - key: gameover_win_title
+      text: VICTORY
+    - key: hint_mine_limit
+      text: Mine limit reached!
+    - key: hud_day
+      text: DAY {0}
+    - key: hud_night
+      text: NIGHT {0}
+    - key: hud_nights
+      text: 'Nights: {0}/{1}'
+    - key: income_title
+      text: 'Mine income:'
+    - key: language_names
+      text: English
+    - key: mine_cost
+      text: 'Cost: {0} {1} and {2} Calcite'
+    - key: mine_cost_calcite
+      text: 'Cost: {0} Calcite'
+    - key: mine_cost_l1
+      text: 'Level 1 Cost: {0} Resource and {1} Calcite'
+    - key: mine_cost_l1_calcite
+      text: 'Level 1 Cost: {0} Calcite'
+    - key: mine_level
+      text: 'Mine Level: {0}'
+    - key: mine_produces
+      text: 'Produces: {0} ({1} per night)'
+    - key: mine_produces_max
+      text: 'Produces: {0} ({1} per night)
+
+        (Maximum)'
+    - key: mine_select
+      text: 'Select resource to mine:'
+    - key: mine_selected
+      text: 'Selected: {0}'
+    - key: mutator_avenger_desc
+      text: Each killed enemy makes the rest 5% faster (max +100%)
+    - key: mutator_avenger_name
+      text: Avenger
+    - key: mutator_blackout_desc
+      text: The night is darker than usual
+    - key: mutator_blackout_name
+      text: Blackout
+    - key: mutator_blitz_desc
+      text: Enemies spawn twice as fast
+    - key: mutator_blitz_name
+      text: Blitz
+    - key: mutator_bloodlust_desc
+      text: Enemy damage +30%
+    - key: mutator_bloodlust_name
+      text: Bloodlust
+    - key: mutator_colossus_desc
+      text: Enemies are 30% larger and 30% tougher
+    - key: mutator_colossus_name
+      text: Colossus
+    - key: mutator_erosion_desc
+      text: Buildings lose 3 HP per second at night
+    - key: mutator_erosion_name
+      text: Erosion
+    - key: mutator_fortified_desc
+      text: Enemies take 25% less damage
+    - key: mutator_fortified_name
+      text: Fortified
+    - key: mutator_ghost_blast_desc
+      text: Slain enemies explode, damaging nearby buildings
+    - key: mutator_ghost_blast_name
+      text: Ghost Blast
+    - key: mutator_greed_desc
+      text: Build and upgrade costs +25%
+    - key: mutator_greed_name
+      text: Greed
+    - key: mutator_hardened_rock_desc
+      text: Digging is 25% slower
+    - key: mutator_hardened_rock_name
+      text: Hardened Rock
+    - key: mutator_life_steal_desc
+      text: Enemies heal for 50% of damage dealt
+    - key: mutator_life_steal_name
+      text: Life Steal
+    - key: mutator_null_fields_desc
+      text: Auras are disabled for this night
+    - key: mutator_null_fields_name
+      text: Null Fields
+    - key: mutator_overwhelm_desc
+      text: Enemies per wave +30%
+    - key: mutator_overwhelm_name
+      text: Overwhelm
+    - key: mutator_polarity_shift_desc
+      text: Cannons spend twice the energy
+    - key: mutator_polarity_shift_name
+      text: Polarity Shift
+    - key: mutator_power_failure_desc
+      text: Generators produce half the energy
+    - key: mutator_power_failure_name
+      text: Power Failure
+    - key: mutator_regeneration_desc
+      text: Enemies heal 1% of max HP per second
+    - key: mutator_regeneration_name
+      text: Regeneration
+    - key: mutator_sandstorm_desc
+      text: Player speed -30%
+    - key: mutator_sandstorm_name
+      text: Sandstorm
+    - key: mutator_short_sighted_desc
+      text: Cannon range -25%
+    - key: mutator_short_sighted_name
+      text: Short-Sighted
+    - key: mutator_speed_demons_desc
+      text: Enemy speed +40%
+    - key: mutator_speed_demons_name
+      text: Speed Demons
+    - key: mutator_starvation_desc
+      text: Stamina drains twice as fast and regenerates twice as slow
+    - key: mutator_starvation_name
+      text: Starvation
+    - key: mutator_swarm_desc
+      text: Enemies +50%, but each one is 40% weaker
+    - key: mutator_swarm_name
+      text: Swarm
+    - key: mutator_thick_hide_desc
+      text: Enemy HP +50%
+    - key: mutator_thick_hide_name
+      text: Thick Hide
+    - key: mutator_toxic_sludge_desc
+      text: Building shield regeneration is 3x slower
+    - key: mutator_toxic_sludge_name
+      text: Toxic Sludge
+    - key: mutator_venom_fangs_desc
+      text: Enemy attacks ignore building shields
+    - key: mutator_venom_fangs_name
+      text: Venom Fangs
+    - key: mutator_warlord_desc
+      text: Boss HP +100%
+    - key: mutator_warlord_name
+      text: Warlord
+    - key: ore_amethyst
+      text: Amethyst
+    - key: ore_calcite
+      text: Calcite
+    - key: ore_lapis
+      text: Lapis
+    - key: ore_malachite
+      text: Malachite
+    - key: ore_none
+      text: None
+    - key: ore_ruby
+      text: Ruby
+    - key: ore_sulfur
+      text: Sulfur
+    - key: tutorial_step_0
+      text: "Your shift has begun, miner. While it's light out \u2014 dig and build.\nWhen
+        darkness falls \u2014 hold your ground."
+    - key: tutorial_step_1
+      text: "Move \u2014 WASD or arrow keys."
+    - key: tutorial_step_2
+      text: 'Hold down the left mouse button on a rock formation to mine it.
+
+        Ores
+        are your wealth.'
+    - key: tutorial_step_3
+      text: The loot accumulates on the resource panel.
+    - key: tutorial_step_4
+      text: 'Open the build menu and place a building.
+
+        Demolishing it will
+        return half of the resources, so don''t be afraid to make mistakes.'
+    - key: tutorial_step_5
+      text: "Time is passing. Don't forget to set up your defenses \u2014 it will
+        be dark soon. Traps deal damage when stepped on. Cannons and healers require
+        energy from generators."
+    - key: tutorial_step_6
+      text: "Nightfall! The enemy is drawing near. The cannons fire on their own
+        \u2014\nyour task is to prevent them from reaching you."
+    - key: tutorial_step_7
+      text: 'Dawn! Mines generate income once every 24 hours.
+
+        Place a mine
+        and select a resource.'
+    - key: tutorial_step_8
+      text: "There are also special towers \u2014 auras: a shield tower repairs the
+        shields of nearby structures, a combat tower boosts the power of cannons,
+        and a slowing tower hinders enemies.\nHover your cursor over an icon to see
+        more details."
+    - key: tutorial_step_9
+      text: "The basics are mastered \u2014 from here on, you're on your own.\nEach
+        night grows more intense. Good luck with your shift, miner!"
+    - key: ui_audio_settings
+      text: Audio Settings
+    - key: ui_build
+      text: Build
+    - key: ui_cost_prefix
+      text: 'Cost: '
+    - key: ui_free
+      text: Free
+    - key: ui_language
+      text: Language
+    - key: ui_level
+      text: Level {0} / {1}
+    - key: ui_max
+      text: Max
+    - key: ui_mine
+      text: Mine
+    - key: ui_mines_count
+      text: 'Mines: {0}/{1}'
+    - key: ui_mutator_title
+      text: 'Mutators this night:'
+    - key: ui_pause
+      text: Pause
+    - key: ui_quit_game
+      text: Quit Game
+    - key: ui_quit_to_menu
+      text: Quit to Main Menu
+    - key: ui_reset_tutorial
+      text: Reset Tutorial
+    - key: ui_reset_tutorial_done
+      text: 'Reset!
+
+        Restart the game
+
+        to play it again'
+    - key: ui_restart
+      text: Restart
+    - key: ui_resume
+      text: Resume
+    - key: ui_skip_day
+      text: Skip Day
+    - key: ui_skip_tutorial
+      text: Skip Tutorial
+    - key: ui_start_game
+      text: Start Game
+    - key: ui_upgrade_btn
+      text: Upgrade
+    - key: ui_upgrade_title
+      text: Upgrade
+    - key: upgrade_bonus_damage
+      text: '+damage: {0}'
+    - key: upgrade_bonus_energy
+      text: '+energy: {0}'
+    - key: upgrade_bonus_fire_rate
+      text: 'attack speed: x{0}'
+    - key: upgrade_bonus_hp
+      text: '+HP: {0}'
+    - key: upgrade_bonus_range
+      text: '+range: {0}'
+    - key: upgrade_bonus_shield
+      text: '+shield: {0}'
+  - languageKey: russian
+    entries:
+    - key: building_cannon
+      text: "\u041F\u0443\u0448\u043A\u0430"
+    - key: building_damage_aura_tower
+      text: "\u0411\u043E\u0435\u0432\u0430\u044F \u0431\u0430\u0448\u043D\u044F"
+    - key: building_gate
+      text: "\u0412\u043E\u0440\u043E\u0442\u0430"
+    - key: building_generator
+      text: "\u0413\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440"
+    - key: building_healer
+      text: "\u0426\u0435\u043B\u0438\u0442\u0435\u043B\u044C"
+    - key: building_mine
+      text: "\u0428\u0430\u0445\u0442\u0430"
+    - key: building_shield_aura_tower
+      text: "\u0411\u0430\u0448\u043D\u044F \u0449\u0438\u0442\u043E\u0432"
+    - key: building_slowness_aura_tower
+      text: "\u0411\u0430\u0448\u043D\u044F \u0437\u0430\u043C\u0435\u0434\u043B\u0435\u043D\u0438\u044F"
+    - key: building_spikes_trap
+      text: "\u0428\u0438\u043F\u044B"
+    - key: building_storage
+      text: "\u0421\u043A\u043B\u0430\u0434"
+    - key: building_wall
+      text: "\u0421\u0442\u0435\u043D\u0430"
+    - key: gameover_lose_title
+      text: "\u041F\u041E\u0420\u0410\u0416\u0415\u041D\u0418\u0415"
+    - key: gameover_stat_blocks
+      text: "\u0414\u043E\u0431\u044B\u0442\u043E \u0431\u043B\u043E\u043A\u043E\u0432:
+        {0}"
+    - key: gameover_stat_kills
+      text: "\u0423\u0431\u0438\u0442\u043E \u0432\u0440\u0430\u0433\u043E\u0432:
+        {0}"
+    - key: gameover_stat_nights
+      text: "\u041F\u0435\u0440\u0435\u0436\u0438\u0442\u044B\u0445 \u043D\u043E\u0447\u0435\u0439:
+        {0}"
+    - key: gameover_stat_resources
+      text: "\u0421\u043E\u0431\u0440\u0430\u043D\u043D\u044B\u0435 \u0440\u0435\u0441\u0443\u0440\u0441\u044B:"
+    - key: gameover_subtitle_lose
+      text: "\u041D\u043E\u0447\u044C \u0431\u044B\u043B\u0430 \u0441\u043B\u0438\u0448\u043A\u043E\u043C
+        \u0442\u0435\u043C\u043D\u043E\u0439."
+    - key: gameover_subtitle_win
+      text: "\u0422\u044B \u043F\u0435\u0440\u0435\u0436\u0438\u043B \u043D\u043E\u0447\u044C."
+    - key: gameover_win_title
+      text: "\u041F\u041E\u0411\u0415\u0414\u0410"
+    - key: hint_mine_limit
+      text: "\u0414\u043E\u0441\u0442\u0438\u0433\u043D\u0443\u0442 \u043B\u0438\u043C\u0438\u0442
+        \u0448\u0430\u0445\u0442!"
+    - key: hud_day
+      text: "\u0414\u0415\u041D\u042C {0}"
+    - key: hud_night
+      text: "\u041D\u041E\u0427\u042C {0}"
+    - key: hud_nights
+      text: "\u041D\u043E\u0447\u0438: {0}/{1}"
+    - key: income_title
+      text: "\u0414\u043E\u0445\u043E\u0434 \u0448\u0430\u0445\u0442:"
+    - key: language_names
+      text: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"
+    - key: mine_cost
+      text: "\u0426\u0435\u043D\u0430: {0} {1} \u0438 {2} \u043A\u0430\u043B\u044C\u0446\u0438\u0442\u0430"
+    - key: mine_cost_calcite
+      text: "\u0426\u0435\u043D\u0430: {0} \u043A\u0430\u043B\u044C\u0446\u0438\u0442\u0430"
+    - key: mine_cost_l1
+      text: "\u0426\u0435\u043D\u0430 1 \u0443\u0440\u043E\u0432\u043D\u044F: {0}
+        \u0440\u0435\u0441\u0443\u0440\u0441\u0430 \u0438 {1} \u043A\u0430\u043B\u044C\u0446\u0438\u0442\u0430"
+    - key: mine_cost_l1_calcite
+      text: "\u0426\u0435\u043D\u0430 1 \u0443\u0440\u043E\u0432\u043D\u044F: {0}
+        \u043A\u0430\u043B\u044C\u0446\u0438\u0442\u0430"
+    - key: mine_level
+      text: "\u0423\u0440\u043E\u0432\u0435\u043D\u044C \u0448\u0430\u0445\u0442\u044B:
+        {0}"
+    - key: mine_produces
+      text: "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442: {0} ({1}
+        \u0437\u0430 \u043D\u043E\u0447\u044C)"
+    - key: mine_produces_max
+      text: "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442: {0} ({1}
+        \u0437\u0430 \u043D\u043E\u0447\u044C)\n(\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C)"
+    - key: mine_select
+      text: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0440\u0435\u0441\u0443\u0440\u0441
+        \u0434\u043B\u044F \u0434\u043E\u0431\u044B\u0447\u0438:"
+    - key: mine_selected
+      text: "\u0412\u044B\u0431\u0440\u0430\u043D\u043E: {0}"
+    - key: mutator_avenger_desc
+      text: "\u041A\u0430\u0436\u0434\u044B\u0439 \u0443\u0431\u0438\u0442\u044B\u0439
+        \u0432\u0440\u0430\u0433 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+        \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u0445 \u043D\u0430 5% (\u043C\u0430\u043A\u0441.
+        +100%)"
+    - key: mutator_avenger_name
+      text: "\u041C\u0441\u0442\u0438\u0442\u0435\u043B\u044C"
+    - key: mutator_blackout_desc
+      text: "\u041D\u043E\u0447\u044C \u0442\u0435\u043C\u043D\u0435\u0435 \u043E\u0431\u044B\u0447\u043D\u043E\u0439"
+    - key: mutator_blackout_name
+      text: "\u0411\u043B\u044D\u043A\u0430\u0443\u0442"
+    - key: mutator_blitz_desc
+      text: "\u0412\u0440\u0430\u0433\u0438 \u043F\u043E\u044F\u0432\u043B\u044F\u044E\u0442\u0441\u044F
+        \u0432\u0434\u0432\u043E\u0435 \u0431\u044B\u0441\u0442\u0440\u0435\u0435"
+    - key: mutator_blitz_name
+      text: "\u0411\u043B\u0438\u0446"
+    - key: mutator_bloodlust_desc
+      text: "\u0423\u0440\u043E\u043D \u0432\u0440\u0430\u0433\u043E\u0432 +30%"
+    - key: mutator_bloodlust_name
+      text: "\u041A\u0440\u043E\u0432\u043E\u0436\u0430\u0434\u043D\u043E\u0441\u0442\u044C"
+    - key: mutator_colossus_desc
+      text: "\u0412\u0440\u0430\u0433\u0438 \u043D\u0430 30% \u043A\u0440\u0443\u043F\u043D\u0435\u0435
+        \u0438 \u043D\u0430 30% \u0436\u0438\u0432\u0443\u0447\u0435\u0435"
+    - key: mutator_colossus_name
+      text: "\u041A\u043E\u043B\u043E\u0441\u0441"
+    - key: mutator_erosion_desc
+      text: "\u041F\u043E\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0442\u0435\u0440\u044F\u044E\u0442
+        3 \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u0438 \u0432 \u0441\u0435\u043A\u0443\u043D\u0434\u0443
+        \u043D\u043E\u0447\u044C\u044E"
+    - key: mutator_erosion_name
+      text: "\u042D\u0440\u043E\u0437\u0438\u044F"
+    - key: mutator_fortified_desc
+      text: "\u0412\u0440\u0430\u0433\u0438 \u043F\u043E\u043B\u0443\u0447\u0430\u044E\u0442
+        \u043D\u0430 25% \u043C\u0435\u043D\u044C\u0448\u0435 \u0443\u0440\u043E\u043D\u0430"
+    - key: mutator_fortified_name
+      text: "\u0423\u043A\u0440\u0435\u043F\u043B\u0451\u043D\u043D\u044B\u0435"
+    - key: mutator_ghost_blast_desc
+      text: "\u0423\u0431\u0438\u0442\u044B\u0435 \u0432\u0440\u0430\u0433\u0438
+        \u0432\u0437\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F, \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0430\u044F
+        \u0441\u043E\u0441\u0435\u0434\u043D\u0438\u0435 \u043F\u043E\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
+    - key: mutator_ghost_blast_name
+      text: "\u041F\u0440\u0438\u0437\u0440\u0430\u0447\u043D\u044B\u0439 \u0432\u0437\u0440\u044B\u0432"
+    - key: mutator_greed_desc
+      text: "\u0426\u0435\u043D\u044B \u043D\u0430 \u043F\u043E\u0441\u0442\u0440\u043E\u0439\u043A\u0438
+        \u0438 \u0443\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u044F +25%"
+    - key: mutator_greed_name
+      text: "\u0416\u0430\u0434\u043D\u043E\u0441\u0442\u044C"
+    - key: mutator_hardened_rock_desc
+      text: "\u041A\u043E\u043F\u0430\u043D\u0438\u0435 \u043C\u0435\u0434\u043B\u0435\u043D\u043D\u0435\u0435
+        \u043D\u0430 25%"
+    - key: mutator_hardened_rock_name
+      text: "\u0417\u0430\u043A\u0430\u043B\u0451\u043D\u043D\u0430\u044F \u043F\u043E\u0440\u043E\u0434\u0430"
+    - key: mutator_life_steal_desc
+      text: "\u0412\u0440\u0430\u0433\u0438 \u043B\u0435\u0447\u0430\u0442\u0441\u044F
+        \u043D\u0430 50% \u043D\u0430\u043D\u0435\u0441\u0451\u043D\u043D\u043E\u0433\u043E
+        \u0443\u0440\u043E\u043D\u0430"
+    - key: mutator_life_steal_name
+      text: "\u041F\u043E\u0445\u0438\u0449\u0435\u043D\u0438\u0435 \u0436\u0438\u0437\u043D\u0438"
+    - key: mutator_null_fields_desc
+      text: "\u0410\u0443\u0440\u044B \u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u044B
+        \u043D\u0430 \u044D\u0442\u0443 \u043D\u043E\u0447\u044C"
+    - key: mutator_null_fields_name
+      text: "\u041D\u0443\u043B\u0435\u0432\u044B\u0435 \u043F\u043E\u043B\u044F"
+    - key: mutator_overwhelm_desc
+      text: "\u0412\u0440\u0430\u0433\u043E\u0432 \u0437\u0430 \u0432\u043E\u043B\u043D\u0443
+        +30%"
+    - key: mutator_overwhelm_name
+      text: "\u041F\u0440\u0435\u0432\u043E\u0441\u0445\u043E\u0434\u0441\u0442\u0432\u043E"
+    - key: mutator_polarity_shift_desc
+      text: "\u041F\u0443\u0448\u043A\u0438 \u0442\u0440\u0430\u0442\u044F\u0442
+        \u0432\u0434\u0432\u043E\u0435 \u0431\u043E\u043B\u044C\u0448\u0435 \u044D\u043D\u0435\u0440\u0433\u0438\u0438"
+    - key: mutator_polarity_shift_name
+      text: "\u0421\u043C\u0435\u043D\u0430 \u043F\u043E\u043B\u044F\u0440\u043D\u043E\u0441\u0442\u0438"
+    - key: mutator_power_failure_desc
+      text: "\u0413\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440\u044B \u0432\u044B\u0434\u0430\u044E\u0442
+        \u0432\u0434\u0432\u043E\u0435 \u043C\u0435\u043D\u044C\u0448\u0435 \u044D\u043D\u0435\u0440\u0433\u0438\u0438"
+    - key: mutator_power_failure_name
+      text: "\u041E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u043F\u0438\u0442\u0430\u043D\u0438\u044F"
+    - key: mutator_regeneration_desc
+      text: "\u0412\u0440\u0430\u0433\u0438 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u044E\u0442
+        1% \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u0438 \u0432 \u0441\u0435\u043A\u0443\u043D\u0434\u0443"
+    - key: mutator_regeneration_name
+      text: "\u0420\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044F"
+    - key: mutator_sandstorm_desc
+      text: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0438\u0433\u0440\u043E\u043A\u0430
+        -30%"
+    - key: mutator_sandstorm_name
+      text: "\u041F\u0435\u0441\u0447\u0430\u043D\u0430\u044F \u0431\u0443\u0440\u044F"
+    - key: mutator_short_sighted_desc
+      text: "\u0414\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043F\u0443\u0448\u0435\u043A
+        -25%"
+    - key: mutator_short_sighted_name
+      text: "\u0411\u043B\u0438\u0437\u043E\u0440\u0443\u043A\u0438\u0435"
+    - key: mutator_speed_demons_desc
+      text: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0432\u0440\u0430\u0433\u043E\u0432
+        +40%"
+    - key: mutator_speed_demons_name
+      text: "\u0414\u0435\u043C\u043E\u043D\u044B \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u0438"
+    - key: mutator_starvation_desc
+      text: "\u0412\u044B\u043D\u043E\u0441\u043B\u0438\u0432\u043E\u0441\u0442\u044C
+        \u0442\u0440\u0430\u0442\u0438\u0442\u0441\u044F \u0432\u0434\u0432\u043E\u0435
+        \u0431\u044B\u0441\u0442\u0440\u0435\u0435 \u0438 \u0432\u0434\u0432\u043E\u0435
+        \u043C\u0435\u0434\u043B\u0435\u043D\u043D\u0435\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442\u0441\u044F"
+    - key: mutator_starvation_name
+      text: "\u0418\u0441\u0442\u043E\u0449\u0435\u043D\u0438\u0435"
+    - key: mutator_swarm_desc
+      text: "\u0412\u0440\u0430\u0433\u043E\u0432 +50%, \u043D\u043E \u043A\u0430\u0436\u0434\u044B\u0439
+        \u043D\u0430 40% \u0441\u043B\u0430\u0431\u0435\u0435"
+    - key: mutator_swarm_name
+      text: "\u0420\u043E\u0435\u043D\u0438\u0435"
+    - key: mutator_thick_hide_desc
+      text: "\u041F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0432\u0440\u0430\u0433\u043E\u0432
+        +50%"
+    - key: mutator_thick_hide_name
+      text: "\u0413\u0440\u0443\u0431\u0430\u044F \u0448\u043A\u0443\u0440\u0430"
+    - key: mutator_toxic_sludge_desc
+      text: "\u0429\u0438\u0442\u044B \u043F\u043E\u0441\u0442\u0440\u043E\u0435\u043A
+        \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u044E\u0442\u0441\u044F
+        \u0432\u0442\u0440\u043E\u0435 \u043C\u0435\u0434\u043B\u0435\u043D\u043D\u0435\u0435"
+    - key: mutator_toxic_sludge_name
+      text: "\u0422\u043E\u043A\u0441\u0438\u0447\u043D\u0430\u044F \u0442\u0438\u043D\u0430"
+    - key: mutator_venom_fangs_desc
+      text: "\u0410\u0442\u0430\u043A\u0438 \u0432\u0440\u0430\u0433\u043E\u0432
+        \u0438\u0433\u043D\u043E\u0440\u0438\u0440\u0443\u044E\u0442 \u0449\u0438\u0442\u044B
+        \u043F\u043E\u0441\u0442\u0440\u043E\u0435\u043A"
+    - key: mutator_venom_fangs_name
+      text: "\u042F\u0434\u043E\u0432\u0438\u0442\u044B\u0435 \u043A\u043B\u044B\u043A\u0438"
+    - key: mutator_warlord_desc
+      text: "\u041F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0431\u043E\u0441\u0441\u0430
+        +100%"
+    - key: mutator_warlord_name
+      text: "\u0412\u043E\u0435\u043D\u0430\u0447\u0430\u043B\u044C\u043D\u0438\u043A"
+    - key: ore_amethyst
+      text: "\u0410\u043C\u0435\u0442\u0438\u0441\u0442"
+    - key: ore_calcite
+      text: "\u041A\u0430\u043B\u044C\u0446\u0438\u0442"
+    - key: ore_lapis
+      text: "\u041B\u0430\u0437\u0443\u0440\u0438\u0442"
+    - key: ore_malachite
+      text: "\u041C\u0430\u043B\u0430\u0445\u0438\u0442"
+    - key: ore_none
+      text: "\u041D\u0435\u0442"
+    - key: ore_ruby
+      text: "\u0420\u0443\u0431\u0438\u043D"
+    - key: ore_sulfur
+      text: "\u0421\u0435\u0440\u0430"
+    - key: tutorial_step_0
+      text: "\u0421\u043C\u0435\u043D\u0430 \u043D\u0430\u0447\u0430\u043B\u0430\u0441\u044C,
+        \u0448\u0430\u0445\u0442\u0451\u0440. \u041F\u043E\u043A\u0430 \u0441\u0432\u0435\u0442\u043B\u043E
+        \u2014 \u043A\u043E\u043F\u0430\u0439 \u0438 \u0441\u0442\u0440\u043E\u0439.\n\u041A\u043E\u0433\u0434\u0430
+        \u0441\u0442\u0435\u043C\u043D\u0435\u0435\u0442 \u2014 \u0434\u0435\u0440\u0436\u0438\u0441\u044C."
+    - key: tutorial_step_1
+      text: "\u0414\u0432\u0438\u0433\u0430\u0439\u0441\u044F \u2014 WASD \u0438\u043B\u0438
+        \u0441\u0442\u0440\u0435\u043B\u043A\u0438."
+    - key: tutorial_step_2
+      text: "\u0417\u0430\u0436\u043C\u0438 \u043B\u0435\u0432\u0443\u044E \u043A\u043D\u043E\u043F\u043A\u0443
+        \u043C\u044B\u0448\u0438 \u043D\u0430 \u043F\u043E\u0440\u043E\u0434\u0435
+        \u2014 \u0434\u043E\u0431\u044B\u0432\u0430\u0439 \u0435\u0451.\n\u0420\u0443\u0434\u044B
+        \u2014 \u0442\u0432\u043E\u0451 \u0431\u043E\u0433\u0430\u0442\u0441\u0442\u0432\u043E."
+    - key: tutorial_step_3
+      text: "\u0414\u043E\u0431\u044B\u0447\u0430 \u043A\u043E\u043F\u0438\u0442\u0441\u044F
+        \u043D\u0430 \u043F\u0430\u043D\u0435\u043B\u0438 \u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432."
+    - key: tutorial_step_4
+      text: "\u041E\u0442\u043A\u0440\u043E\u0439 \u043C\u0435\u043D\u044E \u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u0441\u0442\u0432\u0430
+        \u0438 \u043F\u043E\u0441\u0442\u0430\u0432\u044C \u0437\u0434\u0430\u043D\u0438\u0435.\n\u0421\u043D\u043E\u0441
+        \u0432\u0435\u0440\u043D\u0451\u0442 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0443
+        \u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432 \u2014 \u043D\u0435 \u0431\u043E\u0439\u0441\u044F
+        \u043E\u0448\u0438\u0431\u0430\u0442\u044C\u0441\u044F."
+    - key: tutorial_step_5
+      text: "\u0412\u0440\u0435\u043C\u044F \u0438\u0434\u0451\u0442. \u041D\u0435
+        \u0437\u0430\u0431\u0443\u0434\u044C \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u0438\u0442\u044C
+        \u043E\u0431\u043E\u0440\u043E\u043D\u0443 \u2014 \u0441\u043A\u043E\u0440\u043E
+        \u0441\u0442\u0435\u043C\u043D\u0435\u0435\u0442. \u041B\u043E\u0432\u0443\u0448\u043A\u0438
+        \u043D\u0430\u043D\u043E\u0441\u044F\u0442 \u0443\u0440\u043E\u043D \u043F\u0440\u0438
+        \u043D\u0430\u0441\u0442\u0443\u043F\u0430\u043D\u0438\u0438. \u041F\u0443\u0448\u043A\u0430\u043C
+        \u0438 \u0446\u0435\u043B\u0438\u0442\u0435\u043B\u044F\u043C \u043D\u0443\u0436\u043D\u0430
+        \u044D\u043D\u0435\u0440\u0433\u0438\u044F \u043E\u0442 \u0433\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440\u043E\u0432."
+    - key: tutorial_step_6
+      text: "\u041D\u043E\u0447\u044C! \u0412\u0440\u0430\u0433 \u043F\u0440\u0438\u0431\u043B\u0438\u0436\u0430\u0435\u0442\u0441\u044F.
+        \u041F\u0443\u0448\u043A\u0438 \u0441\u0442\u0440\u0435\u043B\u044F\u044E\u0442
+        \u0441\u0430\u043C\u0438 \u2014\n\u0442\u0432\u043E\u044F \u0437\u0430\u0434\u0430\u0447\u0430
+        \u043D\u0435 \u043F\u0443\u0441\u0442\u0438\u0442\u044C \u0435\u0433\u043E
+        \u043A \u0441\u0435\u0431\u0435."
+    - key: tutorial_step_7
+      text: "\u0420\u0430\u0441\u0441\u0432\u0435\u0442! \u0428\u0430\u0445\u0442\u044B
+        \u043F\u0440\u0438\u043D\u043E\u0441\u044F\u0442 \u0434\u043E\u0445\u043E\u0434
+        \u0440\u0430\u0437 \u0432 24 \u0447\u0430\u0441\u0430.\n\u041F\u043E\u0441\u0442\u0430\u0432\u044C
+        \u0448\u0430\u0445\u0442\u0443 \u0438 \u0432\u044B\u0431\u0435\u0440\u0438
+        \u0440\u0435\u0441\u0443\u0440\u0441."
+    - key: tutorial_step_8
+      text: "\u0415\u0441\u0442\u044C \u0438 \u043E\u0441\u043E\u0431\u044B\u0435
+        \u0431\u0430\u0448\u043D\u0438 \u2014 \u0430\u0443\u0440\u044B: \u0431\u0430\u0448\u043D\u044F
+        \u0449\u0438\u0442\u043E\u0432 \u0447\u0438\u043D\u0438\u0442 \u0449\u0438\u0442\u044B
+        \u0441\u043E\u0441\u0435\u0434\u043D\u0438\u0445 \u043F\u043E\u0441\u0442\u0440\u043E\u0435\u043A,
+        \u0431\u043E\u0435\u0432\u0430\u044F \u0443\u0441\u0438\u043B\u0438\u0432\u0430\u0435\u0442
+        \u043F\u0443\u0448\u043A\u0438, \u0430 \u0437\u0430\u043C\u0435\u0434\u043B\u044F\u044E\u0449\u0430\u044F
+        \u043C\u0435\u0448\u0430\u0435\u0442 \u0432\u0440\u0430\u0433\u0430\u043C.\n\u041D\u0430\u0432\u0435\u0434\u0438
+        \u043A\u0443\u0440\u0441\u043E\u0440 \u043D\u0430 \u0438\u043A\u043E\u043D\u043A\u0443,
+        \u0447\u0442\u043E\u0431\u044B \u0443\u0437\u043D\u0430\u0442\u044C \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438."
+    - key: tutorial_step_9
+      text: "\u041E\u0441\u043D\u043E\u0432\u044B \u043E\u0441\u0432\u043E\u0435\u043D\u044B
+        \u2014 \u0434\u0430\u043B\u044C\u0448\u0435 \u0442\u044B \u0441\u0430\u043C.\n\u0421
+        \u043A\u0430\u0436\u0434\u043E\u0439 \u043D\u043E\u0447\u044C\u044E \u0432\u0441\u0451
+        \u0436\u0430\u0440\u0447\u0435. \u0423\u0434\u0430\u0447\u0438 \u043D\u0430
+        \u0441\u043C\u0435\u043D\u0435, \u0448\u0430\u0445\u0442\u0451\u0440!"
+    - key: ui_audio_settings
+      text: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0437\u0432\u0443\u043A\u0430"
+    - key: ui_build
+      text: "\u0421\u0442\u0440\u043E\u0438\u0442\u044C"
+    - key: ui_cost_prefix
+      text: "\u0426\u0435\u043D\u0430: "
+    - key: ui_free
+      text: "\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E"
+    - key: ui_language
+      text: "\u042F\u0437\u044B\u043A"
+    - key: ui_level
+      text: "\u0423\u0440\u043E\u0432\u0435\u043D\u044C {0} / {1}"
+    - key: ui_max
+      text: "\u041C\u0430\u043A\u0441"
+    - key: ui_mine
+      text: "\u0428\u0430\u0445\u0442\u0430"
+    - key: ui_mines_count
+      text: "\u0428\u0430\u0445\u0442\u044B: {0}/{1}"
+    - key: ui_mutator_title
+      text: "\u041C\u0443\u0442\u0430\u0442\u043E\u0440\u044B \u044D\u0442\u043E\u0439
+        \u043D\u043E\u0447\u0438:"
+    - key: ui_pause
+      text: "\u041F\u0430\u0443\u0437\u0430"
+    - key: ui_quit_game
+      text: "\u0412\u044B\u0439\u0442\u0438 \u0438\u0437 \u0438\u0433\u0440\u044B"
+    - key: ui_quit_to_menu
+      text: "\u0412\u044B\u0439\u0442\u0438 \u0432 \u0433\u043B\u0430\u0432\u043D\u043E\u0435
+        \u043C\u0435\u043D\u044E"
+    - key: ui_reset_tutorial
+      text: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0442\u0443\u0442\u043E\u0440\u0438\u0430\u043B"
+    - key: ui_reset_tutorial_done
+      text: "\u0421\u0431\u0440\u043E\u0448\u0435\u043D\u043E!\n\u041F\u0435\u0440\u0435\u0437\u0430\u043F\u0443\u0441\u0442\u0438
+        \u0438\u0433\u0440\u0443,\n\u0447\u0442\u043E\u0431\u044B \u043F\u0440\u043E\u0439\u0442\u0438
+        \u0437\u0430\u043D\u043E\u0432\u043E"
+    - key: ui_restart
+      text: "\u0417\u0430\u043D\u043E\u0432\u043E"
+    - key: ui_resume
+      text: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C"
+    - key: ui_skip_day
+      text: "\u041F\u0440\u043E\u043F\u0443\u0441\u0442\u0438\u0442\u044C \u0434\u0435\u043D\u044C"
+    - key: ui_skip_tutorial
+      text: "\u041F\u0440\u043E\u043F\u0443\u0441\u0442\u0438\u0442\u044C \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435"
+    - key: ui_start_game
+      text: "\u041D\u0430\u0447\u0430\u0442\u044C \u0438\u0433\u0440\u0443"
+    - key: ui_upgrade_btn
+      text: "\u0423\u043B\u0443\u0447\u0448\u0438\u0442\u044C"
+    - key: ui_upgrade_title
+      text: "\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435"
+    - key: upgrade_bonus_damage
+      text: "+\u0443\u0440\u043E\u043D: {0}"
+    - key: upgrade_bonus_energy
+      text: "+\u044D\u043D\u0435\u0440\u0433\u0438\u044F: {0}"
+    - key: upgrade_bonus_fire_rate
+      text: "\u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0430\u0442\u0430\u043A\u0438:
+        x{0}"
+    - key: upgrade_bonus_hp
+      text: "+\u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C: {0}"
+    - key: upgrade_bonus_range
+      text: "+\u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C: {0}"
+    - key: upgrade_bonus_shield
+      text: "+\u0449\u0438\u0442: {0}"
+  - languageKey: ukrainian
+    entries:
+    - key: building_cannon
+      text: "\u0413\u0430\u0440\u043C\u0430\u0442\u0430"
+    - key: building_damage_aura_tower
+      text: "\u0411\u043E\u0439\u043E\u0432\u0430 \u0432\u0435\u0436\u0430"
+    - key: building_gate
+      text: "\u0411\u0440\u0430\u043C\u0430"
+    - key: building_generator
+      text: "\u0413\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440"
+    - key: building_healer
+      text: "\u0426\u0456\u043B\u0438\u0442\u0435\u043B\u044C"
+    - key: building_mine
+      text: "\u0428\u0430\u0445\u0442\u0430"
+    - key: building_shield_aura_tower
+      text: "\u0412\u0435\u0436\u0430 \u0449\u0438\u0442\u0456\u0432"
+    - key: building_slowness_aura_tower
+      text: "\u0412\u0435\u0436\u0430 \u0441\u043F\u043E\u0432\u0456\u043B\u044C\u043D\u0435\u043D\u043D\u044F"
+    - key: building_spikes_trap
+      text: "\u0428\u0438\u043F\u0438"
+    - key: building_storage
+      text: "\u0421\u043A\u043B\u0430\u0434"
+    - key: building_wall
+      text: "\u0421\u0442\u0456\u043D\u0430"
+    - key: gameover_lose_title
+      text: "\u041F\u041E\u0420\u0410\u0417\u041A\u0410"
+    - key: gameover_stat_blocks
+      text: "\u0412\u0438\u0434\u043E\u0431\u0443\u0442\u043E \u0431\u043B\u043E\u043A\u0456\u0432:
+        {0}"
+    - key: gameover_stat_kills
+      text: "\u0423\u0431\u0438\u0442\u043E \u0432\u043E\u0440\u043E\u0433\u0456\u0432:
+        {0}"
+    - key: gameover_stat_nights
+      text: "\u041F\u0435\u0440\u0435\u0436\u0438\u0442\u0438\u0445 \u043D\u043E\u0447\u0435\u0439:
+        {0}"
+    - key: gameover_stat_resources
+      text: "\u0417\u0456\u0431\u0440\u0430\u043D\u0456 \u0440\u0435\u0441\u0443\u0440\u0441\u0438:"
+    - key: gameover_subtitle_lose
+      text: "\u041D\u0456\u0447 \u0431\u0443\u043B\u0430 \u0437\u0430\u043D\u0430\u0434\u0442\u043E
+        \u0442\u0435\u043C\u043D\u043E\u044E."
+    - key: gameover_subtitle_win
+      text: "\u0422\u0438 \u043F\u0435\u0440\u0435\u0436\u0438\u0432 \u043D\u0456\u0447."
+    - key: gameover_win_title
+      text: "\u041F\u0415\u0420\u0415\u041C\u041E\u0413\u0410"
+    - key: hint_mine_limit
+      text: "\u0414\u043E\u0441\u044F\u0433\u043D\u0443\u0442\u043E \u043B\u0456\u043C\u0456\u0442
+        \u0448\u0430\u0445\u0442!"
+    - key: hud_day
+      text: "\u0414\u0415\u041D\u042C {0}"
+    - key: hud_night
+      text: "\u041D\u0406\u0427 {0}"
+    - key: hud_nights
+      text: "\u041D\u043E\u0447\u0456: {0}/{1}"
+    - key: income_title
+      text: "\u0414\u043E\u0445\u0456\u0434 \u0448\u0430\u0445\u0442:"
+    - key: language_names
+      text: "\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0430"
+    - key: mine_cost
+      text: "\u0426\u0456\u043D\u0430: {0} {1} \u0442\u0430 {2} \u043A\u0430\u043B\u044C\u0446\u0438\u0442\u0443"
+    - key: mine_cost_calcite
+      text: "\u0426\u0456\u043D\u0430: {0} \u043A\u0430\u043B\u044C\u0446\u0438\u0442\u0443"
+    - key: mine_cost_l1
+      text: "\u0426\u0456\u043D\u0430 1 \u0440\u0456\u0432\u043D\u044F: {0} \u0440\u0435\u0441\u0443\u0440\u0441\u0443
+        \u0442\u0430 {1} \u043A\u0430\u043B\u044C\u0446\u0438\u0442\u0443"
+    - key: mine_cost_l1_calcite
+      text: "\u0426\u0456\u043D\u0430 1 \u0440\u0456\u0432\u043D\u044F: {0} \u043A\u0430\u043B\u044C\u0446\u0438\u0442\u0443"
+    - key: mine_level
+      text: "\u0420\u0456\u0432\u0435\u043D\u044C \u0448\u0430\u0445\u0442\u0438:
+        {0}"
+    - key: mine_produces
+      text: "\u0412\u0438\u0440\u043E\u0431\u043B\u044F\u0454: {0} ({1} \u0437\u0430
+        \u043D\u0456\u0447)"
+    - key: mine_produces_max
+      text: "\u0412\u0438\u0440\u043E\u0431\u043B\u044F\u0454: {0} ({1} \u0437\u0430
+        \u043D\u0456\u0447)\n(\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C)"
+    - key: mine_select
+      text: "\u0412\u0438\u0431\u0435\u0440\u0456\u0442\u044C \u0440\u0435\u0441\u0443\u0440\u0441
+        \u0434\u043B\u044F \u0432\u0438\u0434\u043E\u0431\u0443\u0442\u043A\u0443:"
+    - key: mine_selected
+      text: "\u0412\u0438\u0431\u0440\u0430\u043D\u043E: {0}"
+    - key: mutator_avenger_desc
+      text: "\u041A\u043E\u0436\u0435\u043D \u0443\u0431\u0438\u0442\u0438\u0439
+        \u0432\u043E\u0440\u043E\u0433 \u043F\u0440\u0438\u0448\u0432\u0438\u0434\u0448\u0443\u0454
+        \u0440\u0435\u0448\u0442\u0443 \u043D\u0430 5% (\u043C\u0430\u043A\u0441.
+        +100%)"
+    - key: mutator_avenger_name
+      text: "\u041C\u0435\u0441\u043D\u0438\u043A"
+    - key: mutator_blackout_desc
+      text: "\u041D\u0456\u0447 \u0442\u0435\u043C\u043D\u0456\u0448\u0430 \u0437\u0430
+        \u0437\u0432\u0438\u0447\u0430\u0439\u043D\u0443"
+    - key: mutator_blackout_name
+      text: "\u0411\u043B\u0435\u043A\u0430\u0443\u0442"
+    - key: mutator_blitz_desc
+      text: "\u0412\u043E\u0440\u043E\u0433\u0438 \u0437'\u044F\u0432\u043B\u044F\u044E\u0442\u044C\u0441\u044F
+        \u0432\u0434\u0432\u0456\u0447\u0456 \u0448\u0432\u0438\u0434\u0448\u0435"
+    - key: mutator_blitz_name
+      text: "\u0411\u043B\u0456\u0446"
+    - key: mutator_bloodlust_desc
+      text: "\u0428\u043A\u043E\u0434\u0430 \u0432\u043E\u0440\u043E\u0433\u0456\u0432
+        +30%"
+    - key: mutator_bloodlust_name
+      text: "\u041A\u0440\u043E\u0432\u043E\u0436\u0430\u0434\u043D\u0456\u0441\u0442\u044C"
+    - key: mutator_colossus_desc
+      text: "\u0412\u043E\u0440\u043E\u0433\u0438 \u043D\u0430 30% \u0431\u0456\u043B\u044C\u0448\u0456
+        \u0442\u0430 \u043D\u0430 30% \u043C\u0456\u0446\u043D\u0456\u0448\u0456"
+    - key: mutator_colossus_name
+      text: "\u041A\u043E\u043B\u043E\u0441"
+    - key: mutator_erosion_desc
+      text: "\u0411\u0443\u0434\u0456\u0432\u043B\u0456 \u0432\u0442\u0440\u0430\u0447\u0430\u044E\u0442\u044C
+        3 \u043C\u0456\u0446\u043D\u043E\u0441\u0442\u0456 \u0437\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0443
+        \u0432\u043D\u043E\u0447\u0456"
+    - key: mutator_erosion_name
+      text: "\u0415\u0440\u043E\u0437\u0456\u044F"
+    - key: mutator_fortified_desc
+      text: "\u0412\u043E\u0440\u043E\u0433\u0438 \u043E\u0442\u0440\u0438\u043C\u0443\u044E\u0442\u044C
+        \u043D\u0430 25% \u043C\u0435\u043D\u0448\u0435 \u0448\u043A\u043E\u0434\u0438"
+    - key: mutator_fortified_name
+      text: "\u0423\u043A\u0440\u0456\u043F\u043B\u0435\u043D\u0456"
+    - key: mutator_ghost_blast_desc
+      text: "\u0423\u0431\u0438\u0442\u0456 \u0432\u043E\u0440\u043E\u0433\u0438
+        \u0432\u0438\u0431\u0443\u0445\u0430\u044E\u0442\u044C, \u043F\u043E\u0448\u043A\u043E\u0434\u0436\u0443\u044E\u0447\u0438
+        \u0441\u0443\u0441\u0456\u0434\u043D\u0456 \u0431\u0443\u0434\u0456\u0432\u043B\u0456"
+    - key: mutator_ghost_blast_name
+      text: "\u041F\u0440\u0438\u0432\u0438\u0434\u043D\u0438\u0439 \u0432\u0438\u0431\u0443\u0445"
+    - key: mutator_greed_desc
+      text: "\u0426\u0456\u043D\u0438 \u043D\u0430 \u0431\u0443\u0434\u0456\u0432\u043B\u0456
+        \u0442\u0430 \u043F\u043E\u043A\u0440\u0430\u0449\u0435\u043D\u043D\u044F
+        +25%"
+    - key: mutator_greed_name
+      text: "\u0416\u0430\u0434\u0456\u0431\u043D\u0456\u0441\u0442\u044C"
+    - key: mutator_hardened_rock_desc
+      text: "\u041A\u043E\u043F\u0430\u043D\u043D\u044F \u043F\u043E\u0432\u0456\u043B\u044C\u043D\u0456\u0448\u0435
+        \u043D\u0430 25%"
+    - key: mutator_hardened_rock_name
+      text: "\u0417\u0430\u0433\u0430\u0440\u0442\u043E\u0432\u0430\u043D\u0430 \u043F\u043E\u0440\u043E\u0434\u0430"
+    - key: mutator_life_steal_desc
+      text: "\u0412\u043E\u0440\u043E\u0433\u0438 \u043B\u0456\u043A\u0443\u044E\u0442\u044C\u0441\u044F
+        \u043D\u0430 50% \u0437\u0430\u0432\u0434\u0430\u043D\u043E\u0457 \u0448\u043A\u043E\u0434\u0438"
+    - key: mutator_life_steal_name
+      text: "\u0412\u0438\u043A\u0440\u0430\u0434\u0435\u043D\u043D\u044F \u0436\u0438\u0442\u0442\u044F"
+    - key: mutator_null_fields_desc
+      text: "\u0410\u0443\u0440\u0438 \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u0456
+        \u043D\u0430 \u0446\u044E \u043D\u0456\u0447"
+    - key: mutator_null_fields_name
+      text: "\u041D\u0443\u043B\u044C\u043E\u0432\u0456 \u043F\u043E\u043B\u044F"
+    - key: mutator_overwhelm_desc
+      text: "\u0412\u043E\u0440\u043E\u0433\u0456\u0432 \u0437\u0430 \u0445\u0432\u0438\u043B\u044E
+        +30%"
+    - key: mutator_overwhelm_name
+      text: "\u041F\u0435\u0440\u0435\u0432\u0430\u0433\u0430"
+    - key: mutator_polarity_shift_desc
+      text: "\u0413\u0430\u0440\u043C\u0430\u0442\u0438 \u0432\u0438\u0442\u0440\u0430\u0447\u0430\u044E\u0442\u044C
+        \u0432\u0434\u0432\u0456\u0447\u0456 \u0431\u0456\u043B\u044C\u0448\u0435
+        \u0435\u043D\u0435\u0440\u0433\u0456\u0457"
+    - key: mutator_polarity_shift_name
+      text: "\u0417\u043C\u0456\u043D\u0430 \u043F\u043E\u043B\u044F\u0440\u043D\u043E\u0441\u0442\u0456"
+    - key: mutator_power_failure_desc
+      text: "\u0413\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440\u0438 \u0432\u0438\u0434\u0430\u044E\u0442\u044C
+        \u0432\u0434\u0432\u0456\u0447\u0456 \u043C\u0435\u043D\u0448\u0435 \u0435\u043D\u0435\u0440\u0433\u0456\u0457"
+    - key: mutator_power_failure_name
+      text: "\u0412\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043D\u044F \u0436\u0438\u0432\u043B\u0435\u043D\u043D\u044F"
+    - key: mutator_regeneration_desc
+      text: "\u0412\u043E\u0440\u043E\u0433\u0438 \u0432\u0456\u0434\u043D\u043E\u0432\u043B\u044E\u044E\u0442\u044C
+        1% \u043C\u0456\u0446\u043D\u043E\u0441\u0442\u0456 \u0437\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0443"
+    - key: mutator_regeneration_name
+      text: "\u0420\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0456\u044F"
+    - key: mutator_sandstorm_desc
+      text: "\u0428\u0432\u0438\u0434\u043A\u0456\u0441\u0442\u044C \u0433\u0440\u0430\u0432\u0446\u044F
+        -30%"
+    - key: mutator_sandstorm_name
+      text: "\u041F\u0456\u0449\u0430\u043D\u0430 \u0431\u0443\u0440\u044F"
+    - key: mutator_short_sighted_desc
+      text: "\u0414\u0430\u043B\u044C\u043D\u0456\u0441\u0442\u044C \u0433\u0430\u0440\u043C\u0430\u0442
+        -25%"
+    - key: mutator_short_sighted_name
+      text: "\u0411\u043B\u0438\u0437\u043E\u0440\u0443\u043A\u0456"
+    - key: mutator_speed_demons_desc
+      text: "\u0428\u0432\u0438\u0434\u043A\u0456\u0441\u0442\u044C \u0432\u043E\u0440\u043E\u0433\u0456\u0432
+        +40%"
+    - key: mutator_speed_demons_name
+      text: "\u0414\u0435\u043C\u043E\u043D\u0438 \u0448\u0432\u0438\u0434\u043A\u043E\u0441\u0442\u0456"
+    - key: mutator_starvation_desc
+      text: "\u0412\u0438\u0442\u0440\u0438\u0432\u0430\u043B\u0456\u0441\u0442\u044C
+        \u0432\u0438\u0442\u0440\u0430\u0447\u0430\u0454\u0442\u044C\u0441\u044F
+        \u0432\u0434\u0432\u0456\u0447\u0456 \u0448\u0432\u0438\u0434\u0448\u0435
+        \u0456 \u0432\u0434\u0432\u0456\u0447\u0456 \u043F\u043E\u0432\u0456\u043B\u044C\u043D\u0456\u0448\u0435
+        \u0432\u0456\u0434\u043D\u043E\u0432\u043B\u044E\u0454\u0442\u044C\u0441\u044F"
+    - key: mutator_starvation_name
+      text: "\u0412\u0438\u0441\u043D\u0430\u0436\u0435\u043D\u043D\u044F"
+    - key: mutator_swarm_desc
+      text: "\u0412\u043E\u0440\u043E\u0433\u0456\u0432 +50%, \u0430\u043B\u0435
+        \u043A\u043E\u0436\u0435\u043D \u043D\u0430 40% \u0441\u043B\u0430\u0431\u0448\u0438\u0439"
+    - key: mutator_swarm_name
+      text: "\u0420\u0456\u0439"
+    - key: mutator_thick_hide_desc
+      text: "\u041C\u0456\u0446\u043D\u0456\u0441\u0442\u044C \u0432\u043E\u0440\u043E\u0433\u0456\u0432
+        +50%"
+    - key: mutator_thick_hide_name
+      text: "\u0413\u0440\u0443\u0431\u0430 \u0448\u043A\u0456\u0440\u0430"
+    - key: mutator_toxic_sludge_desc
+      text: "\u0429\u0438\u0442\u0438 \u0431\u0443\u0434\u0456\u0432\u0435\u043B\u044C
+        \u0432\u0456\u0434\u043D\u043E\u0432\u043B\u044E\u044E\u0442\u044C\u0441\u044F
+        \u0432\u0442\u0440\u0438\u0447\u0456 \u043F\u043E\u0432\u0456\u043B\u044C\u043D\u0456\u0448\u0435"
+    - key: mutator_toxic_sludge_name
+      text: "\u0422\u043E\u043A\u0441\u0438\u0447\u043D\u0430 \u0442\u0438\u043D\u0430"
+    - key: mutator_venom_fangs_desc
+      text: "\u0410\u0442\u0430\u043A\u0438 \u0432\u043E\u0440\u043E\u0433\u0456\u0432
+        \u0456\u0433\u043D\u043E\u0440\u0443\u044E\u0442\u044C \u0449\u0438\u0442\u0438
+        \u0431\u0443\u0434\u0456\u0432\u0435\u043B\u044C"
+    - key: mutator_venom_fangs_name
+      text: "\u041E\u0442\u0440\u0443\u0439\u043D\u0456 \u0456\u043A\u043B\u0430"
+    - key: mutator_warlord_desc
+      text: "\u041C\u0456\u0446\u043D\u0456\u0441\u0442\u044C \u0431\u043E\u0441\u0430
+        +100%"
+    - key: mutator_warlord_name
+      text: "\u0412\u043E\u0454\u043D\u0430\u0447\u0430\u043B\u044C\u043D\u0438\u043A"
+    - key: ore_amethyst
+      text: "\u0410\u043C\u0435\u0442\u0438\u0441\u0442"
+    - key: ore_calcite
+      text: "\u041A\u0430\u043B\u044C\u0446\u0438\u0442"
+    - key: ore_lapis
+      text: "\u041B\u0430\u0437\u0443\u0440\u0438\u0442"
+    - key: ore_malachite
+      text: "\u041C\u0430\u043B\u0430\u0445\u0438\u0442"
+    - key: ore_none
+      text: "\u041D\u0435\u043C\u0430\u0454"
+    - key: ore_ruby
+      text: "\u0420\u0443\u0431\u0456\u043D"
+    - key: ore_sulfur
+      text: "\u0421\u0456\u0440\u043A\u0430"
+    - key: tutorial_step_0
+      text: "\u0417\u043C\u0456\u043D\u0430 \u043F\u043E\u0447\u0430\u043B\u0430\u0441\u044F,
+        \u0448\u0430\u0445\u0442\u0430\u0440\u044E. \u041F\u043E\u043A\u0438 \u0441\u0432\u0456\u0442\u043B\u043E
+        \u2014 \u043A\u043E\u043F\u0430\u0439 \u0456 \u0431\u0443\u0434\u0443\u0439.\n\u041A\u043E\u043B\u0438
+        \u0441\u0442\u0435\u043C\u043D\u0456\u0454 \u2014 \u0442\u0440\u0438\u043C\u0430\u0439\u0441\u044F."
+    - key: tutorial_step_1
+      text: "\u0420\u0443\u0445\u0430\u0439\u0441\u044F \u2014 WASD \u0430\u0431\u043E
+        \u0441\u0442\u0440\u0456\u043B\u043A\u0438."
+    - key: tutorial_step_2
+      text: "\u0417\u0430\u0442\u0438\u0441\u043D\u0438 \u043B\u0456\u0432\u0443
+        \u043A\u043D\u043E\u043F\u043A\u0443 \u043C\u0438\u0448\u0456 \u043D\u0430
+        \u043F\u043E\u0440\u043E\u0434\u0456 \u2014 \u0434\u043E\u0431\u0443\u0432\u0430\u0439
+        \u0457\u0457.\n\u0420\u0443\u0434\u0438 \u2014 \u0442\u0432\u043E\u0454 \u0431\u0430\u0433\u0430\u0442\u0441\u0442\u0432\u043E."
+    - key: tutorial_step_3
+      text: "\u0417\u0434\u043E\u0431\u0438\u0447 \u043D\u0430\u043A\u043E\u043F\u0438\u0447\u0443\u0454\u0442\u044C\u0441\u044F
+        \u043D\u0430 \u043F\u0430\u043D\u0435\u043B\u0456 \u0440\u0435\u0441\u0443\u0440\u0441\u0456\u0432."
+    - key: tutorial_step_4
+      text: "\u0412\u0456\u0434\u043A\u0440\u0438\u0439 \u043C\u0435\u043D\u044E
+        \u0431\u0443\u0434\u0456\u0432\u043D\u0438\u0446\u0442\u0432\u0430 \u0442\u0430
+        \u043F\u043E\u0441\u0442\u0430\u0432 \u0431\u0443\u0434\u0456\u0432\u043B\u044E.\n\u0417\u043D\u043E\u0441
+        \u043F\u043E\u0432\u0435\u0440\u043D\u0435 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0443
+        \u0440\u0435\u0441\u0443\u0440\u0441\u0456\u0432 \u2014 \u043D\u0435 \u0431\u0456\u0439\u0441\u044F
+        \u043F\u043E\u043C\u0438\u043B\u044F\u0442\u0438\u0441\u044F."
+    - key: tutorial_step_5
+      text: "\u0427\u0430\u0441 \u0456\u0434\u0435. \u041D\u0435 \u0437\u0430\u0431\u0443\u0434\u044C
+        \u043F\u0456\u0434\u0433\u043E\u0442\u0443\u0432\u0430\u0442\u0438 \u043E\u0431\u043E\u0440\u043E\u043D\u0443
+        \u2014 \u0441\u043A\u043E\u0440\u043E \u0441\u0442\u0435\u043C\u043D\u0456\u0454.
+        \u041F\u0430\u0441\u0442\u043A\u0438 \u0437\u0430\u0432\u0434\u0430\u044E\u0442\u044C
+        \u0448\u043A\u043E\u0434\u0438 \u043F\u0440\u0438 \u043D\u0430\u0441\u0442\u0443\u043F\u0430\u043D\u043D\u0456.
+        \u0413\u0430\u0440\u043C\u0430\u0442\u0430\u043C \u0456 \u0446\u0456\u043B\u0438\u0442\u0435\u043B\u044F\u043C
+        \u043F\u043E\u0442\u0440\u0456\u0431\u043D\u0430 \u0435\u043D\u0435\u0440\u0433\u0456\u044F
+        \u0432\u0456\u0434 \u0433\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440\u0456\u0432."
+    - key: tutorial_step_6
+      text: "\u041D\u0456\u0447! \u0412\u043E\u0440\u043E\u0433 \u043D\u0430\u0431\u043B\u0438\u0436\u0430\u0454\u0442\u044C\u0441\u044F.
+        \u0413\u0430\u0440\u043C\u0430\u0442\u0438 \u0441\u0442\u0440\u0456\u043B\u044F\u044E\u0442\u044C
+        \u0441\u0430\u043C\u0456 \u2014\n\u0442\u0432\u043E\u0454 \u0437\u0430\u0432\u0434\u0430\u043D\u043D\u044F
+        \u043D\u0435 \u043F\u0443\u0441\u0442\u0438\u0442\u0438 \u0439\u043E\u0433\u043E
+        \u0434\u043E \u0441\u0435\u0431\u0435."
+    - key: tutorial_step_7
+      text: "\u0421\u0432\u0456\u0442\u0430\u043D\u043E\u043A! \u0428\u0430\u0445\u0442\u0438
+        \u043F\u0440\u0438\u043D\u043E\u0441\u044F\u0442\u044C \u0434\u043E\u0445\u0456\u0434
+        \u0440\u0430\u0437 \u043D\u0430 24 \u0433\u043E\u0434\u0438\u043D\u0438.\n\u041F\u043E\u0441\u0442\u0430\u0432
+        \u0448\u0430\u0445\u0442\u0443 \u0442\u0430 \u0432\u0438\u0431\u0435\u0440\u0438
+        \u0440\u0435\u0441\u0443\u0440\u0441."
+    - key: tutorial_step_8
+      text: "\u0404 \u0439 \u043E\u0441\u043E\u0431\u043B\u0438\u0432\u0456 \u0432\u0435\u0436\u0456
+        \u2014 \u0430\u0443\u0440\u0438: \u0432\u0435\u0436\u0430 \u0449\u0438\u0442\u0456\u0432
+        \u043B\u0430\u0433\u043E\u0434\u0438\u0442\u044C \u0449\u0438\u0442\u0438
+        \u0441\u0443\u0441\u0456\u0434\u043D\u0456\u0445 \u0431\u0443\u0434\u0456\u0432\u0435\u043B\u044C,
+        \u0431\u043E\u0439\u043E\u0432\u0430 \u043F\u043E\u0441\u0438\u043B\u044E\u0454
+        \u0433\u0430\u0440\u043C\u0430\u0442\u0438, \u0430 \u0441\u043F\u043E\u0432\u0456\u043B\u044C\u043D\u044E\u0432\u0430\u043B\u044C\u043D\u0430
+        \u0437\u0430\u0432\u0430\u0436\u0430\u0454 \u0432\u043E\u0440\u043E\u0433\u0430\u043C.\n\u041D\u0430\u0432\u0435\u0434\u0438
+        \u043A\u0443\u0440\u0441\u043E\u0440 \u043D\u0430 \u0456\u043A\u043E\u043D\u043A\u0443,
+        \u0449\u043E\u0431 \u0434\u0456\u0437\u043D\u0430\u0442\u0438\u0441\u044F
+        \u043F\u043E\u0434\u0440\u043E\u0431\u0438\u0446\u0456."
+    - key: tutorial_step_9
+      text: "\u041E\u0441\u043D\u043E\u0432\u0438 \u043E\u0441\u0432\u043E\u0454\u043D\u043E
+        \u2014 \u0434\u0430\u043B\u0456 \u0442\u0438 \u0441\u0430\u043C.\n\u0417
+        \u043A\u043E\u0436\u043D\u043E\u044E \u043D\u0456\u0447\u0447\u044E \u0432\u0441\u0435
+        \u0433\u0430\u0440\u044F\u0447\u0456\u0448\u0435. \u0423\u0434\u0430\u0447\u0456
+        \u043D\u0430 \u0437\u043C\u0456\u043D\u0456, \u0448\u0430\u0445\u0442\u0430\u0440\u044E!"
+    - key: ui_audio_settings
+      text: "\u041D\u0430\u043B\u0430\u0448\u0442\u0443\u0432\u0430\u043D\u043D\u044F
+        \u0437\u0432\u0443\u043A\u0443"
+    - key: ui_build
+      text: "\u0411\u0443\u0434\u0443\u0432\u0430\u0442\u0438"
+    - key: ui_cost_prefix
+      text: "\u0426\u0456\u043D\u0430: "
+    - key: ui_free
+      text: "\u0411\u0435\u0437\u043A\u043E\u0448\u0442\u043E\u0432\u043D\u043E"
+    - key: ui_language
+      text: "\u041C\u043E\u0432\u0430"
+    - key: ui_level
+      text: "\u0420\u0456\u0432\u0435\u043D\u044C {0} / {1}"
+    - key: ui_max
+      text: "\u041C\u0430\u043A\u0441"
+    - key: ui_mine
+      text: "\u0428\u0430\u0445\u0442\u0430"
+    - key: ui_mines_count
+      text: "\u0428\u0430\u0445\u0442\u0438: {0}/{1}"
+    - key: ui_mutator_title
+      text: "\u041C\u0443\u0442\u0430\u0442\u043E\u0440\u0438 \u0446\u0456\u0454\u0457
+        \u043D\u043E\u0447\u0456:"
+    - key: ui_pause
+      text: "\u041F\u0430\u0443\u0437\u0430"
+    - key: ui_quit_game
+      text: "\u0412\u0438\u0439\u0442\u0438 \u0437 \u0433\u0440\u0438"
+    - key: ui_quit_to_menu
+      text: "\u0412\u0438\u0439\u0442\u0438 \u0432 \u0433\u043E\u043B\u043E\u0432\u043D\u0435
+        \u043C\u0435\u043D\u044E"
+    - key: ui_reset_tutorial
+      text: "\u0421\u043A\u0438\u043D\u0443\u0442\u0438 \u043D\u0430\u0432\u0447\u0430\u043D\u043D\u044F"
+    - key: ui_reset_tutorial_done
+      text: "\u0421\u043A\u0438\u043D\u0443\u0442\u043E!\n\u041F\u0435\u0440\u0435\u0437\u0430\u043F\u0443\u0441\u0442\u0438
+        \u0433\u0440\u0443,\n\u0449\u043E\u0431 \u043F\u0440\u043E\u0439\u0442\u0438
+        \u0437\u043D\u043E\u0432\u0443"
+    - key: ui_restart
+      text: "\u0421\u043F\u043E\u0447\u0430\u0442\u043A\u0443"
+    - key: ui_resume
+      text: "\u041F\u0440\u043E\u0434\u043E\u0432\u0436\u0438\u0442\u0438"
+    - key: ui_skip_day
+      text: "\u041F\u0440\u043E\u043F\u0443\u0441\u0442\u0438\u0442\u0438 \u0434\u0435\u043D\u044C"
+    - key: ui_skip_tutorial
+      text: "\u041F\u0440\u043E\u043F\u0443\u0441\u0442\u0438\u0442\u0438 \u043D\u0430\u0432\u0447\u0430\u043D\u043D\u044F"
+    - key: ui_start_game
+      text: "\u041F\u043E\u0447\u0430\u0442\u0438 \u0433\u0440\u0443"
+    - key: ui_upgrade_btn
+      text: "\u041F\u043E\u043A\u0440\u0430\u0449\u0438\u0442\u0438"
+    - key: ui_upgrade_title
+      text: "\u041F\u043E\u043A\u0440\u0430\u0449\u0435\u043D\u043D\u044F"
+    - key: upgrade_bonus_damage
+      text: "+\u0448\u043A\u043E\u0434\u0430: {0}"
+    - key: upgrade_bonus_energy
+      text: "+\u0435\u043D\u0435\u0440\u0433\u0456\u044F: {0}"
+    - key: upgrade_bonus_fire_rate
+      text: "\u0448\u0432\u0438\u0434\u043A\u0456\u0441\u0442\u044C \u0430\u0442\u0430\u043A\u0438:
+        x{0}"
+    - key: upgrade_bonus_hp
+      text: "+\u043C\u0456\u0446\u043D\u0456\u0441\u0442\u044C: {0}"
+    - key: upgrade_bonus_range
+      text: "+\u0434\u0430\u043B\u044C\u043D\u0456\u0441\u0442\u044C: {0}"
+    - key: upgrade_bonus_shield
+      text: "+\u0449\u0438\u0442: {0}"
+  - languageKey: spanish
+    entries:
+    - key: building_cannon
+      text: "Ca\xF1\xF3n"
+    - key: building_damage_aura_tower
+      text: Torre de combate
+    - key: building_gate
+      text: Puerta
+    - key: building_generator
+      text: Generador
+    - key: building_healer
+      text: Sanador
+    - key: building_mine
+      text: Mina
+    - key: building_shield_aura_tower
+      text: Torre de escudos
+    - key: building_slowness_aura_tower
+      text: "Torre de ralentizaci\xF3n"
+    - key: building_spikes_trap
+      text: "Trampa de p\xFAas"
+    - key: building_storage
+      text: "Almac\xE9n"
+    - key: building_wall
+      text: Muro
+    - key: gameover_lose_title
+      text: DERROTA
+    - key: gameover_stat_blocks
+      text: "Bloques extra\xEDdos: {0}"
+    - key: gameover_stat_kills
+      text: 'Enemigos eliminados: {0}'
+    - key: gameover_stat_nights
+      text: 'Noches sobrevividas: {0}'
+    - key: gameover_stat_resources
+      text: 'Recursos recolectados:'
+    - key: gameover_subtitle_lose
+      text: La noche fue demasiado oscura.
+    - key: gameover_subtitle_win
+      text: Sobreviviste a la noche.
+    - key: gameover_win_title
+      text: VICTORIA
+    - key: hint_mine_limit
+      text: "\xA1Se alcanz\xF3 el l\xEDmite de minas!"
+    - key: hud_day
+      text: "D\xCDA {0}"
+    - key: hud_night
+      text: NOCHE {0}
+    - key: hud_nights
+      text: 'Noches: {0}/{1}'
+    - key: income_title
+      text: 'Ingresos de las minas:'
+    - key: language_names
+      text: "Espa\xF1ol"
+    - key: mine_cost
+      text: 'Coste: {0} {1} y {2} de calcita'
+    - key: mine_cost_calcite
+      text: 'Coste: {0} de calcita'
+    - key: mine_cost_l1
+      text: 'Coste nivel 1: {0} de recurso y {1} de calcita'
+    - key: mine_cost_l1_calcite
+      text: 'Coste nivel 1: {0} de calcita'
+    - key: mine_level
+      text: 'Nivel de mina: {0}'
+    - key: mine_produces
+      text: 'Produce: {0} ({1} por noche)'
+    - key: mine_produces_max
+      text: "Produce: {0} ({1} por noche)\n(M\xE1ximo)"
+    - key: mine_select
+      text: 'Elige un recurso para extraer:'
+    - key: mine_selected
+      text: 'Seleccionado: {0}'
+    - key: mutator_avenger_desc
+      text: "Cada enemigo eliminado acelera al resto un 5% (m\xE1x. +100%)"
+    - key: mutator_avenger_name
+      text: Vengador
+    - key: mutator_blackout_desc
+      text: "La noche es m\xE1s oscura de lo normal"
+    - key: mutator_blackout_name
+      text: "Apag\xF3n"
+    - key: mutator_blitz_desc
+      text: "Los enemigos aparecen el doble de r\xE1pido"
+    - key: mutator_blitz_name
+      text: "Rel\xE1mpago"
+    - key: mutator_bloodlust_desc
+      text: "Da\xF1o de los enemigos +30%"
+    - key: mutator_bloodlust_name
+      text: Sed de sangre
+    - key: mutator_colossus_desc
+      text: "Los enemigos son un 30% m\xE1s grandes y un 30% m\xE1s resistentes"
+    - key: mutator_colossus_name
+      text: Coloso
+    - key: mutator_erosion_desc
+      text: Las construcciones pierden 3 PV por segundo de noche
+    - key: mutator_erosion_name
+      text: "Erosi\xF3n"
+    - key: mutator_fortified_desc
+      text: "Los enemigos reciben un 25% menos de da\xF1o"
+    - key: mutator_fortified_name
+      text: Fortificados
+    - key: mutator_ghost_blast_desc
+      text: "Los enemigos abatidos estallan y da\xF1an las construcciones cercanas"
+    - key: mutator_ghost_blast_name
+      text: Estallido fantasma
+    - key: mutator_greed_desc
+      text: "Costes de construcci\xF3n y mejoras +25%"
+    - key: mutator_greed_name
+      text: Codicia
+    - key: mutator_hardened_rock_desc
+      text: "Excavar es un 25% m\xE1s lento"
+    - key: mutator_hardened_rock_name
+      text: Roca endurecida
+    - key: mutator_life_steal_desc
+      text: "Los enemigos se curan un 50% del da\xF1o infligido"
+    - key: mutator_life_steal_name
+      text: Robo de vida
+    - key: mutator_null_fields_desc
+      text: "Las auras est\xE1n desactivadas esta noche"
+    - key: mutator_null_fields_name
+      text: Campos nulos
+    - key: mutator_overwhelm_desc
+      text: Enemigos por oleada +30%
+    - key: mutator_overwhelm_name
+      text: Avasallamiento
+    - key: mutator_polarity_shift_desc
+      text: "Los ca\xF1ones gastan el doble de energ\xEDa"
+    - key: mutator_polarity_shift_name
+      text: Cambio de polaridad
+    - key: mutator_power_failure_desc
+      text: "Los generadores producen la mitad de la energ\xEDa"
+    - key: mutator_power_failure_name
+      text: "Fallo el\xE9ctrico"
+    - key: mutator_regeneration_desc
+      text: Los enemigos recuperan un 1% de PV por segundo
+    - key: mutator_regeneration_name
+      text: "Regeneraci\xF3n"
+    - key: mutator_sandstorm_desc
+      text: Velocidad del jugador -30%
+    - key: mutator_sandstorm_name
+      text: Tormenta de arena
+    - key: mutator_short_sighted_desc
+      text: "Alcance de los ca\xF1ones -25%"
+    - key: mutator_short_sighted_name
+      text: "M\xEDopes"
+    - key: mutator_speed_demons_desc
+      text: Velocidad de los enemigos +40%
+    - key: mutator_speed_demons_name
+      text: Demonios de velocidad
+    - key: mutator_starvation_desc
+      text: "La resistencia se agota el doble de r\xE1pido y se regenera el doble
+        de lento"
+    - key: mutator_starvation_name
+      text: "Inanici\xF3n"
+    - key: mutator_swarm_desc
+      text: "Enemigos +50%, pero cada uno es un 40% m\xE1s d\xE9bil"
+    - key: mutator_swarm_name
+      text: Enjambre
+    - key: mutator_thick_hide_desc
+      text: PV de los enemigos +50%
+    - key: mutator_thick_hide_name
+      text: Piel gruesa
+    - key: mutator_toxic_sludge_desc
+      text: "La regeneraci\xF3n de escudos es 3 veces m\xE1s lenta"
+    - key: mutator_toxic_sludge_name
+      text: "Lodo t\xF3xico"
+    - key: mutator_venom_fangs_desc
+      text: Los ataques enemigos ignoran los escudos de las construcciones
+    - key: mutator_venom_fangs_name
+      text: Colmillos venenosos
+    - key: mutator_warlord_desc
+      text: PV del jefe +100%
+    - key: mutator_warlord_name
+      text: "Se\xF1or de la guerra"
+    - key: ore_amethyst
+      text: Amatista
+    - key: ore_calcite
+      text: Calcita
+    - key: ore_lapis
+      text: "Lapisl\xE1zuli"
+    - key: ore_malachite
+      text: Malaquita
+    - key: ore_none
+      text: Ninguno
+    - key: ore_ruby
+      text: "Rub\xED"
+    - key: ore_sulfur
+      text: Azufre
+    - key: tutorial_step_0
+      text: 'Tu turno ha comenzado, minero. Mientras hay luz: excava y construye.
+
+        Cuando
+        caiga la noche: resiste.'
+    - key: tutorial_step_1
+      text: "Mu\xE9vete \u2014 WASD o las flechas."
+    - key: tutorial_step_2
+      text: "Mant\xE9n pulsado el bot\xF3n izquierdo del rat\xF3n sobre la roca para
+        minarla.\nLos minerales son tu riqueza."
+    - key: tutorial_step_3
+      text: "El bot\xEDn se acumula en el panel de recursos."
+    - key: tutorial_step_4
+      text: "Abre el men\xFA de construcci\xF3n y coloca un edificio.\nAl demolerlo
+        recuperar\xE1s la mitad de los recursos; no temas equivocarte."
+    - key: tutorial_step_5
+      text: "El tiempo corre. No olvides preparar tus defensas: pronto oscurecer\xE1.
+        Las trampas hacen da\xF1o al pisarlas. Los ca\xF1ones y los sanadores necesitan
+        energ\xEDa de los generadores."
+    - key: tutorial_step_6
+      text: "\xA1Anochece! El enemigo se acerca. Los ca\xF1ones disparan solos:\nimpide
+        que lleguen hasta ti."
+    - key: tutorial_step_7
+      text: "\xA1Amanece! Las minas generan ingresos cada 24 horas.\nColoca una mina
+        y elige un recurso."
+    - key: tutorial_step_8
+      text: "Tambi\xE9n hay torres especiales, las auras: la torre de escudos repara
+        los escudos de las estructuras cercanas, la torre de combate potencia los
+        ca\xF1ones y la de ralentizaci\xF3n frena a los enemigos.\nPasa el cursor
+        sobre un icono para m\xE1s detalles."
+    - key: tutorial_step_9
+      text: "Has dominado lo b\xE1sico: de aqu\xED en adelante vas por tu cuenta.\nCada
+        noche ser\xE1 m\xE1s intensa. \xA1Buena suerte en tu turno, minero!"
+    - key: ui_audio_settings
+      text: Ajustes de audio
+    - key: ui_build
+      text: Construir
+    - key: ui_cost_prefix
+      text: 'Coste: '
+    - key: ui_free
+      text: Gratis
+    - key: ui_language
+      text: Idioma
+    - key: ui_level
+      text: Nivel {0} / {1}
+    - key: ui_max
+      text: "M\xE1ximo"
+    - key: ui_mine
+      text: Mina
+    - key: ui_mines_count
+      text: 'Minas: {0}/{1}'
+    - key: ui_mutator_title
+      text: 'Mutadores de esta noche:'
+    - key: ui_pause
+      text: Pausa
+    - key: ui_quit_game
+      text: Salir del juego
+    - key: ui_quit_to_menu
+      text: "Salir al men\xFA principal"
+    - key: ui_reset_tutorial
+      text: Reiniciar tutorial
+    - key: ui_reset_tutorial_done
+      text: "\xA1Reiniciado!\nReinicia el juego\npara volver a jugarlo"
+    - key: ui_restart
+      text: Reiniciar
+    - key: ui_resume
+      text: Continuar
+    - key: ui_skip_day
+      text: "Saltar el d\xEDa"
+    - key: ui_skip_tutorial
+      text: Saltar el tutorial
+    - key: ui_start_game
+      text: Comenzar partida
+    - key: ui_upgrade_btn
+      text: Mejorar
+    - key: ui_upgrade_title
+      text: Mejora
+    - key: upgrade_bonus_damage
+      text: "+da\xF1o: {0}"
+    - key: upgrade_bonus_energy
+      text: "+energ\xEDa: {0}"
+    - key: upgrade_bonus_fire_rate
+      text: 'velocidad de ataque: x{0}'
+    - key: upgrade_bonus_hp
+      text: '+PV: {0}'
+    - key: upgrade_bonus_range
+      text: '+alcance: {0}'
+    - key: upgrade_bonus_shield
+      text: '+escudo: {0}'
+  - languageKey: portuguese
+    entries:
+    - key: building_cannon
+      text: "Canh\xE3o"
+    - key: building_damage_aura_tower
+      text: Torre de combate
+    - key: building_gate
+      text: "Port\xE3o"
+    - key: building_generator
+      text: Gerador
+    - key: building_healer
+      text: Curandeiro
+    - key: building_mine
+      text: Mina
+    - key: building_shield_aura_tower
+      text: Torre de escudo
+    - key: building_slowness_aura_tower
+      text: "Torre de lentid\xE3o"
+    - key: building_spikes_trap
+      text: Armadilha de espinhos
+    - key: building_storage
+      text: "Armaz\xE9m"
+    - key: building_wall
+      text: Parede
+    - key: gameover_lose_title
+      text: DERROTA
+    - key: gameover_stat_blocks
+      text: 'Blocos minerados: {0}'
+    - key: gameover_stat_kills
+      text: 'Inimigos abatidos: {0}'
+    - key: gameover_stat_nights
+      text: 'Noites sobrevividas: {0}'
+    - key: gameover_stat_resources
+      text: 'Recursos coletados:'
+    - key: gameover_subtitle_lose
+      text: A noite foi escura demais.
+    - key: gameover_subtitle_win
+      text: "Voc\xEA sobreviveu \xE0 noite."
+    - key: gameover_win_title
+      text: "VIT\xD3RIA"
+    - key: hint_mine_limit
+      text: Limite de minas atingido!
+    - key: hud_day
+      text: DIA {0}
+    - key: hud_night
+      text: NOITE {0}
+    - key: hud_nights
+      text: 'Noites: {0}/{1}'
+    - key: income_title
+      text: 'Renda das minas:'
+    - key: language_names
+      text: "Portugu\xEAs (Brasil)"
+    - key: mine_cost
+      text: 'Custo: {0} {1} e {2} de calcita'
+    - key: mine_cost_calcite
+      text: 'Custo: {0} de calcita'
+    - key: mine_cost_l1
+      text: "Custo do n\xEDvel 1: {0} de recurso e {1} de calcita"
+    - key: mine_cost_l1_calcite
+      text: "Custo do n\xEDvel 1: {0} de calcita"
+    - key: mine_level
+      text: "N\xEDvel da mina: {0}"
+    - key: mine_produces
+      text: 'Produz: {0} ({1} por noite)'
+    - key: mine_produces_max
+      text: "Produz: {0} ({1} por noite)\n(M\xE1ximo)"
+    - key: mine_select
+      text: 'Escolha um recurso para minerar:'
+    - key: mine_selected
+      text: 'Selecionado: {0}'
+    - key: mutator_avenger_desc
+      text: "Cada inimigo morto deixa os demais 5% mais r\xE1pidos (m\xE1x. +100%)"
+    - key: mutator_avenger_name
+      text: Vingador
+    - key: mutator_blackout_desc
+      text: "A noite est\xE1 mais escura que o normal"
+    - key: mutator_blackout_name
+      text: Blecaute
+    - key: mutator_blitz_desc
+      text: "Os inimigos surgem o dobro mais r\xE1pido"
+    - key: mutator_blitz_name
+      text: "Rel\xE2mpago"
+    - key: mutator_bloodlust_desc
+      text: Dano dos inimigos +30%
+    - key: mutator_bloodlust_name
+      text: Sede de sangue
+    - key: mutator_colossus_desc
+      text: "Os inimigos s\xE3o 30% maiores e 30% mais resistentes"
+    - key: mutator_colossus_name
+      text: Colosso
+    - key: mutator_erosion_desc
+      text: "As constru\xE7\xF5es perdem 3 PV por segundo \xE0 noite"
+    - key: mutator_erosion_name
+      text: "Eros\xE3o"
+    - key: mutator_fortified_desc
+      text: Os inimigos recebem 25% menos de dano
+    - key: mutator_fortified_name
+      text: Fortificados
+    - key: mutator_ghost_blast_desc
+      text: "Inimigos abatidos explodem, danificando constru\xE7\xF5es pr\xF3ximas"
+    - key: mutator_ghost_blast_name
+      text: "Explos\xE3o fantasma"
+    - key: mutator_greed_desc
+      text: "Custos de constru\xE7\xE3o e melhorias +25%"
+    - key: mutator_greed_name
+      text: "Gan\xE2ncia"
+    - key: mutator_hardened_rock_desc
+      text: Cavar fica 25% mais lento
+    - key: mutator_hardened_rock_name
+      text: Rocha endurecida
+    - key: mutator_life_steal_desc
+      text: Os inimigos curam 50% do dano causado
+    - key: mutator_life_steal_name
+      text: Roubo de vida
+    - key: mutator_null_fields_desc
+      text: "As auras est\xE3o desativadas nesta noite"
+    - key: mutator_null_fields_name
+      text: Campos nulos
+    - key: mutator_overwhelm_desc
+      text: Inimigos por onda +30%
+    - key: mutator_overwhelm_name
+      text: Avassalamento
+    - key: mutator_polarity_shift_desc
+      text: "Os canh\xF5es gastam o dobro de energia"
+    - key: mutator_polarity_shift_name
+      text: "Invers\xE3o de polaridade"
+    - key: mutator_power_failure_desc
+      text: Os geradores produzem metade da energia
+    - key: mutator_power_failure_name
+      text: Falha de energia
+    - key: mutator_regeneration_desc
+      text: Os inimigos recuperam 1% dos PV por segundo
+    - key: mutator_regeneration_name
+      text: "Regenera\xE7\xE3o"
+    - key: mutator_sandstorm_desc
+      text: Velocidade do jogador -30%
+    - key: mutator_sandstorm_name
+      text: Tempestade de areia
+    - key: mutator_short_sighted_desc
+      text: "Alcance dos canh\xF5es -25%"
+    - key: mutator_short_sighted_name
+      text: "M\xEDopes"
+    - key: mutator_speed_demons_desc
+      text: Velocidade dos inimigos +40%
+    - key: mutator_speed_demons_name
+      text: "Dem\xF4nios da velocidade"
+    - key: mutator_starvation_desc
+      text: "A resist\xEAncia gasta o dobro e regenera na metade da velocidade"
+    - key: mutator_starvation_name
+      text: "Inani\xE7\xE3o"
+    - key: mutator_swarm_desc
+      text: "Inimigos +50%, mas cada um \xE9 40% mais fraco"
+    - key: mutator_swarm_name
+      text: Enxame
+    - key: mutator_thick_hide_desc
+      text: PV dos inimigos +50%
+    - key: mutator_thick_hide_name
+      text: Pele grossa
+    - key: mutator_toxic_sludge_desc
+      text: "A regenera\xE7\xE3o dos escudos \xE9 3x mais lenta"
+    - key: mutator_toxic_sludge_name
+      text: "Lodo t\xF3xico"
+    - key: mutator_venom_fangs_desc
+      text: "Os ataques inimigos ignoram os escudos das constru\xE7\xF5es"
+    - key: mutator_venom_fangs_name
+      text: Presas venenosas
+    - key: mutator_warlord_desc
+      text: PV do chefe +100%
+    - key: mutator_warlord_name
+      text: Senhor da guerra
+    - key: ore_amethyst
+      text: Ametista
+    - key: ore_calcite
+      text: Calcita
+    - key: ore_lapis
+      text: "Laz\xFAli"
+    - key: ore_malachite
+      text: Malaquita
+    - key: ore_none
+      text: Nenhum
+    - key: ore_ruby
+      text: Rubi
+    - key: ore_sulfur
+      text: Enxofre
+    - key: tutorial_step_0
+      text: "Seu turno come\xE7ou, mineiro. Enquanto h\xE1 luz: escave e construa.\nQuando
+        anoitecer: aguente firme."
+    - key: tutorial_step_1
+      text: "Mova-se \u2014 WASD ou as setas."
+    - key: tutorial_step_2
+      text: "Segure o bot\xE3o esquerdo do mouse sobre a rocha para miner\xE1-la.\nOs
+        min\xE9rios s\xE3o sua riqueza."
+    - key: tutorial_step_3
+      text: "O esp\xF3lio se acumula no painel de recursos."
+    - key: tutorial_step_4
+      text: "Abra o menu de constru\xE7\xE3o e coloque um pr\xE9dio.\nDemoli-lo devolve
+        metade dos recursos \u2014 n\xE3o tenha medo de errar."
+    - key: tutorial_step_5
+      text: "O tempo passa. N\xE3o se esque\xE7a de montar suas defesas \u2014 logo
+        escurecer\xE1. Armadilhas causam dano ao serem pisadas. Canh\xF5es e curandeiros
+        precisam de energia dos geradores."
+    - key: tutorial_step_6
+      text: "Anoiteceu! O inimigo se aproxima. Os canh\xF5es atiram sozinhos:\nsua
+        tarefa \xE9 impedir que cheguem at\xE9 voc\xEA."
+    - key: tutorial_step_7
+      text: 'Amanheceu! As minas geram renda a cada 24 horas.
+
+        Coloque uma
+        mina e escolha um recurso.'
+    - key: tutorial_step_8
+      text: "Tamb\xE9m h\xE1 torres especiais \u2014 as auras: a torre de escudo
+        repara os escudos das constru\xE7\xF5es pr\xF3ximas, a torre de combate fortalece
+        os canh\xF5es e a torre de lentid\xE3o atrapalha os inimigos.\nPasse o cursor
+        sobre um \xEDcone para ver mais detalhes."
+    - key: tutorial_step_9
+      text: "O b\xE1sico foi dominado \u2014 a partir daqui, voc\xEA est\xE1 por
+        conta pr\xF3pria.\nCada noite fica mais intensa. Boa sorte no seu turno,
+        mineiro!"
+    - key: ui_audio_settings
+      text: "Configura\xE7\xF5es de \xE1udio"
+    - key: ui_build
+      text: Construir
+    - key: ui_cost_prefix
+      text: 'Custo: '
+    - key: ui_free
+      text: "Gr\xE1tis"
+    - key: ui_language
+      text: Idioma
+    - key: ui_level
+      text: "N\xEDvel {0} / {1}"
+    - key: ui_max
+      text: "M\xE1x"
+    - key: ui_mine
+      text: Mina
+    - key: ui_mines_count
+      text: 'Minas: {0}/{1}'
+    - key: ui_mutator_title
+      text: 'Mutadores desta noite:'
+    - key: ui_pause
+      text: Pausa
+    - key: ui_quit_game
+      text: Sair do jogo
+    - key: ui_quit_to_menu
+      text: Sair para o menu principal
+    - key: ui_reset_tutorial
+      text: Redefinir tutorial
+    - key: ui_reset_tutorial_done
+      text: "Redefinido!\nReinicie o jogo\npara jog\xE1-lo novamente"
+    - key: ui_restart
+      text: Reiniciar
+    - key: ui_resume
+      text: Retomar
+    - key: ui_skip_day
+      text: Pular o dia
+    - key: ui_skip_tutorial
+      text: Pular o tutorial
+    - key: ui_start_game
+      text: Iniciar jogo
+    - key: ui_upgrade_btn
+      text: Melhorar
+    - key: ui_upgrade_title
+      text: Melhoria
+    - key: upgrade_bonus_damage
+      text: '+dano: {0}'
+    - key: upgrade_bonus_energy
+      text: '+energia: {0}'
+    - key: upgrade_bonus_fire_rate
+      text: 'velocidade de ataque: x{0}'
+    - key: upgrade_bonus_hp
+      text: '+PV: {0}'
+    - key: upgrade_bonus_range
+      text: '+alcance: {0}'
+    - key: upgrade_bonus_shield
+      text: '+escudo: {0}'
+  - languageKey: french
+    entries:
+    - key: building_cannon
+      text: Canon
+    - key: building_damage_aura_tower
+      text: Tour de combat
+    - key: building_gate
+      text: Porte
+    - key: building_generator
+      text: "G\xE9n\xE9rateur"
+    - key: building_healer
+      text: Soigneur
+    - key: building_mine
+      text: Mine
+    - key: building_shield_aura_tower
+      text: Tour de bouclier
+    - key: building_slowness_aura_tower
+      text: Tour de ralentissement
+    - key: building_spikes_trap
+      text: "Pi\xE8ges \xE0 pointes"
+    - key: building_storage
+      text: "Entrep\xF4t"
+    - key: building_wall
+      text: Mur
+    - key: gameover_lose_title
+      text: "D\xC9FAITE"
+    - key: gameover_stat_blocks
+      text: 'Blocs extraits : {0}'
+    - key: gameover_stat_kills
+      text: 'Ennemis abattus : {0}'
+    - key: gameover_stat_nights
+      text: "Nuits surv\xE9cues : {0}"
+    - key: gameover_stat_resources
+      text: "Ressources collect\xE9es :"
+    - key: gameover_subtitle_lose
+      text: "La nuit \xE9tait trop sombre."
+    - key: gameover_subtitle_win
+      text: "Tu as surv\xE9cu \xE0 la nuit."
+    - key: gameover_win_title
+      text: VICTOIRE
+    - key: hint_mine_limit
+      text: Limite de mines atteinte !
+    - key: hud_day
+      text: JOUR {0}
+    - key: hud_night
+      text: NUIT {0}
+    - key: hud_nights
+      text: 'Nuits : {0}/{1}'
+    - key: income_title
+      text: 'Revenus des mines :'
+    - key: language_names
+      text: "Fran\xE7ais"
+    - key: mine_cost
+      text: "Co\xFBt : {0} {1} et {2} de calcite"
+    - key: mine_cost_calcite
+      text: "Co\xFBt : {0} de calcite"
+    - key: mine_cost_l1
+      text: "Co\xFBt du niveau 1 : {0} de ressource et {1} de calcite"
+    - key: mine_cost_l1_calcite
+      text: "Co\xFBt du niveau 1 : {0} de calcite"
+    - key: mine_level
+      text: 'Niveau de la mine : {0}'
+    - key: mine_produces
+      text: 'Produit : {0} ({1} par nuit)'
+    - key: mine_produces_max
+      text: 'Produit : {0} ({1} par nuit)
+
+        (Maximum)'
+    - key: mine_select
+      text: "Choisis une ressource \xE0 extraire :"
+    - key: mine_selected
+      text: "S\xE9lectionn\xE9 : {0}"
+    - key: mutator_avenger_desc
+      text: "Chaque ennemi tu\xE9 rend les autres 5 % plus rapides (max +100 %)"
+    - key: mutator_avenger_name
+      text: Vengeur
+    - key: mutator_blackout_desc
+      text: La nuit est plus sombre que d'habitude
+    - key: mutator_blackout_name
+      text: Blackout
+    - key: mutator_blitz_desc
+      text: Les ennemis apparaissent deux fois plus vite
+    - key: mutator_blitz_name
+      text: "\xC9clair"
+    - key: mutator_bloodlust_desc
+      text: "D\xE9g\xE2ts des ennemis +30 %"
+    - key: mutator_bloodlust_name
+      text: Soif de sang
+    - key: mutator_colossus_desc
+      text: Les ennemis sont 30 % plus grands et 30 % plus coriaces
+    - key: mutator_colossus_name
+      text: Colosse
+    - key: mutator_erosion_desc
+      text: "Les b\xE2timents perdent 3 PV par seconde la nuit"
+    - key: mutator_erosion_name
+      text: "\xC9rosion"
+    - key: mutator_fortified_desc
+      text: "Les ennemis subissent 25 % de d\xE9g\xE2ts en moins"
+    - key: mutator_fortified_name
+      text: "Fortifi\xE9s"
+    - key: mutator_ghost_blast_desc
+      text: "Les ennemis abattus explosent, endommageant les b\xE2timents proches"
+    - key: mutator_ghost_blast_name
+      text: Explosion spectrale
+    - key: mutator_greed_desc
+      text: "Co\xFBts de construction et d'am\xE9lioration +25 %"
+    - key: mutator_greed_name
+      text: "Avidit\xE9"
+    - key: mutator_hardened_rock_desc
+      text: Creuser est 25 % plus lent
+    - key: mutator_hardened_rock_name
+      text: Roche durcie
+    - key: mutator_life_steal_desc
+      text: "Les ennemis se soignent de 50 % des d\xE9g\xE2ts inflig\xE9s"
+    - key: mutator_life_steal_name
+      text: Vol de vie
+    - key: mutator_null_fields_desc
+      text: "Les auras sont d\xE9sactiv\xE9es cette nuit"
+    - key: mutator_null_fields_name
+      text: Champs nuls
+    - key: mutator_overwhelm_desc
+      text: Ennemis par vague +30 %
+    - key: mutator_overwhelm_name
+      text: Submersion
+    - key: mutator_polarity_shift_desc
+      text: "Les canons consomment deux fois plus d'\xE9nergie"
+    - key: mutator_polarity_shift_name
+      text: "Inversion de polarit\xE9"
+    - key: mutator_power_failure_desc
+      text: "Les g\xE9n\xE9rateurs produisent moiti\xE9 moins d'\xE9nergie"
+    - key: mutator_power_failure_name
+      text: Coupure de courant
+    - key: mutator_regeneration_desc
+      text: "Les ennemis r\xE9cup\xE8rent 1 % de PV par seconde"
+    - key: mutator_regeneration_name
+      text: "R\xE9g\xE9n\xE9ration"
+    - key: mutator_sandstorm_desc
+      text: Vitesse du joueur -30 %
+    - key: mutator_sandstorm_name
+      text: "Temp\xEAte de sable"
+    - key: mutator_short_sighted_desc
+      text: "Port\xE9e des canons -25 %"
+    - key: mutator_short_sighted_name
+      text: Myopes
+    - key: mutator_speed_demons_desc
+      text: Vitesse des ennemis +40 %
+    - key: mutator_speed_demons_name
+      text: "D\xE9mons de vitesse"
+    - key: mutator_starvation_desc
+      text: "L'endurance se vide deux fois plus vite et se r\xE9g\xE9n\xE8re deux
+        fois moins vite"
+    - key: mutator_starvation_name
+      text: Inanition
+    - key: mutator_swarm_desc
+      text: Ennemis +50 %, mais chacun est 40 % plus faible
+    - key: mutator_swarm_name
+      text: Essaim
+    - key: mutator_thick_hide_desc
+      text: PV des ennemis +50 %
+    - key: mutator_thick_hide_name
+      text: "Peau \xE9paisse"
+    - key: mutator_toxic_sludge_desc
+      text: "La r\xE9g\xE9n\xE9ration des boucliers est 3 fois plus lente"
+    - key: mutator_toxic_sludge_name
+      text: Boue toxique
+    - key: mutator_venom_fangs_desc
+      text: "Les attaques ennemies ignorent les boucliers des b\xE2timents"
+    - key: mutator_venom_fangs_name
+      text: Crochets venimeux
+    - key: mutator_warlord_desc
+      text: PV du boss +100 %
+    - key: mutator_warlord_name
+      text: Seigneur de guerre
+    - key: ore_amethyst
+      text: "Am\xE9thyste"
+    - key: ore_calcite
+      text: Calcite
+    - key: ore_lapis
+      text: Lapis-lazuli
+    - key: ore_malachite
+      text: Malachite
+    - key: ore_none
+      text: Aucun
+    - key: ore_ruby
+      text: Rubis
+    - key: ore_sulfur
+      text: Soufre
+    - key: tutorial_step_0
+      text: "Ton service a commenc\xE9, mineur. Tant qu'il fait jour : creuse et
+        construis.\nQuand la nuit tombera : tiens bon."
+    - key: tutorial_step_1
+      text: "D\xE9place-toi \u2014 WASD ou les fl\xE8ches."
+    - key: tutorial_step_2
+      text: 'Maintiens le bouton gauche de la souris sur la roche pour l''extraire.
+
+        Les
+        minerais sont ta richesse.'
+    - key: tutorial_step_3
+      text: Le butin s'accumule sur le panneau de ressources.
+    - key: tutorial_step_4
+      text: "Ouvre le menu de construction et place un b\xE2timent.\nLe d\xE9molir
+        rendra la moiti\xE9 des ressources \u2014 n'aie pas peur de faire des erreurs."
+    - key: tutorial_step_5
+      text: "Le temps passe. N'oublie pas de pr\xE9parer tes d\xE9fenses \u2014 il
+        fera bient\xF4t nuit. Les pi\xE8ges infligent des d\xE9g\xE2ts quand on marche
+        dessus. Les canons et les soigneurs ont besoin de l'\xE9nergie des g\xE9n\xE9rateurs."
+    - key: tutorial_step_6
+      text: "La nuit tombe ! L'ennemi approche. Les canons tirent tout seuls :\nemp\xEAche-les
+        d'arriver jusqu'\xE0 toi."
+    - key: tutorial_step_7
+      text: "L'aube ! Les mines g\xE9n\xE8rent des revenus toutes les 24 heures.\nPlace
+        une mine et choisis une ressource."
+    - key: tutorial_step_8
+      text: "Il existe aussi des tours sp\xE9ciales \u2014 les auras : la tour de
+        bouclier r\xE9pare les boucliers des structures proches, la tour de combat
+        renforce les canons et la tour de ralentissement g\xEAne les ennemis.\nSurvole
+        une ic\xF4ne pour plus de d\xE9tails."
+    - key: tutorial_step_9
+      text: "Les bases sont acquises \u2014 d\xE9sormais, tu es seul.\nChaque nuit
+        sera plus intense. Bonne chance pour ton service, mineur !"
+    - key: ui_audio_settings
+      text: "Param\xE8tres audio"
+    - key: ui_build
+      text: Construire
+    - key: ui_cost_prefix
+      text: "Co\xFBt : "
+    - key: ui_free
+      text: Gratuit
+    - key: ui_language
+      text: Langue
+    - key: ui_level
+      text: Niveau {0} / {1}
+    - key: ui_max
+      text: Max
+    - key: ui_mine
+      text: Mine
+    - key: ui_mines_count
+      text: 'Mines : {0}/{1}'
+    - key: ui_mutator_title
+      text: 'Mutateurs de cette nuit :'
+    - key: ui_pause
+      text: Pause
+    - key: ui_quit_game
+      text: Quitter le jeu
+    - key: ui_quit_to_menu
+      text: Retour au menu principal
+    - key: ui_reset_tutorial
+      text: "R\xE9initialiser le tutoriel"
+    - key: ui_reset_tutorial_done
+      text: "R\xE9initialis\xE9 !\nRelance le jeu\npour le rejouer"
+    - key: ui_restart
+      text: Recommencer
+    - key: ui_resume
+      text: Reprendre
+    - key: ui_skip_day
+      text: Passer le jour
+    - key: ui_skip_tutorial
+      text: Passer le tutoriel
+    - key: ui_start_game
+      text: Commencer la partie
+    - key: ui_upgrade_btn
+      text: "Am\xE9liorer"
+    - key: ui_upgrade_title
+      text: "Am\xE9lioration"
+    - key: upgrade_bonus_damage
+      text: "+d\xE9g\xE2ts : {0}"
+    - key: upgrade_bonus_energy
+      text: "+\xE9nergie : {0}"
+    - key: upgrade_bonus_fire_rate
+      text: 'vitesse d''attaque : x{0}'
+    - key: upgrade_bonus_hp
+      text: '+PV : {0}'
+    - key: upgrade_bonus_range
+      text: "+port\xE9e : {0}"
+    - key: upgrade_bonus_shield
+      text: '+bouclier : {0}'
+  - languageKey: german
+    entries:
+    - key: building_cannon
+      text: Kanone
+    - key: building_damage_aura_tower
+      text: Kampfturm
+    - key: building_gate
+      text: Tor
+    - key: building_generator
+      text: Generator
+    - key: building_healer
+      text: Heiler
+    - key: building_mine
+      text: Mine
+    - key: building_shield_aura_tower
+      text: Schildturm
+    - key: building_slowness_aura_tower
+      text: Verlangsamungsturm
+    - key: building_spikes_trap
+      text: Stacheldraht-Falle
+    - key: building_storage
+      text: Lager
+    - key: building_wall
+      text: Wand
+    - key: gameover_lose_title
+      text: NIEDERLAGE
+    - key: gameover_stat_blocks
+      text: "Abgebaute Bl\xF6cke: {0}"
+    - key: gameover_stat_kills
+      text: 'Besiegte Gegner: {0}'
+    - key: gameover_stat_nights
+      text: "\xDCberlebte N\xE4chte: {0}"
+    - key: gameover_stat_resources
+      text: 'Gesammelte Ressourcen:'
+    - key: gameover_subtitle_lose
+      text: Die Nacht war zu dunkel.
+    - key: gameover_subtitle_win
+      text: "Du hast die Nacht \xFCberlebt."
+    - key: gameover_win_title
+      text: SIEG
+    - key: hint_mine_limit
+      text: Minenlimit erreicht!
+    - key: hud_day
+      text: TAG {0}
+    - key: hud_night
+      text: NACHT {0}
+    - key: hud_nights
+      text: "N\xE4chte: {0}/{1}"
+    - key: income_title
+      text: 'Mineneinkommen:'
+    - key: language_names
+      text: Deutsch
+    - key: mine_cost
+      text: 'Kosten: {0} {1} und {2} Kalkit'
+    - key: mine_cost_calcite
+      text: 'Kosten: {0} Kalkit'
+    - key: mine_cost_l1
+      text: 'Kosten Stufe 1: {0} Ressource und {1} Kalkit'
+    - key: mine_cost_l1_calcite
+      text: 'Kosten Stufe 1: {0} Kalkit'
+    - key: mine_level
+      text: 'Minenstufe: {0}'
+    - key: mine_produces
+      text: 'Produziert: {0} ({1} pro Nacht)'
+    - key: mine_produces_max
+      text: 'Produziert: {0} ({1} pro Nacht)
+
+        (Maximum)'
+    - key: mine_select
+      text: "W\xE4hle eine Ressource zum Abbau:"
+    - key: mine_selected
+      text: "Ausgew\xE4hlt: {0}"
+    - key: mutator_avenger_desc
+      text: "Jeder besiegte Feind macht die \xFCbrigen 5% schneller (max. +100%)"
+    - key: mutator_avenger_name
+      text: "R\xE4cher"
+    - key: mutator_blackout_desc
+      text: Die Nacht ist dunkler als sonst
+    - key: mutator_blackout_name
+      text: Blackout
+    - key: mutator_blitz_desc
+      text: Feinde erscheinen doppelt so schnell
+    - key: mutator_blitz_name
+      text: Blitz
+    - key: mutator_bloodlust_desc
+      text: Schaden der Feinde +30%
+    - key: mutator_bloodlust_name
+      text: Blutdurst
+    - key: mutator_colossus_desc
+      text: "Feinde sind 30% gr\xF6\xDFer und 30% z\xE4her"
+    - key: mutator_colossus_name
+      text: Koloss
+    - key: mutator_erosion_desc
+      text: "Geb\xE4ude verlieren nachts 3 LP pro Sekunde"
+    - key: mutator_erosion_name
+      text: Erosion
+    - key: mutator_fortified_desc
+      text: Feinde erleiden 25% weniger Schaden
+    - key: mutator_fortified_name
+      text: Gefestigt
+    - key: mutator_ghost_blast_desc
+      text: "Besiegte Feinde explodieren und besch\xE4digen nahe Geb\xE4ude"
+    - key: mutator_ghost_blast_name
+      text: Geistersprengung
+    - key: mutator_greed_desc
+      text: Bau- und Verbesserungskosten +25%
+    - key: mutator_greed_name
+      text: Gier
+    - key: mutator_hardened_rock_desc
+      text: Das Graben ist 25% langsamer
+    - key: mutator_hardened_rock_name
+      text: "Geh\xE4rtetes Gestein"
+    - key: mutator_life_steal_desc
+      text: Feinde heilen 50% des verursachten Schadens
+    - key: mutator_life_steal_name
+      text: Lebensraub
+    - key: mutator_null_fields_desc
+      text: Auren sind in dieser Nacht deaktiviert
+    - key: mutator_null_fields_name
+      text: Nullfelder
+    - key: mutator_overwhelm_desc
+      text: Feinde pro Welle +30%
+    - key: mutator_overwhelm_name
+      text: "\xDCberw\xE4ltigung"
+    - key: mutator_polarity_shift_desc
+      text: Kanonen verbrauchen doppelt so viel Energie
+    - key: mutator_polarity_shift_name
+      text: "Polarit\xE4tswechsel"
+    - key: mutator_power_failure_desc
+      text: Generatoren erzeugen halb so viel Energie
+    - key: mutator_power_failure_name
+      text: Stromausfall
+    - key: mutator_regeneration_desc
+      text: Feinde heilen 1% ihrer LP pro Sekunde
+    - key: mutator_regeneration_name
+      text: Regeneration
+    - key: mutator_sandstorm_desc
+      text: Spielergeschwindigkeit -30%
+    - key: mutator_sandstorm_name
+      text: Sandsturm
+    - key: mutator_short_sighted_desc
+      text: Reichweite der Kanonen -25%
+    - key: mutator_short_sighted_name
+      text: Kurzsichtig
+    - key: mutator_speed_demons_desc
+      text: Geschwindigkeit der Feinde +40%
+    - key: mutator_speed_demons_name
+      text: "Geschwindigkeitsd\xE4monen"
+    - key: mutator_starvation_desc
+      text: Ausdauer verbraucht sich doppelt so schnell und regeneriert doppelt so
+        langsam
+    - key: mutator_starvation_name
+      text: Auszehrung
+    - key: mutator_swarm_desc
+      text: "Feinde +50%, aber jeder ist 40% schw\xE4cher"
+    - key: mutator_swarm_name
+      text: Schwarm
+    - key: mutator_thick_hide_desc
+      text: LP der Feinde +50%
+    - key: mutator_thick_hide_name
+      text: Dickes Fell
+    - key: mutator_toxic_sludge_desc
+      text: Die Schildregeneration ist 3x langsamer
+    - key: mutator_toxic_sludge_name
+      text: Giftschlamm
+    - key: mutator_venom_fangs_desc
+      text: "Feindliche Angriffe ignorieren die Schilde der Geb\xE4ude"
+    - key: mutator_venom_fangs_name
+      text: "Giftz\xE4hne"
+    - key: mutator_warlord_desc
+      text: LP des Bosses +100%
+    - key: mutator_warlord_name
+      text: Kriegsherr
+    - key: ore_amethyst
+      text: Amethyst
+    - key: ore_calcite
+      text: Kalkit
+    - key: ore_lapis
+      text: Lapislazuli
+    - key: ore_malachite
+      text: Malachit
+    - key: ore_none
+      text: Keine
+    - key: ore_ruby
+      text: Rubin
+    - key: ore_sulfur
+      text: Schwefel
+    - key: tutorial_step_0
+      text: 'Deine Schicht hat begonnen, Bergmann. Solange es hell ist: grabe und
+        baue.
+
+        Wenn es dunkel wird: halte durch.'
+    - key: tutorial_step_1
+      text: "Bewege dich \u2014 WASD oder die Pfeiltasten."
+    - key: tutorial_step_2
+      text: "Halte die linke Maustaste auf dem Gestein gedr\xFCckt, um es abzubauen.\nErze
+        sind dein Reichtum."
+    - key: tutorial_step_3
+      text: Die Beute sammelt sich im Ressourcen-Panel.
+    - key: tutorial_step_4
+      text: "\xD6ffne das Baum-Men\xFC und platziere ein Geb\xE4ude.\nBeim Abriss
+        erh\xE4lst du die H\xE4lfte der Ressourcen zur\xFCck \u2014 hab keine Angst,
+        Fehler zu machen."
+    - key: tutorial_step_5
+      text: "Die Zeit l\xE4uft. Vergiss nicht, deine Verteidigung aufzubauen \u2014
+        es wird bald dunkel. Fallen verursachen Schaden beim Betreten. Kanonen und
+        Heiler ben\xF6tigen Energie von Generatoren."
+    - key: tutorial_step_6
+      text: "Nachtanbruch! Der Feind r\xFCckt n\xE4her. Die Kanonen feuern von selbst
+        \u2014\ndeine Aufgabe ist es, sie nicht zu dir durchkommen zu lassen."
+    - key: tutorial_step_7
+      text: "Morgengrauen! Minen bringen alle 24 Stunden Einkommen.\nPlatziere eine
+        Mine und w\xE4hle eine Ressource."
+    - key: tutorial_step_8
+      text: "Es gibt auch besondere T\xFCrme \u2014 Auren: Der Schildturm repariert
+        die Schilde naher Geb\xE4ude, der Kampfturm verst\xE4rkt Kanonen und der
+        Verlangsamungsturm behindert Feinde.\nBewege den Cursor \xFCber ein Symbol
+        f\xFCr mehr Details."
+    - key: tutorial_step_9
+      text: "Die Grundlagen sind gemeistert \u2014 ab jetzt bist du auf dich gestellt.\nJede
+        Nacht wird h\xE4rter. Viel Gl\xFCck bei deiner Schicht, Bergmann!"
+    - key: ui_audio_settings
+      text: Audioeinstellungen
+    - key: ui_build
+      text: Bauen
+    - key: ui_cost_prefix
+      text: 'Kosten: '
+    - key: ui_free
+      text: Kostenlos
+    - key: ui_language
+      text: Sprache
+    - key: ui_level
+      text: Stufe {0} / {1}
+    - key: ui_max
+      text: Max
+    - key: ui_mine
+      text: Mine
+    - key: ui_mines_count
+      text: 'Minen: {0}/{1}'
+    - key: ui_mutator_title
+      text: 'Mutatoren dieser Nacht:'
+    - key: ui_pause
+      text: Pause
+    - key: ui_quit_game
+      text: Spiel beenden
+    - key: ui_quit_to_menu
+      text: "Zum Hauptmen\xFC"
+    - key: ui_reset_tutorial
+      text: "Tutorial zur\xFCcksetzen"
+    - key: ui_reset_tutorial_done
+      text: "Zur\xFCckgesetzt!\nStarte das Spiel neu,\num es erneut zu spielen"
+    - key: ui_restart
+      text: Neustart
+    - key: ui_resume
+      text: Fortsetzen
+    - key: ui_skip_day
+      text: "Tag \xFCberspringen"
+    - key: ui_skip_tutorial
+      text: "Tutorial \xFCberspringen"
+    - key: ui_start_game
+      text: Spiel starten
+    - key: ui_upgrade_btn
+      text: Verbessern
+    - key: ui_upgrade_title
+      text: Verbesserung
+    - key: upgrade_bonus_damage
+      text: '+Schaden: {0}'
+    - key: upgrade_bonus_energy
+      text: '+Energie: {0}'
+    - key: upgrade_bonus_fire_rate
+      text: 'Angriffstempo: x{0}'
+    - key: upgrade_bonus_hp
+      text: '+LP: {0}'
+    - key: upgrade_bonus_range
+      text: '+Reichweite: {0}'
+    - key: upgrade_bonus_shield
+      text: '+Schild: {0}'
+  - languageKey: italian
+    entries:
+    - key: building_cannon
+      text: Cannone
+    - key: building_damage_aura_tower
+      text: Torre di combattimento
+    - key: building_gate
+      text: Cancello
+    - key: building_generator
+      text: Generatore
+    - key: building_healer
+      text: Guaritore
+    - key: building_mine
+      text: Miniera
+    - key: building_shield_aura_tower
+      text: Torre degli scudi
+    - key: building_slowness_aura_tower
+      text: Torre di rallentamento
+    - key: building_spikes_trap
+      text: Trappola di punte
+    - key: building_storage
+      text: Magazzino
+    - key: building_wall
+      text: Muro
+    - key: gameover_lose_title
+      text: SCONFITTA
+    - key: gameover_stat_blocks
+      text: 'Blocchi estratti: {0}'
+    - key: gameover_stat_kills
+      text: 'Nemici sconfitti: {0}'
+    - key: gameover_stat_nights
+      text: 'Notti sopravvissute: {0}'
+    - key: gameover_stat_resources
+      text: 'Risorse raccolte:'
+    - key: gameover_subtitle_lose
+      text: La notte era troppo buia.
+    - key: gameover_subtitle_win
+      text: Hai sopravvissuto alla notte.
+    - key: gameover_win_title
+      text: VITTORIA
+    - key: hint_mine_limit
+      text: Limite di miniere raggiunto!
+    - key: hud_day
+      text: GIORNO {0}
+    - key: hud_night
+      text: NOTTE {0}
+    - key: hud_nights
+      text: 'Notti: {0}/{1}'
+    - key: income_title
+      text: 'Entrate delle miniere:'
+    - key: language_names
+      text: Italiano
+    - key: mine_cost
+      text: 'Costo: {0} {1} e {2} calcite'
+    - key: mine_cost_calcite
+      text: 'Costo: {0} di calcite'
+    - key: mine_cost_l1
+      text: 'Costo livello 1: {0} risorsa e {1} calcite'
+    - key: mine_cost_l1_calcite
+      text: 'Costo livello 1: {0} di calcite'
+    - key: mine_level
+      text: 'Livello miniera: {0}'
+    - key: mine_produces
+      text: 'Produce: {0} ({1} per notte)'
+    - key: mine_produces_max
+      text: 'Produce: {0} ({1} per notte)
+
+        (Massimo)'
+    - key: mine_select
+      text: 'Scegli una risorsa da estrarre:'
+    - key: mine_selected
+      text: 'Selezionato: {0}'
+    - key: mutator_avenger_desc
+      text: "Ogni nemico ucciso rende gli altri pi\xF9 veloci del 5% (max +100%)"
+    - key: mutator_avenger_name
+      text: Vendicatore
+    - key: mutator_blackout_desc
+      text: "La notte \xE8 pi\xF9 buia del solito"
+    - key: mutator_blackout_name
+      text: Blackout
+    - key: mutator_blitz_desc
+      text: "I nemici compaiono il doppio pi\xF9 velocemente"
+    - key: mutator_blitz_name
+      text: Fulmine
+    - key: mutator_bloodlust_desc
+      text: Danno dei nemici +30%
+    - key: mutator_bloodlust_name
+      text: Sete di sangue
+    - key: mutator_colossus_desc
+      text: "I nemici sono pi\xF9 grandi del 30% e pi\xF9 resistenti del 30%"
+    - key: mutator_colossus_name
+      text: Colosso
+    - key: mutator_erosion_desc
+      text: Le strutture perdono 3 PV al secondo di notte
+    - key: mutator_erosion_name
+      text: Erosione
+    - key: mutator_fortified_desc
+      text: I nemici subiscono il 25% di danno in meno
+    - key: mutator_fortified_name
+      text: Fortificati
+    - key: mutator_ghost_blast_desc
+      text: I nemici uccisi esplodono, danneggiando le strutture vicine
+    - key: mutator_ghost_blast_name
+      text: Esplosione spettrale
+    - key: mutator_greed_desc
+      text: Costi di costruzione e potenziamento +25%
+    - key: mutator_greed_name
+      text: "Avidit\xE0"
+    - key: mutator_hardened_rock_desc
+      text: "Scavare \xE8 pi\xF9 lento del 25%"
+    - key: mutator_hardened_rock_name
+      text: Roccia indurita
+    - key: mutator_life_steal_desc
+      text: I nemici guariscono per il 50% del danno inflitto
+    - key: mutator_life_steal_name
+      text: Rubavita
+    - key: mutator_null_fields_desc
+      text: Le aure sono disattivate per questa notte
+    - key: mutator_null_fields_name
+      text: Campi nulli
+    - key: mutator_overwhelm_desc
+      text: Nemici per ondata +30%
+    - key: mutator_overwhelm_name
+      text: Schiacciamento
+    - key: mutator_polarity_shift_desc
+      text: I cannoni consumano il doppio di energia
+    - key: mutator_polarity_shift_name
+      text: "Inversione di polarit\xE0"
+    - key: mutator_power_failure_desc
+      text: "I generatori producono met\xE0 dell'energia"
+    - key: mutator_power_failure_name
+      text: Blackout elettrico
+    - key: mutator_regeneration_desc
+      text: I nemici recuperano l'1% di PV al secondo
+    - key: mutator_regeneration_name
+      text: Rigenerazione
+    - key: mutator_sandstorm_desc
+      text: "Velocit\xE0 del giocatore -30%"
+    - key: mutator_sandstorm_name
+      text: Tempesta di sabbia
+    - key: mutator_short_sighted_desc
+      text: Gittata dei cannoni -25%
+    - key: mutator_short_sighted_name
+      text: Miei
+    - key: mutator_speed_demons_desc
+      text: "Velocit\xE0 dei nemici +40%"
+    - key: mutator_speed_demons_name
+      text: "Demoni della velocit\xE0"
+    - key: mutator_starvation_desc
+      text: "La stamina si consuma il doppio e si rigenera la met\xE0"
+    - key: mutator_starvation_name
+      text: Deperimento
+    - key: mutator_swarm_desc
+      text: "Nemici +50%, ma ognuno \xE8 pi\xF9 debole del 40%"
+    - key: mutator_swarm_name
+      text: Sciame
+    - key: mutator_thick_hide_desc
+      text: PV dei nemici +50%
+    - key: mutator_thick_hide_name
+      text: Pelle spessa
+    - key: mutator_toxic_sludge_desc
+      text: "La rigenerazione degli scudi \xE8 3 volte pi\xF9 lenta"
+    - key: mutator_toxic_sludge_name
+      text: Fanghi tossici
+    - key: mutator_venom_fangs_desc
+      text: Gli attacchi nemici ignorano gli scudi delle strutture
+    - key: mutator_venom_fangs_name
+      text: Zanne velenose
+    - key: mutator_warlord_desc
+      text: PV del boss +100%
+    - key: mutator_warlord_name
+      text: Signore della guerra
+    - key: ore_amethyst
+      text: Ametista
+    - key: ore_calcite
+      text: Calcite
+    - key: ore_lapis
+      text: Lapislazzuli
+    - key: ore_malachite
+      text: Malachite
+    - key: ore_none
+      text: Nessuno
+    - key: ore_ruby
+      text: Rubino
+    - key: ore_sulfur
+      text: Zolfo
+    - key: tutorial_step_0
+      text: "Il tuo turno \xE8 iniziato, minatore. Finch\xE9 c'\xE8 luce: scava e
+        costruisci.\nQuando cala il buio: resisti."
+    - key: tutorial_step_1
+      text: "Muoviti \u2014 WASD o le frecce."
+    - key: tutorial_step_2
+      text: 'Tieni premuto il tasto sinistro del mouse sulla roccia per estrarla.
+
+        I
+        minerali sono la tua ricchezza.'
+    - key: tutorial_step_3
+      text: Il bottino si accumula nel pannello delle risorse.
+    - key: tutorial_step_4
+      text: "Apri il menu di costruzione e piazza un edificio.\nDemolirlo restituir\xE0
+        met\xE0 delle risorse \u2014 non temere di sbagliare."
+    - key: tutorial_step_5
+      text: "Il tempo scorre. Non dimenticare di preparare le difese \u2014 far\xE0
+        presto buio. Le trappole infliggono danni quando vengono calpestate. I cannoni
+        e i guaritori richiedono energia dai generatori."
+    - key: tutorial_step_6
+      text: "Cala la notte! Il nemico si avvicina. I cannoni sparano da soli:\nil
+        tuo compito \xE8 impedire che arrivino da te."
+    - key: tutorial_step_7
+      text: 'L''alba! Le miniere generano entrate ogni 24 ore.
+
+        Piazza una
+        miniera e scegli una risorsa.'
+    - key: tutorial_step_8
+      text: "Ci sono anche torri speciali \u2014 le aure: la torre degli scudi ripara
+        gli scudi delle strutture vicine, la torre di combattimento potenzia i cannoni
+        e quella di rallentamento ostacola i nemici.\nPassa il cursore su un'icona
+        per altri dettagli."
+    - key: tutorial_step_9
+      text: "Le basi sono acquisite \u2014 da qui in poi sei da solo.\nOgni notte
+        sar\xE0 pi\xF9 intensa. Buona fortuna col tuo turno, minatore!"
+    - key: ui_audio_settings
+      text: Impostazioni audio
+    - key: ui_build
+      text: Costruisci
+    - key: ui_cost_prefix
+      text: 'Costo: '
+    - key: ui_free
+      text: Gratis
+    - key: ui_language
+      text: Lingua
+    - key: ui_level
+      text: Livello {0} / {1}
+    - key: ui_max
+      text: Max
+    - key: ui_mine
+      text: Miniera
+    - key: ui_mines_count
+      text: 'Miniere: {0}/{1}'
+    - key: ui_mutator_title
+      text: 'Mutatori di questa notte:'
+    - key: ui_pause
+      text: Pausa
+    - key: ui_quit_game
+      text: Esci dal gioco
+    - key: ui_quit_to_menu
+      text: Torna al menu principale
+    - key: ui_reset_tutorial
+      text: Azzera tutorial
+    - key: ui_reset_tutorial_done
+      text: 'Azzerato!
+
+        Riavvia il gioco
+
+        per rigiocarlo'
+    - key: ui_restart
+      text: Ricomincia
+    - key: ui_resume
+      text: Riprendi
+    - key: ui_skip_day
+      text: Salta il giorno
+    - key: ui_skip_tutorial
+      text: Salta il tutorial
+    - key: ui_start_game
+      text: Inizia partita
+    - key: ui_upgrade_btn
+      text: Potenzia
+    - key: ui_upgrade_title
+      text: Potenziamento
+    - key: upgrade_bonus_damage
+      text: '+danno: {0}'
+    - key: upgrade_bonus_energy
+      text: '+energia: {0}'
+    - key: upgrade_bonus_fire_rate
+      text: "velocit\xE0 d'attacco: x{0}"
+    - key: upgrade_bonus_hp
+      text: '+PV: {0}'
+    - key: upgrade_bonus_range
+      text: '+gittata: {0}'
+    - key: upgrade_bonus_shield
+      text: '+scudo: {0}'
+  - languageKey: polish
+    entries:
+    - key: building_cannon
+      text: "Dzia\u0142o"
+    - key: building_damage_aura_tower
+      text: "Wie\u017Ca bojowa"
+    - key: building_gate
+      text: Brama
+    - key: building_generator
+      text: Generator
+    - key: building_healer
+      text: Uzdrowiciel
+    - key: building_mine
+      text: Kopalnia
+    - key: building_shield_aura_tower
+      text: "Wie\u017Ca tarcz"
+    - key: building_slowness_aura_tower
+      text: "Wie\u017Ca spowalniaj\u0105ca"
+    - key: building_spikes_trap
+      text: "Pu\u0142apka kolc\xF3w"
+    - key: building_storage
+      text: Magazyn
+    - key: building_wall
+      text: "\u015Aciana"
+    - key: gameover_lose_title
+      text: "PORA\u017BKA"
+    - key: gameover_stat_blocks
+      text: 'Wydobyte bloki: {0}'
+    - key: gameover_stat_kills
+      text: 'Pokonani wrogowie: {0}'
+    - key: gameover_stat_nights
+      text: 'Przetrwane noce: {0}'
+    - key: gameover_stat_resources
+      text: 'Zebrane zasoby:'
+    - key: gameover_subtitle_lose
+      text: "Noc by\u0142a zbyt ciemna."
+    - key: gameover_subtitle_win
+      text: "Przetrwa\u0142e\u015B noc."
+    - key: gameover_win_title
+      text: "ZWYCI\u0118STWO"
+    - key: hint_mine_limit
+      text: "Osi\u0105gni\u0119to limit kopal\u0144!"
+    - key: hud_day
+      text: "DZIE\u0143 {0}"
+    - key: hud_night
+      text: NOC {0}
+    - key: hud_nights
+      text: 'Noce: {0}/{1}'
+    - key: income_title
+      text: "Doch\xF3d kopal\u0144:"
+    - key: language_names
+      text: Polski
+    - key: mine_cost
+      text: 'Koszt: {0} {1} i {2} kalcytu'
+    - key: mine_cost_calcite
+      text: 'Koszt: {0} kalcytu'
+    - key: mine_cost_l1
+      text: 'Koszt 1. poziomu: {0} zasobu i {1} kalcytu'
+    - key: mine_cost_l1_calcite
+      text: 'Koszt 1. poziomu: {0} kalcytu'
+    - key: mine_level
+      text: 'Poziom kopalni: {0}'
+    - key: mine_produces
+      text: 'Produkuje: {0} ({1} na noc)'
+    - key: mine_produces_max
+      text: 'Produkuje: {0} ({1} na noc)
+
+        (Maksimum)'
+    - key: mine_select
+      text: "Wybierz zas\xF3b do wydobycia:"
+    - key: mine_selected
+      text: 'Wybrano: {0}'
+    - key: mutator_avenger_desc
+      text: "Ka\u017Cdy zabity wr\xF3g przyspiesza pozosta\u0142ych o 5% (maks. +100%)"
+    - key: mutator_avenger_name
+      text: "M\u015Bciciel"
+    - key: mutator_blackout_desc
+      text: "Noc jest ciemniejsza ni\u017C zwykle"
+    - key: mutator_blackout_name
+      text: Zaciemnienie
+    - key: mutator_blitz_desc
+      text: "Wrogowie pojawiaj\u0105 si\u0119 dwa razy szybciej"
+    - key: mutator_blitz_name
+      text: "B\u0142yskawica"
+    - key: mutator_bloodlust_desc
+      text: "Obra\u017Cenia wrog\xF3w +30%"
+    - key: mutator_bloodlust_name
+      text: "\u017B\u0105dza krwi"
+    - key: mutator_colossus_desc
+      text: "Wrogowie s\u0105 o 30% wi\u0119ksi i o 30% twardsi"
+    - key: mutator_colossus_name
+      text: Kolos
+    - key: mutator_erosion_desc
+      text: "Budowle trac\u0105 3 HP na sekund\u0119 noc\u0105"
+    - key: mutator_erosion_name
+      text: Erozja
+    - key: mutator_fortified_desc
+      text: "Wrogowie otrzymuj\u0105 o 25% mniej obra\u017Ce\u0144"
+    - key: mutator_fortified_name
+      text: Umocnieni
+    - key: mutator_ghost_blast_desc
+      text: "Zabici wrogowie wybuchaj\u0105, uszkadzaj\u0105c pobliskie budowle"
+    - key: mutator_ghost_blast_name
+      text: Widmowa eksplozja
+    - key: mutator_greed_desc
+      text: Koszty budowania i ulepszania +25%
+    - key: mutator_greed_name
+      text: "Chciwo\u015B\u0107"
+    - key: mutator_hardened_rock_desc
+      text: Kopanie jest o 25% wolniejsze
+    - key: mutator_hardened_rock_name
+      text: "Utwardzona ska\u0142a"
+    - key: mutator_life_steal_desc
+      text: "Wrogowie lec\u0105 si\u0119 za 50% zadanych obra\u017Ce\u0144"
+    - key: mutator_life_steal_name
+      text: "Kradzie\u017C \u017Cycia"
+    - key: mutator_null_fields_desc
+      text: "Aury s\u0105 wy\u0142\u0105czone w t\u0119 noc"
+    - key: mutator_null_fields_name
+      text: Pola zerowe
+    - key: mutator_overwhelm_desc
+      text: "Wrog\xF3w w fali +30%"
+    - key: mutator_overwhelm_name
+      text: "Przyt\u0142oczenie"
+    - key: mutator_polarity_shift_desc
+      text: "Dzia\u0142a zu\u017Cywaj\u0105 dwukrotnie wi\u0119cej energii"
+    - key: mutator_polarity_shift_name
+      text: Zmiana polaryzacji
+    - key: mutator_power_failure_desc
+      text: "Generatory produkuj\u0105 po\u0142ow\u0119 energii"
+    - key: mutator_power_failure_name
+      text: Awaria zasilania
+    - key: mutator_regeneration_desc
+      text: "Wrogowie odzyskuj\u0105 1% HP na sekund\u0119"
+    - key: mutator_regeneration_name
+      text: Regeneracja
+    - key: mutator_sandstorm_desc
+      text: "Szybko\u015B\u0107 gracza -30%"
+    - key: mutator_sandstorm_name
+      text: Burza piaskowa
+    - key: mutator_short_sighted_desc
+      text: "Zasi\u0119g dzia\u0142 -25%"
+    - key: mutator_short_sighted_name
+      text: "Kr\xF3tkowzroczni"
+    - key: mutator_speed_demons_desc
+      text: "Szybko\u015B\u0107 wrog\xF3w +40%"
+    - key: mutator_speed_demons_name
+      text: "Demony szybko\u015Bci"
+    - key: mutator_starvation_desc
+      text: "Stamina zu\u017Cywa si\u0119 dwa razy szybciej i regeneruje dwa razy
+        wolniej"
+    - key: mutator_starvation_name
+      text: Wyniszczenie
+    - key: mutator_swarm_desc
+      text: "Wrog\xF3w +50%, ale ka\u017Cdy jest o 40% s\u0142abszy"
+    - key: mutator_swarm_name
+      text: "R\xF3j"
+    - key: mutator_thick_hide_desc
+      text: "HP wrog\xF3w +50%"
+    - key: mutator_thick_hide_name
+      text: "Gruba sk\xF3ra"
+    - key: mutator_toxic_sludge_desc
+      text: Regeneracja tarcz budowli jest 3x wolniejsza
+    - key: mutator_toxic_sludge_name
+      text: "Toksyczny mu\u0142"
+    - key: mutator_venom_fangs_desc
+      text: "Ataki wrog\xF3w ignoruj\u0105 tarcze budowli"
+    - key: mutator_venom_fangs_name
+      text: "Jadowite k\u0142y"
+    - key: mutator_warlord_desc
+      text: HP bossa +100%
+    - key: mutator_warlord_name
+      text: "W\xF3dz"
+    - key: ore_amethyst
+      text: Ametyst
+    - key: ore_calcite
+      text: Kalcyt
+    - key: ore_lapis
+      text: Lazuryt
+    - key: ore_malachite
+      text: Malachit
+    - key: ore_none
+      text: Brak
+    - key: ore_ruby
+      text: Rubin
+    - key: ore_sulfur
+      text: Siarka
+    - key: tutorial_step_0
+      text: "Twoja zmiana si\u0119 rozpocz\u0119\u0142a, g\xF3rniku. Dop\xF3ki jest
+        jasno: kop i buduj.\nGdy zapadnie ciemno\u015B\u0107 \u2014 trzymaj si\u0119."
+    - key: tutorial_step_1
+      text: "Poruszaj si\u0119 \u2014 WASD lub strza\u0142ki."
+    - key: tutorial_step_2
+      text: "Przytrzymaj lewy przycisk myszy na skale, aby j\u0105 wydoby\u0107.\nRudy
+        to twoje bogactwo."
+    - key: tutorial_step_3
+      text: "\u0141up gromadzi si\u0119 na panelu zasob\xF3w."
+    - key: tutorial_step_4
+      text: "Otw\xF3rz menu budowania i postaw budynek.\nZburzenie zwr\xF3ci po\u0142ow\u0119
+        zasob\xF3w \u2014 nie b\xF3j si\u0119 pope\u0142nia\u0107 b\u0142\u0119d\xF3w."
+    - key: tutorial_step_5
+      text: "Czas p\u0142ynie. Nie zapomnij przygotowa\u0107 obrony \u2014 wkr\xF3tce
+        zrobi si\u0119 ciemno. Pu\u0142apki zadaj\u0105 obra\u017Cenia po wej\u015Bciu
+        na nie. Dzia\u0142a i uzdrowiciele potrzebuj\u0105 energii z generator\xF3w."
+    - key: tutorial_step_6
+      text: "Noc! Wr\xF3g si\u0119 zbli\u017Ca. Dzia\u0142a strzelaj\u0105 same:\ntwoim
+        zadaniem jest niedopuszczenie ich do ciebie."
+    - key: tutorial_step_7
+      text: "\u015Awit! Kopalnie daj\u0105 doch\xF3d raz na 24 godziny.\nPostaw kopalni\u0119
+        i wybierz zas\xF3b."
+    - key: tutorial_step_8
+      text: "S\u0105 te\u017C specjalne wie\u017Ce \u2014 aury: wie\u017Ca tarcz
+        naprawia tarcze pobliskich budowli, bojowa wzmacnia dzia\u0142a, a spowalniaj\u0105ca
+        utrudnia \u017Cycie wrogom.\nNajed\u017A kursorem na ikon\u0119, by zobaczy\u0107
+        szczeg\xF3\u0142y."
+    - key: tutorial_step_9
+      text: "Podstawy opanowane \u2014 od teraz jeste\u015B sam.\nKa\u017Cda noc
+        b\u0119dzie intensywniejsza. Powodzenia na zmianie, g\xF3rniku!"
+    - key: ui_audio_settings
+      text: "Ustawienia d\u017Awi\u0119ku"
+    - key: ui_build
+      text: Buduj
+    - key: ui_cost_prefix
+      text: 'Koszt: '
+    - key: ui_free
+      text: Za darmo
+    - key: ui_language
+      text: "J\u0119zyk"
+    - key: ui_level
+      text: Poziom {0} / {1}
+    - key: ui_max
+      text: Maks.
+    - key: ui_mine
+      text: Kopalnia
+    - key: ui_mines_count
+      text: 'Kopalnie: {0}/{1}'
+    - key: ui_mutator_title
+      text: 'Mutatory tej nocy:'
+    - key: ui_pause
+      text: Pauza
+    - key: ui_quit_game
+      text: "Zako\u0144cz gr\u0119"
+    - key: ui_quit_to_menu
+      text: "Wyjd\u017A do menu g\u0142\xF3wnego"
+    - key: ui_reset_tutorial
+      text: Resetuj samouczek
+    - key: ui_reset_tutorial_done
+      text: "Zresetowano!\nUruchom gr\u0119 ponownie,\naby przej\u015B\u0107 j\u0105
+        od nowa"
+    - key: ui_restart
+      text: Od nowa
+    - key: ui_resume
+      text: "Wzn\xF3w"
+    - key: ui_skip_day
+      text: "Pomi\u0144 dzie\u0144"
+    - key: ui_skip_tutorial
+      text: "Pomi\u0144 samouczek"
+    - key: ui_start_game
+      text: "Rozpocznij gr\u0119"
+    - key: ui_upgrade_btn
+      text: Ulepsz
+    - key: ui_upgrade_title
+      text: Ulepszenie
+    - key: upgrade_bonus_damage
+      text: "+obra\u017Cenia: {0}"
+    - key: upgrade_bonus_energy
+      text: '+energia: {0}'
+    - key: upgrade_bonus_fire_rate
+      text: "szybko\u015B\u0107 ataku: x{0}"
+    - key: upgrade_bonus_hp
+      text: '+HP: {0}'
+    - key: upgrade_bonus_range
+      text: "+zasi\u0119g: {0}"
+    - key: upgrade_bonus_shield
+      text: '+tarcza: {0}'
+  - languageKey: czech
+    entries:
+    - key: building_cannon
+      text: "Kan\xF3n"
+    - key: building_damage_aura_tower
+      text: "Bojov\xE1 v\u011B\u017E"
+    - key: building_gate
+      text: "Br\xE1na"
+    - key: building_generator
+      text: "Gener\xE1tor"
+    - key: building_healer
+      text: "L\xE9\u010Ditel"
+    - key: building_mine
+      text: "D\u016Fl"
+    - key: building_shield_aura_tower
+      text: "V\u011B\u017E \u0161t\xEDt\u016F"
+    - key: building_slowness_aura_tower
+      text: "V\u011B\u017E zpomalen\xED"
+    - key: building_spikes_trap
+      text: Past na hroty
+    - key: building_storage
+      text: Sklad
+    - key: building_wall
+      text: "Ze\u010F"
+    - key: gameover_lose_title
+      text: "POR\xC1\u017DKA"
+    - key: gameover_stat_blocks
+      text: "Vyt\u011B\u017Een\xE9 bloky: {0}"
+    - key: gameover_stat_kills
+      text: "Zlikvidovan\xED nep\u0159\xE1tel\xE9: {0}"
+    - key: gameover_stat_nights
+      text: "P\u0159e\u017Eit\xE9 noci: {0}"
+    - key: gameover_stat_resources
+      text: "Sesb\xEDran\xE9 zdroje:"
+    - key: gameover_subtitle_lose
+      text: "Noc byla p\u0159\xEDli\u0161 temn\xE1."
+    - key: gameover_subtitle_win
+      text: "P\u0159e\u017Eil jsi noc."
+    - key: gameover_win_title
+      text: "V\xDDHRA"
+    - key: hint_mine_limit
+      text: "Dosa\u017Een limit dol\u016F!"
+    - key: hud_day
+      text: DEN {0}
+    - key: hud_night
+      text: NOC {0}
+    - key: hud_nights
+      text: 'Noci: {0}/{1}'
+    - key: income_title
+      text: "P\u0159\xEDjem dol\u016F:"
+    - key: language_names
+      text: "\u010Ce\u0161tina"
+    - key: mine_cost
+      text: 'Cena: {0} {1} a {2} kalcitu'
+    - key: mine_cost_calcite
+      text: 'Cena: {0} kalcitu'
+    - key: mine_cost_l1
+      text: "Cena 1. \xFArovn\u011B: {0} zdroje a {1} kalcitu"
+    - key: mine_cost_l1_calcite
+      text: "Cena 1. \xFArovn\u011B: {0} kalcitu"
+    - key: mine_level
+      text: "\xDArove\u0148 dolu: {0}"
+    - key: mine_produces
+      text: "Vyr\xE1b\xED: {0} ({1} za noc)"
+    - key: mine_produces_max
+      text: "Vyr\xE1b\xED: {0} ({1} za noc)\n(Maximum)"
+    - key: mine_select
+      text: "Vyber zdroj k t\u011B\u017Eb\u011B:"
+    - key: mine_selected
+      text: "Vybr\xE1no: {0}"
+    - key: mutator_avenger_desc
+      text: "Ka\u017Ed\xFD zabit\xFD nep\u0159\xEDtel zrychl\xED ostatn\xED o 5 %
+        (max. +100 %)"
+    - key: mutator_avenger_name
+      text: Mstitel
+    - key: mutator_blackout_desc
+      text: "Noc je tmav\u0161\xED ne\u017E obvykle"
+    - key: mutator_blackout_name
+      text: "Zhasnut\xED"
+    - key: mutator_blitz_desc
+      text: "Nep\u0159\xE1tel\xE9 se objevuj\xED dvakr\xE1t rychleji"
+    - key: mutator_blitz_name
+      text: Blesk
+    - key: mutator_bloodlust_desc
+      text: "Po\u0161kozen\xED nep\u0159\xE1tel +30 %"
+    - key: mutator_bloodlust_name
+      text: "Krvila\u010Dnost"
+    - key: mutator_colossus_desc
+      text: "Nep\u0159\xE1tel\xE9 jsou o 30 % v\u011Bt\u0161\xED a o 30 % odoln\u011Bj\u0161\xED"
+    - key: mutator_colossus_name
+      text: Kolos
+    - key: mutator_erosion_desc
+      text: "Stavby ztr\xE1cej\xED 3 \u017Eivot\u016F za sekundu v noci"
+    - key: mutator_erosion_name
+      text: Eroze
+    - key: mutator_fortified_desc
+      text: "Nep\u0159\xE1tel\xE9 dost\xE1vaj\xED o 25 % m\xE9n\u011B po\u0161kozen\xED"
+    - key: mutator_fortified_name
+      text: "Opevn\u011Bn\xED"
+    - key: mutator_ghost_blast_desc
+      text: "Zabit\xED nep\u0159\xE1tel\xE9 exploduj\xED a po\u0161kod\xED okoln\xED
+        stavby"
+    - key: mutator_ghost_blast_name
+      text: "Duchov\xFD v\xFDbuch"
+    - key: mutator_greed_desc
+      text: "N\xE1klady na stavbu a vylep\u0161en\xED +25 %"
+    - key: mutator_greed_name
+      text: Chamtivost
+    - key: mutator_hardened_rock_desc
+      text: "Kop\xE1n\xED je o 25 % pomalej\u0161\xED"
+    - key: mutator_hardened_rock_name
+      text: "Kalen\xE1 hornina"
+    - key: mutator_life_steal_desc
+      text: "Nep\u0159\xE1tel\xE9 se l\xE9\u010D\xED o 50 % zp\u016Fsoben\xE9ho po\u0161kozen\xED"
+    - key: mutator_life_steal_name
+      text: "Kr\xE1de\u017E \u017Eivota"
+    - key: mutator_null_fields_desc
+      text: "Aury jsou tuto noc deaktivov\xE1ny"
+    - key: mutator_null_fields_name
+      text: "Nulov\xE1 pole"
+    - key: mutator_overwhelm_desc
+      text: "Nep\u0159\xE1tel ve vln\u011B +30 %"
+    - key: mutator_overwhelm_name
+      text: "P\u0159emo\u017Een\xED"
+    - key: mutator_polarity_shift_desc
+      text: "Kan\xF3ny spot\u0159ebuj\xED dvojn\xE1sobnou energii"
+    - key: mutator_polarity_shift_name
+      text: "Zm\u011Bna polarity"
+    - key: mutator_power_failure_desc
+      text: "Gener\xE1tory vyr\xE1b\u011Bj\xED polovinu energie"
+    - key: mutator_power_failure_name
+      text: "V\xFDpadek proudu"
+    - key: mutator_regeneration_desc
+      text: "Nep\u0159\xE1tel\xE9 l\xE9\u010D\xED 1 % \u017Eivot\u016F za sekundu"
+    - key: mutator_regeneration_name
+      text: Regenerace
+    - key: mutator_sandstorm_desc
+      text: "Rychlost hr\xE1\u010De -30 %"
+    - key: mutator_sandstorm_name
+      text: "P\xEDse\u010Dn\xE1 bou\u0159e"
+    - key: mutator_short_sighted_desc
+      text: "Dosah kan\xF3n\u016F -25 %"
+    - key: mutator_short_sighted_name
+      text: "Kr\xE1tkozrac\xED"
+    - key: mutator_speed_demons_desc
+      text: "Rychlost nep\u0159\xE1tel +40 %"
+    - key: mutator_speed_demons_name
+      text: "D\xE9moni rychlosti"
+    - key: mutator_starvation_desc
+      text: "Stamina se vytr\xE1c\xED dvakr\xE1t rychleji a regeneruje dvakr\xE1t
+        pomaleji"
+    - key: mutator_starvation_name
+      text: "Vy\u010Derp\xE1n\xED"
+    - key: mutator_swarm_desc
+      text: "Nep\u0159\xE1tel +50 %, ale ka\u017Ed\xFD je o 40 % slab\u0161\xED"
+    - key: mutator_swarm_name
+      text: Roj
+    - key: mutator_thick_hide_desc
+      text: "\u017Divoty nep\u0159\xE1tel +50 %"
+    - key: mutator_thick_hide_name
+      text: "Tlust\xE1 k\u016F\u017Ee"
+    - key: mutator_toxic_sludge_desc
+      text: "Regenerace \u0161t\xEDt\u016F staveb je 3x pomalej\u0161\xED"
+    - key: mutator_toxic_sludge_name
+      text: "Toxick\xFD kal"
+    - key: mutator_venom_fangs_desc
+      text: "\xDAtoky nep\u0159\xE1tel ignoruj\xED \u0161t\xEDty staveb"
+    - key: mutator_venom_fangs_name
+      text: "Jedovat\xE9 tes\xE1ky"
+    - key: mutator_warlord_desc
+      text: "\u017Divoty bosse +100 %"
+    - key: mutator_warlord_name
+      text: "V\xE1le\u010Dn\xEDk"
+    - key: ore_amethyst
+      text: Ametyst
+    - key: ore_calcite
+      text: Kalcit
+    - key: ore_lapis
+      text: Lazurit
+    - key: ore_malachite
+      text: Malachit
+    - key: ore_none
+      text: "\u017D\xE1dn\xFD"
+    - key: ore_ruby
+      text: "Rub\xEDn"
+    - key: ore_sulfur
+      text: "S\xEDra"
+    - key: tutorial_step_0
+      text: "Tvoje sm\u011Bna za\u010Dala, horn\xEDku. Dokud je sv\u011Btlo: kop
+        a stav.\nKdy\u017E se setm\xED \u2014 vydr\u017E."
+    - key: tutorial_step_1
+      text: "Pohybuj se \u2014 WASD nebo \u0161ipky."
+    - key: tutorial_step_2
+      text: "Podr\u017E lev\xE9 tla\u010D\xEDtko my\u0161i na hornin\u011B, abys
+        ji vyt\u011B\u017Eil.\nRudy jsou tv\xE9 bohatstv\xED."
+    - key: tutorial_step_3
+      text: "Ko\u0159ist se hromad\xED na panelu zdroj\u016F."
+    - key: tutorial_step_4
+      text: "Otev\u0159i stavebn\xED menu a um\xEDsti budovu.\nZbo\u0159en\xED vr\xE1t\xED
+        polovinu zdroj\u016F \u2014 neboj se chyb."
+    - key: tutorial_step_5
+      text: "\u010Cas b\u011B\u017E\xED. Nezapome\u0148 p\u0159ipravit obranu \u2014
+        brzy se stm\xED. Pasti zp\u016Fsobuj\xED po\u0161kozen\xED p\u0159i\u0161l\xE1pnut\xEDm.
+        Kan\xF3ny a l\xE9\u010Ditel\xE9 pot\u0159ebuj\xED energii z gener\xE1tor\u016F."
+    - key: tutorial_step_6
+      text: "Noc! Nep\u0159\xEDtel se bl\xED\u017E\xED. Kan\xF3ny st\u0159\xEDlej\xED
+        samy \u2014\ntv\xFDm \xFAkolem je nedovolit jim dostat se k tob\u011B."
+    - key: tutorial_step_7
+      text: "\xDAsvit! Doly vyd\u011Bl\xE1vaj\xED jednou za 24 hodin.\nUm\xEDsti
+        d\u016Fl a vyber zdroj."
+    - key: tutorial_step_8
+      text: "Existuj\xED i speci\xE1ln\xED v\u011B\u017Ee \u2014 aury: v\u011B\u017E
+        \u0161t\xEDt\u016F opravuje \u0161t\xEDty bl\xEDzk\xFDch staveb, bojov\xE1
+        v\u011B\u017E posiluje kan\xF3ny a v\u011B\u017E zpomalen\xED brzd\xED nep\u0159\xE1tele.\nP\u0159eje\u010F
+        kurzorem p\u0159es ikonu pro v\xEDce podrobnost\xED."
+    - key: tutorial_step_9
+      text: "Z\xE1klady jsou zvl\xE1dnut\xE9 \u2014 od te\u010F jsi s\xE1m.\nKa\u017Ed\xE1
+        noc bude intenzivn\u011Bj\u0161\xED. Hodn\u011B \u0161t\u011Bst\xED ve sm\u011Bn\u011B,
+        horn\xEDku!"
+    - key: ui_audio_settings
+      text: "Nastaven\xED zvuku"
+    - key: ui_build
+      text: "Stav\u011Bt"
+    - key: ui_cost_prefix
+      text: 'Cena: '
+    - key: ui_free
+      text: Zdarma
+    - key: ui_language
+      text: Jazyk
+    - key: ui_level
+      text: "\xDArove\u0148 {0} / {1}"
+    - key: ui_max
+      text: Max
+    - key: ui_mine
+      text: "D\u016Fl"
+    - key: ui_mines_count
+      text: 'Doly: {0}/{1}'
+    - key: ui_mutator_title
+      text: "Mutace t\xE9to noci:"
+    - key: ui_pause
+      text: Pauza
+    - key: ui_quit_game
+      text: "Ukon\u010Dit hru"
+    - key: ui_quit_to_menu
+      text: "Zp\u011Bt do hlavn\xED nab\xEDdky"
+    - key: ui_reset_tutorial
+      text: "Resetovat tutori\xE1l"
+    - key: ui_reset_tutorial_done
+      text: "Resetov\xE1no!\nRestartujte hru,\nabyste ji mohli hr\xE1t znovu"
+    - key: ui_restart
+      text: Znovu
+    - key: ui_resume
+      text: "Pokra\u010Dovat"
+    - key: ui_skip_day
+      text: "P\u0159esko\u010Dit den"
+    - key: ui_skip_tutorial
+      text: "P\u0159esko\u010Dit tutori\xE1l"
+    - key: ui_start_game
+      text: "Za\u010D\xEDt hru"
+    - key: ui_upgrade_btn
+      text: "Vylep\u0161it"
+    - key: ui_upgrade_title
+      text: "Vylep\u0161en\xED"
+    - key: upgrade_bonus_damage
+      text: "+po\u0161kozen\xED: {0}"
+    - key: upgrade_bonus_energy
+      text: '+energie: {0}'
+    - key: upgrade_bonus_fire_rate
+      text: "rychlost \xFAtoku: x{0}"
+    - key: upgrade_bonus_hp
+      text: "+\u017Eivoty: {0}"
+    - key: upgrade_bonus_range
+      text: '+dosah: {0}'
+    - key: upgrade_bonus_shield
+      text: "+\u0161t\xEDt: {0}"
+  - languageKey: hungarian
+    entries:
+    - key: building_cannon
+      text: "\xC1gy\xFA"
+    - key: building_damage_aura_tower
+      text: Harcitorony
+    - key: building_gate
+      text: Kapu
+    - key: building_generator
+      text: "Gener\xE1tor"
+    - key: building_healer
+      text: "Gy\xF3gy\xEDt\xF3"
+    - key: building_mine
+      text: "B\xE1nya"
+    - key: building_shield_aura_tower
+      text: "Pajzstorny\xF3"
+    - key: building_slowness_aura_tower
+      text: "Lass\xEDt\xF3 torony"
+    - key: building_spikes_trap
+      text: "T\xFCsk\xE9s csapda"
+    - key: building_storage
+      text: "Rakt\xE1r"
+    - key: building_wall
+      text: Fal
+    - key: gameover_lose_title
+      text: "VERES\xC9G"
+    - key: gameover_stat_blocks
+      text: 'Kitermelt blokkok: {0}'
+    - key: gameover_stat_kills
+      text: "Legy\u0151z\xF6tt ellens\xE9gek: {0}"
+    - key: gameover_stat_nights
+      text: "T\xFAl\xE9lt \xE9jszak\xE1k: {0}"
+    - key: gameover_stat_resources
+      text: "Begy\u0171jt\xF6tt er\u0151forr\xE1sok:"
+    - key: gameover_subtitle_lose
+      text: "Az \xE9jszaka t\xFAl s\xF6t\xE9t volt."
+    - key: gameover_subtitle_win
+      text: "T\xFAl\xE9lted az \xE9jszak\xE1t."
+    - key: gameover_win_title
+      text: "GY\u0150ZELEM"
+    - key: hint_mine_limit
+      text: "El\xE9rve a b\xE1ny\xE1k hat\xE1ra!"
+    - key: hud_day
+      text: NAP {0}
+    - key: hud_night
+      text: "\xC9J {0}"
+    - key: hud_nights
+      text: "\xC9jszak\xE1k: {0}/{1}"
+    - key: income_title
+      text: "B\xE1nyabev\xE9tel:"
+    - key: language_names
+      text: Magyar
+    - key: mine_cost
+      text: "\xC1r: {0} {1} \xE9s {2} kalcit"
+    - key: mine_cost_calcite
+      text: "\xC1r: {0} kalcit"
+    - key: mine_cost_l1
+      text: "1. szint \xE1ra: {0} er\u0151forr\xE1s \xE9s {1} kalcit"
+    - key: mine_cost_l1_calcite
+      text: "1. szint \xE1ra: {0} kalcit"
+    - key: mine_level
+      text: "B\xE1nya szint: {0}"
+    - key: mine_produces
+      text: "Termel: {0} ({1} \xE9jszak\xE1nk\xE9nt)"
+    - key: mine_produces_max
+      text: "Termel: {0} ({1} \xE9jszak\xE1nk\xE9nt)\n(Maximum)"
+    - key: mine_select
+      text: "V\xE1lassz kitermelend\u0151 er\u0151forr\xE1st:"
+    - key: mine_selected
+      text: "Kiv\xE1lasztva: {0}"
+    - key: mutator_avenger_desc
+      text: "Minden meg\xF6lt ellens\xE9g 5%-kal gyors\xEDtja a t\xF6bbieket (max.
+        +100%)"
+    - key: mutator_avenger_name
+      text: "Bossz\xFA\xE1ll\xF3"
+    - key: mutator_blackout_desc
+      text: "Az \xE9jszaka s\xF6t\xE9tebb a megszokottn\xE1l"
+    - key: mutator_blackout_name
+      text: Blackout
+    - key: mutator_blitz_desc
+      text: "Az ellens\xE9g k\xE9tszeres temp\xF3ban jelenik meg"
+    - key: mutator_blitz_name
+      text: Blitz
+    - key: mutator_bloodlust_desc
+      text: "Az ellens\xE9g sebz\xE9se +30%"
+    - key: mutator_bloodlust_name
+      text: "V\xE9rszomj"
+    - key: mutator_colossus_desc
+      text: "Az ellens\xE9g 30%-kal nagyobb \xE9s 30%-kal sz\xEDv\xF3sabb"
+    - key: mutator_colossus_name
+      text: Kolosszus
+    - key: mutator_erosion_desc
+      text: "Az \xE9p\xFCletek \xE9jjel m\xE1sodpercenk\xE9nt 3 HP-t vesz\xEDtenek"
+    - key: mutator_erosion_name
+      text: "Eri\xF3zi\xF3"
+    - key: mutator_fortified_desc
+      text: "Az ellens\xE9g 25%-kal kevesebb sebz\xE9st szenved"
+    - key: mutator_fortified_name
+      text: "Meger\u0151s\xEDtettek"
+    - key: mutator_ghost_blast_desc
+      text: "A meg\xF6lt ellens\xE9gek felrobbannak \xE9s k\xE1ros\xEDtj\xE1k a k\xF6zeli
+        \xE9p\xFCleteket"
+    - key: mutator_ghost_blast_name
+      text: "Szellemrobban\xE1s"
+    - key: mutator_greed_desc
+      text: "Az \xE9p\xEDt\xE9s \xE9s fejleszt\xE9s \xE1ra +25%"
+    - key: mutator_greed_name
+      text: "Kapzsis\xE1g"
+    - key: mutator_hardened_rock_desc
+      text: "Az \xE1s\xE1s 25%-kal lassabb"
+    - key: mutator_hardened_rock_name
+      text: "Edzett k\u0151zet"
+    - key: mutator_life_steal_desc
+      text: "Az ellens\xE9g a sebz\xE9s 50%-\xE1t gy\xF3gy\xEDtja mag\xE1n"
+    - key: mutator_life_steal_name
+      text: "\xC9letlop\xE1s"
+    - key: mutator_null_fields_desc
+      text: "Az aur\xE1k ki vannak kapcsolva e \xE9jszak\xE1ra"
+    - key: mutator_null_fields_name
+      text: "Null\xE1l\xF3 mez\u0151k"
+    - key: mutator_overwhelm_desc
+      text: "Ellens\xE9g hull\xE1monk\xE9nt +30%"
+    - key: mutator_overwhelm_name
+      text: "T\xFAler\u0151"
+    - key: mutator_polarity_shift_desc
+      text: "Az \xE1gy\xFAk dupla energi\xE1t fogyasztanak"
+    - key: mutator_polarity_shift_name
+      text: "Polarit\xE1sv\xE1lt\xE1s"
+    - key: mutator_power_failure_desc
+      text: "A gener\xE1torok a felennyi energi\xE1t termelik"
+    - key: mutator_power_failure_name
+      text: "\xC1ramkimarad\xE1s"
+    - key: mutator_regeneration_desc
+      text: "Az ellens\xE9g m\xE1sodpercenk\xE9nt a maxim\xE1lis HP 1%-\xE1t gy\xF3gy\xEDtja"
+    - key: mutator_regeneration_name
+      text: "Regener\xE1ci\xF3"
+    - key: mutator_sandstorm_desc
+      text: "A j\xE1t\xE9kos sebess\xE9ge -30%"
+    - key: mutator_sandstorm_name
+      text: Homokvihar
+    - key: mutator_short_sighted_desc
+      text: "Az \xE1gy\xFAk hat\xF3t\xE1vols\xE1ga -25%"
+    - key: mutator_short_sighted_name
+      text: "R\xF6vidl\xE1t\xF3k"
+    - key: mutator_speed_demons_desc
+      text: "Az ellens\xE9g sebess\xE9ge +40%"
+    - key: mutator_speed_demons_name
+      text: "Sebess\xE9gd\xE9monok"
+    - key: mutator_starvation_desc
+      text: "Az \xE1ll\xF3k\xE9pess\xE9g k\xE9tszer gyorsabban fogy \xE9s k\xE9tszer
+        lassabban regener\xE1l\xF3dik"
+    - key: mutator_starvation_name
+      text: "Kimer\xFCl\xE9s"
+    - key: mutator_swarm_desc
+      text: "Ellens\xE9g +50%, de mindegyik 40%-kal gyeng\xE9bb"
+    - key: mutator_swarm_name
+      text: Raj
+    - key: mutator_thick_hide_desc
+      text: "Az ellens\xE9g HP-ja +50%"
+    - key: mutator_thick_hide_name
+      text: "Vastag b\u0151r"
+    - key: mutator_toxic_sludge_desc
+      text: "Az \xE9p\xFCletek pajzsainak regener\xE1ci\xF3ja h\xE1romszor lassabb"
+    - key: mutator_toxic_sludge_name
+      text: "M\xE9rgez\u0151 iszap"
+    - key: mutator_venom_fangs_desc
+      text: "Az ellens\xE9g t\xE1mad\xE1sai figyelmen k\xEDv\xFCl hagyj\xE1k az \xE9p\xFCletek
+        pajzsait"
+    - key: mutator_venom_fangs_name
+      text: "M\xE9rges agyarak"
+    - key: mutator_warlord_desc
+      text: "A f\u0151ellens\xE9g HP-ja +100%"
+    - key: mutator_warlord_name
+      text: "Had\xFAr"
+    - key: ore_amethyst
+      text: Ametiszt
+    - key: ore_calcite
+      text: Kalcit
+    - key: ore_lapis
+      text: Lazurit
+    - key: ore_malachite
+      text: Malachit
+    - key: ore_none
+      text: Nincs
+    - key: ore_ruby
+      text: Rubin
+    - key: ore_sulfur
+      text: "K\xE9n"
+    - key: tutorial_step_0
+      text: "A m\u0171szakod elkezd\u0151d\xF6tt, b\xE1ny\xE1sz. Am\xEDg vil\xE1gos
+        van: \xE1ss \xE9s \xE9p\xEDts.\nHa lesz\xE1ll az \xE9j \u2014 tarts ki."
+    - key: tutorial_step_1
+      text: "Mozogj \u2014 WASD vagy ny\xEDlbillenty\u0171k."
+    - key: tutorial_step_2
+      text: "Tartsd lenyomva a bal eg\xE9rgombot a k\u0151zeten a kitermel\xE9shez.\nAz
+        \xE9rcek a te gazdags\xE1god."
+    - key: tutorial_step_3
+      text: "A zs\xE1km\xE1ny az er\u0151forr\xE1s-panelen gy\u0171lik \xF6ssze."
+    - key: tutorial_step_4
+      text: "Nyisd meg az \xE9p\xEDt\xE9si men\xFCt \xE9s helyezz el egy \xE9p\xFCletet.\nA
+        bont\xE1s visszaadja az er\u0151forr\xE1sok fel\xE9t \u2014 ne f\xE9lj hib\xE1zni."
+    - key: tutorial_step_5
+      text: "Az id\u0151 m\xFAlik. Ne felejtsd el\u0151k\xE9sz\xEDteni a v\xE9delmet
+        \u2014 hamarosan s\xF6t\xE9t lesz. A csapd\xE1k r\xE1l\xE9p\xE9skor sebeznek.
+        Az \xE1gy\xFAknak \xE9s a gy\xF3gy\xEDt\xF3knak gener\xE1torokt\xF3l val\xF3
+        energi\xE1ra van sz\xFCks\xE9g\xFCk."
+    - key: tutorial_step_6
+      text: "\xC9jszaka! Az ellens\xE9g k\xF6zeledik. Az \xE1gy\xFAk magukt\xF3l
+        t\xFCzelnek \u2014\na feladatod, hogy ne jussanak el hozz\xE1d."
+    - key: tutorial_step_7
+      text: "Hajnal! A b\xE1ny\xE1k 24 \xF3r\xE1nk\xE9nt egyszer hoznak bev\xE9telt.\nHelyezz
+        el egy b\xE1ny\xE1t \xE9s v\xE1lassz er\u0151forr\xE1st."
+    - key: tutorial_step_8
+      text: "Vannak k\xFCl\xF6nleges tornyok is \u2014 aur\xE1k: a pajzstorny\xF3
+        jav\xEDtja a k\xF6zeli \xE9p\xFCletek pajzsait, a harcitorony er\u0151s\xEDti
+        az \xE1gy\xFAkat, a lass\xEDt\xF3 torony h\xE1tr\xE1ltatja az ellens\xE9get.\nVidd
+        a kurzort egy ikonra a r\xE9szletek\xE9rt."
+    - key: tutorial_step_9
+      text: "Az alapok elsaj\xE1t\xEDtva \u2014 mostant\xF3l egyed\xFCl vagy.\nMinden
+        \xE9jszaka egyre intenz\xEDvebb. Sok szerencs\xE9t a m\u0171szakodhoz, b\xE1ny\xE1sz!"
+    - key: ui_audio_settings
+      text: "Hangbe\xE1ll\xEDt\xE1sok"
+    - key: ui_build
+      text: "\xC9p\xEDt\xE9s"
+    - key: ui_cost_prefix
+      text: "\xC1r: "
+    - key: ui_free
+      text: Ingyen
+    - key: ui_language
+      text: Nyelv
+    - key: ui_level
+      text: Szint {0} / {1}
+    - key: ui_max
+      text: Max
+    - key: ui_mine
+      text: "B\xE1nya"
+    - key: ui_mines_count
+      text: "B\xE1ny\xE1k: {0}/{1}"
+    - key: ui_mutator_title
+      text: "Mut\xE1torok ma \xE9jjel:"
+    - key: ui_pause
+      text: "Sz\xFCnet"
+    - key: ui_quit_game
+      text: "Kil\xE9p\xE9s a j\xE1t\xE9kb\xF3l"
+    - key: ui_quit_to_menu
+      text: "Vissza a f\u0151men\xFCbe"
+    - key: ui_reset_tutorial
+      text: "Oktat\xF3anyag vissza\xE1ll\xEDt\xE1sa"
+    - key: ui_reset_tutorial_done
+      text: "Vissza\xE1ll\xEDtva!\nInd\xEDtsd \xFAjra a j\xE1t\xE9kot,\nhogy \xFAjra
+        j\xE1thasd"
+    - key: ui_restart
+      text: "\xDAjra"
+    - key: ui_resume
+      text: "Folytat\xE1s"
+    - key: ui_skip_day
+      text: "Nap \xE1tugr\xE1sa"
+    - key: ui_skip_tutorial
+      text: "Oktat\xF3anyag \xE1tugr\xE1sa"
+    - key: ui_start_game
+      text: "J\xE1t\xE9k ind\xEDt\xE1sa"
+    - key: ui_upgrade_btn
+      text: "Fejleszt\xE9s"
+    - key: ui_upgrade_title
+      text: "Fejleszt\xE9s"
+    - key: upgrade_bonus_damage
+      text: "+sebz\xE9s: {0}"
+    - key: upgrade_bonus_energy
+      text: '+energia: {0}'
+    - key: upgrade_bonus_fire_rate
+      text: "t\xE1mad\xE1si sebess\xE9g: x{0}"
+    - key: upgrade_bonus_hp
+      text: '+HP: {0}'
+    - key: upgrade_bonus_range
+      text: "+hat\xF3t\xE1vols\xE1g: {0}"
+    - key: upgrade_bonus_shield
+      text: '+pajzs: {0}'
+  - languageKey: turkish
+    entries:
+    - key: building_cannon
+      text: Top
+    - key: building_damage_aura_tower
+      text: "Sava\u015F Kulesi"
+    - key: building_gate
+      text: "Kap\u0131"
+    - key: building_generator
+      text: "Jenerat\xF6r"
+    - key: building_healer
+      text: "\u015Eifac\u0131"
+    - key: building_mine
+      text: Maden
+    - key: building_shield_aura_tower
+      text: Kalkan Kulesi
+    - key: building_slowness_aura_tower
+      text: "Yava\u015Flatma Kulesi"
+    - key: building_spikes_trap
+      text: "Diken Tuza\u011F\u0131"
+    - key: building_storage
+      text: Depo
+    - key: building_wall
+      text: Duvar
+    - key: gameover_lose_title
+      text: "YEN\u0130LG\u0130"
+    - key: gameover_stat_blocks
+      text: "Kaz\u0131lan blok: {0}"
+    - key: gameover_stat_kills
+      text: "\xD6ld\xFCr\xFClen d\xFC\u015Fman: {0}"
+    - key: gameover_stat_nights
+      text: "Atlat\u0131lan gece: {0}"
+    - key: gameover_stat_resources
+      text: 'Toplanan kaynaklar:'
+    - key: gameover_subtitle_lose
+      text: "Gece fazla karanl\u0131kt\u0131."
+    - key: gameover_subtitle_win
+      text: "Geceyi atlatt\u0131n."
+    - key: gameover_win_title
+      text: ZAFER
+    - key: hint_mine_limit
+      text: "Maden limitine ula\u015F\u0131ld\u0131!"
+    - key: hud_day
+      text: "G\xDCN {0}"
+    - key: hud_night
+      text: GECE {0}
+    - key: hud_nights
+      text: 'Gece: {0}/{1}'
+    - key: income_title
+      text: 'Maden geliri:'
+    - key: language_names
+      text: "T\xFCrk\xE7e"
+    - key: mine_cost
+      text: 'Maliyet: {0} {1} ve {2} Kalsit'
+    - key: mine_cost_calcite
+      text: 'Maliyet: {0} Kalsit'
+    - key: mine_cost_l1
+      text: 'Seviye 1 Maliyeti: {0} Kaynak ve {1} Kalsit'
+    - key: mine_cost_l1_calcite
+      text: 'Seviye 1 Maliyeti: {0} Kalsit'
+    - key: mine_level
+      text: 'Maden Seviyesi: {0}'
+    - key: mine_produces
+      text: "\xDCretir: {0} ({1} gecede)"
+    - key: mine_produces_max
+      text: "\xDCretir: {0} ({1} gecede)\n(Maksimum)"
+    - key: mine_select
+      text: "\xC7\u0131kar\u0131lacak kayna\u011F\u0131 se\xE7:"
+    - key: mine_selected
+      text: "Se\xE7ildi: {0}"
+    - key: mutator_avenger_desc
+      text: "Her \xF6len d\xFC\u015Fman di\u011Ferlerini %5 h\u0131zland\u0131r\u0131r
+        (maks. +%100)"
+    - key: mutator_avenger_name
+      text: "\u0130ntikamc\u0131"
+    - key: mutator_blackout_desc
+      text: "Gece her zamankinden daha karanl\u0131k"
+    - key: mutator_blackout_name
+      text: Karartma
+    - key: mutator_blitz_desc
+      text: "D\xFC\u015Fmanlar iki kat h\u0131zl\u0131 \xE7\u0131kar"
+    - key: mutator_blitz_name
+      text: "Y\u0131ld\u0131r\u0131m"
+    - key: mutator_bloodlust_desc
+      text: "D\xFC\u015Fman hasar\u0131 +%30"
+    - key: mutator_bloodlust_name
+      text: "Kan A\xE7l\u0131\u011F\u0131"
+    - key: mutator_colossus_desc
+      text: "D\xFC\u015Fmanlar %30 daha b\xFCy\xFCk ve %30 daha dayan\u0131kl\u0131"
+    - key: mutator_colossus_name
+      text: "Kolo\u015F"
+    - key: mutator_erosion_desc
+      text: "Binalar geceleri saniyede 3 dayan\u0131kl\u0131l\u0131k kaybeder"
+    - key: mutator_erosion_name
+      text: Erozyon
+    - key: mutator_fortified_desc
+      text: "D\xFC\u015Fmanlar %25 daha az hasar al\u0131r"
+    - key: mutator_fortified_name
+      text: "Tahkimatl\u0131"
+    - key: mutator_ghost_blast_desc
+      text: "\xD6len d\xFC\u015Fmanlar patlar ve yak\u0131ndaki binalara zarar verir"
+    - key: mutator_ghost_blast_name
+      text: "Hayalet Patlamas\u0131"
+    - key: mutator_greed_desc
+      text: "\u0130n\u015Fa ve y\xFCkseltme maliyetleri +%25"
+    - key: mutator_greed_name
+      text: "A\xE7g\xF6zl\xFCl\xFCk"
+    - key: mutator_hardened_rock_desc
+      text: "Kaz\u0131ma %25 daha yava\u015F"
+    - key: mutator_hardened_rock_name
+      text: "Sertle\u015Fmi\u015F Kaya"
+    - key: mutator_life_steal_desc
+      text: "D\xFC\u015Fmanlar verdikleri hasar\u0131n %50'sini iyile\u015Fir"
+    - key: mutator_life_steal_name
+      text: "Can \xC7alma"
+    - key: mutator_null_fields_desc
+      text: "Bu gece auralar devre d\u0131\u015F\u0131"
+    - key: mutator_null_fields_name
+      text: "S\u0131f\u0131rlay\u0131c\u0131 Alanlar"
+    - key: mutator_overwhelm_desc
+      text: "Dalga ba\u015F\u0131na d\xFC\u015Fman +%30"
+    - key: mutator_overwhelm_name
+      text: "Ezici \xDCst\xFCnl\xFCk"
+    - key: mutator_polarity_shift_desc
+      text: Toplar iki kat enerji harcar
+    - key: mutator_polarity_shift_name
+      text: "Kutup De\u011Fi\u015Fimi"
+    - key: mutator_power_failure_desc
+      text: "Jenerat\xF6rler enerjinin yar\u0131s\u0131n\u0131 \xFCretir"
+    - key: mutator_power_failure_name
+      text: Elektrik Kesintisi
+    - key: mutator_regeneration_desc
+      text: "D\xFC\u015Fmanlar saniyede dayan\u0131kl\u0131l\u0131klar\u0131n\u0131n
+        %1'ini iyile\u015Ftirir"
+    - key: mutator_regeneration_name
+      text: Rejenerasyon
+    - key: mutator_sandstorm_desc
+      text: "Oyuncu h\u0131z\u0131 -%30"
+    - key: mutator_sandstorm_name
+      text: "Kum F\u0131rt\u0131nas\u0131"
+    - key: mutator_short_sighted_desc
+      text: Top menzili -%25
+    - key: mutator_short_sighted_name
+      text: Miyopler
+    - key: mutator_speed_demons_desc
+      text: "D\xFC\u015Fman h\u0131z\u0131 +%40"
+    - key: mutator_speed_demons_name
+      text: "H\u0131z \u0130blisleri"
+    - key: mutator_starvation_desc
+      text: "Enerji iki kat h\u0131zl\u0131 t\xFCkenir ve iki kat yava\u015F yenilenir"
+    - key: mutator_starvation_name
+      text: "A\xE7l\u0131k"
+    - key: mutator_swarm_desc
+      text: "D\xFC\u015Fman +%50, ama her biri %40 daha zay\u0131f"
+    - key: mutator_swarm_name
+      text: "S\xFCr\xFC"
+    - key: mutator_thick_hide_desc
+      text: "D\xFC\u015Fman dayan\u0131kl\u0131l\u0131\u011F\u0131 +%50"
+    - key: mutator_thick_hide_name
+      text: "Kal\u0131n Deri"
+    - key: mutator_toxic_sludge_desc
+      text: "Bina kalkanlar\u0131n\u0131n yenilenmesi 3 kat yava\u015F"
+    - key: mutator_toxic_sludge_name
+      text: "Zehirli \xC7amur"
+    - key: mutator_venom_fangs_desc
+      text: "D\xFC\u015Fman sald\u0131r\u0131lar\u0131 bina kalkanlar\u0131n\u0131
+        yok sayar"
+    - key: mutator_venom_fangs_name
+      text: "Zehirli Di\u015Fler"
+    - key: mutator_warlord_desc
+      text: "Patron dayan\u0131kl\u0131l\u0131\u011F\u0131 +%100"
+    - key: mutator_warlord_name
+      text: "Sava\u015F Lordu"
+    - key: ore_amethyst
+      text: Ametist
+    - key: ore_calcite
+      text: Kalsit
+    - key: ore_lapis
+      text: Lazurit
+    - key: ore_malachite
+      text: Malakit
+    - key: ore_none
+      text: Yok
+    - key: ore_ruby
+      text: Yakut
+    - key: ore_sulfur
+      text: "K\xFCk\xFCrt"
+    - key: tutorial_step_0
+      text: "Vardiyan ba\u015Flad\u0131, madenci. I\u015F\u0131k varken: kaz ve in\u015Fa
+        et.\nKaranl\u0131k \xE7\xF6k\xFCnce \u2014 dayan."
+    - key: tutorial_step_1
+      text: "Hareket et \u2014 WASD veya ok tu\u015Flar\u0131."
+    - key: tutorial_step_2
+      text: "Kayay\u0131 kazmak i\xE7in sol fare tu\u015Funu bas\u0131l\u0131 tut.\nCevherler
+        senin zenginli\u011Findir."
+    - key: tutorial_step_3
+      text: Ganimet kaynak panelinde birikir.
+    - key: tutorial_step_4
+      text: "\u0130n\u015Fa men\xFCs\xFCn\xFC a\xE7 ve bir bina yerle\u015Ftir.\nY\u0131kmak
+        kaynaklar\u0131n yar\u0131s\u0131n\u0131 geri verir \u2014 hata yapmaktan
+        korkma."
+    - key: tutorial_step_5
+      text: "Zaman ge\xE7iyor. Savunmay\u0131 kurmay\u0131 unutma \u2014 yak\u0131nda
+        kararacak. Tuzaklar \xFCzerine bas\u0131ld\u0131\u011F\u0131nda hasar verir.
+        Toplar ve \u015Fifac\u0131lar jenerat\xF6rlerden enerji ister."
+    - key: tutorial_step_6
+      text: "Gece! D\xFC\u015Fman yakla\u015F\u0131yor. Toplar kendi kendine ate\u015F
+        eder \u2014\ng\xF6revin sana ula\u015Fmalar\u0131n\u0131 engellemek."
+    - key: tutorial_step_7
+      text: "\u015Eafak! Madenler her 24 saatte bir gelir \xFCretir.\nBir maden yerle\u015Ftir
+        ve bir kaynak se\xE7."
+    - key: tutorial_step_8
+      text: "\xD6zel kuleler de var \u2014 auralar: kalkan kulesi yak\u0131ndaki
+        yap\u0131lar\u0131n kalkanlar\u0131n\u0131 onar\u0131r, sava\u015F kulesi
+        toplar\u0131 g\xFC\xE7lendirir, yava\u015Flatma kulesi d\xFC\u015Fmanlar\u0131
+        engeller.\nDaha fazla ayr\u0131nt\u0131 i\xE7in imleci bir simgenin \xFCzerinde
+        tut."
+    - key: tutorial_step_9
+      text: "Temelleri \xF6\u011Frendin \u2014 bundan sonra kendin i\xE7in.\nHer
+        gece daha zorlu olacak. \u0130yi \u015Fanslar madenci!"
+    - key: ui_audio_settings
+      text: "Ses Ayarlar\u0131"
+    - key: ui_build
+      text: "\u0130n\u015Fa Et"
+    - key: ui_cost_prefix
+      text: 'Maliyet: '
+    - key: ui_free
+      text: "\xDCcretsiz"
+    - key: ui_language
+      text: Dil
+    - key: ui_level
+      text: Seviye {0} / {1}
+    - key: ui_max
+      text: Maks.
+    - key: ui_mine
+      text: Maden
+    - key: ui_mines_count
+      text: 'Madenler: {0}/{1}'
+    - key: ui_mutator_title
+      text: "Bu Gecenin Mutasyonlar\u0131:"
+    - key: ui_pause
+      text: Duraklat
+    - key: ui_quit_game
+      text: "Oyundan \xC7\u0131k"
+    - key: ui_quit_to_menu
+      text: "Ana Men\xFCye D\xF6n"
+    - key: ui_reset_tutorial
+      text: "E\u011Fitimi S\u0131f\u0131rla"
+    - key: ui_reset_tutorial_done
+      text: "S\u0131f\u0131rland\u0131!\nTekrar oynamak i\xE7in\noyunu yeniden ba\u015Flat"
+    - key: ui_restart
+      text: "Yeniden Ba\u015Flat"
+    - key: ui_resume
+      text: Devam Et
+    - key: ui_skip_day
+      text: "G\xFCn\xFC Atla"
+    - key: ui_skip_tutorial
+      text: "E\u011Fitimi Atla"
+    - key: ui_start_game
+      text: "Oyunu Ba\u015Flat"
+    - key: ui_upgrade_btn
+      text: "Y\xFCkselt"
+    - key: ui_upgrade_title
+      text: "Y\xFCkseltme"
+    - key: upgrade_bonus_damage
+      text: '+hasar: {0}'
+    - key: upgrade_bonus_energy
+      text: '+enerji: {0}'
+    - key: upgrade_bonus_fire_rate
+      text: "sald\u0131r\u0131 h\u0131z\u0131: x{0}"
+    - key: upgrade_bonus_hp
+      text: "+dayan\u0131kl\u0131l\u0131k: {0}"
+    - key: upgrade_bonus_range
+      text: '+menzil: {0}'
+    - key: upgrade_bonus_shield
+      text: '+kalkan: {0}'
+  - languageKey: indonesian
+    entries:
+    - key: building_cannon
+      text: Meriam
+    - key: building_damage_aura_tower
+      text: Menara Tempur
+    - key: building_gate
+      text: Gerbang
+    - key: building_generator
+      text: Generator
+    - key: building_healer
+      text: Penyembuh
+    - key: building_mine
+      text: Tambang
+    - key: building_shield_aura_tower
+      text: Menara Perisai
+    - key: building_slowness_aura_tower
+      text: Menara Pelambat
+    - key: building_spikes_trap
+      text: Jebakan Duri
+    - key: building_storage
+      text: Gudang
+    - key: building_wall
+      text: Tembok
+    - key: gameover_lose_title
+      text: KEKALAHAN
+    - key: gameover_stat_blocks
+      text: 'Blok ditambang: {0}'
+    - key: gameover_stat_kills
+      text: 'Musuh dikalahkan: {0}'
+    - key: gameover_stat_nights
+      text: 'Malam yang selamat: {0}'
+    - key: gameover_stat_resources
+      text: 'Sumber daya terkumpul:'
+    - key: gameover_subtitle_lose
+      text: Malam itu terlalu gelap.
+    - key: gameover_subtitle_win
+      text: Kamu selamat dari malam.
+    - key: gameover_win_title
+      text: KEMENANGAN
+    - key: hint_mine_limit
+      text: Batas tambang tercapai!
+    - key: hud_day
+      text: SIANG {0}
+    - key: hud_night
+      text: MALAM {0}
+    - key: hud_nights
+      text: 'Malam: {0}/{1}'
+    - key: income_title
+      text: 'Pendapatan tambang:'
+    - key: language_names
+      text: Bahasa Indonesia
+    - key: mine_cost
+      text: 'Biaya: {0} {1} dan {2} Kalsit'
+    - key: mine_cost_calcite
+      text: 'Biaya: {0} Kalsit'
+    - key: mine_cost_l1
+      text: 'Biaya Level 1: {0} Sumber Daya dan {1} Kalsit'
+    - key: mine_cost_l1_calcite
+      text: 'Biaya Level 1: {0} Kalsit'
+    - key: mine_level
+      text: 'Level Tambang: {0}'
+    - key: mine_produces
+      text: 'Menghasilkan: {0} ({1} per malam)'
+    - key: mine_produces_max
+      text: 'Menghasilkan: {0} ({1} per malam)
+
+        (Maksimum)'
+    - key: mine_select
+      text: 'Pilih sumber daya untuk ditambang:'
+    - key: mine_selected
+      text: 'Dipilih: {0}'
+    - key: mutator_avenger_desc
+      text: Setiap musuh mati membuat yang lain 5% lebih cepat (maks. +100%)
+    - key: mutator_avenger_name
+      text: Penuntut Balas
+    - key: mutator_blackout_desc
+      text: Malam lebih gelap dari biasanya
+    - key: mutator_blackout_name
+      text: Gelap Total
+    - key: mutator_blitz_desc
+      text: Musuh muncul dua kali lebih cepat
+    - key: mutator_blitz_name
+      text: Kilat
+    - key: mutator_bloodlust_desc
+      text: Kerusakan musuh +30%
+    - key: mutator_bloodlust_name
+      text: Haus Darah
+    - key: mutator_colossus_desc
+      text: Musuh 30% lebih besar dan 30% lebih tangguh
+    - key: mutator_colossus_name
+      text: Raksasa
+    - key: mutator_erosion_desc
+      text: Bangunan kehilangan 3 HP per detik di malam hari
+    - key: mutator_erosion_name
+      text: Erosi
+    - key: mutator_fortified_desc
+      text: Musuh menerima kerusakan 25% lebih sedikit
+    - key: mutator_fortified_name
+      text: Terbentengi
+    - key: mutator_ghost_blast_desc
+      text: Musuh yang mati meledak, merusak bangunan terdekat
+    - key: mutator_ghost_blast_name
+      text: Ledakan Hantu
+    - key: mutator_greed_desc
+      text: Biaya bangun dan peningkatan +25%
+    - key: mutator_greed_name
+      text: Keserakahan
+    - key: mutator_hardened_rock_desc
+      text: Menggali 25% lebih lambat
+    - key: mutator_hardened_rock_name
+      text: Batu Mengeras
+    - key: mutator_life_steal_desc
+      text: Musuh menyembuhkan 50% dari kerusakan yang diberikan
+    - key: mutator_life_steal_name
+      text: Mencuri Nyawa
+    - key: mutator_null_fields_desc
+      text: Aura dinonaktifkan untuk malam ini
+    - key: mutator_null_fields_name
+      text: Medan Nol
+    - key: mutator_overwhelm_desc
+      text: Musuh per gelombang +30%
+    - key: mutator_overwhelm_name
+      text: Kelebihan Jumlah
+    - key: mutator_polarity_shift_desc
+      text: Meriam menghabiskan energi dua kali lipat
+    - key: mutator_polarity_shift_name
+      text: Pergeseran Polaritas
+    - key: mutator_power_failure_desc
+      text: Generator menghasilkan setengah energi
+    - key: mutator_power_failure_name
+      text: Kegagalan Listrik
+    - key: mutator_regeneration_desc
+      text: Musuh memulihkan 1% HP maks per detik
+    - key: mutator_regeneration_name
+      text: Regenerasi
+    - key: mutator_sandstorm_desc
+      text: Kecepatan pemain -30%
+    - key: mutator_sandstorm_name
+      text: Badai Pasir
+    - key: mutator_short_sighted_desc
+      text: Jangkauan meriam -25%
+    - key: mutator_short_sighted_name
+      text: Rabun Jauh
+    - key: mutator_speed_demons_desc
+      text: Kecepatan musuh +40%
+    - key: mutator_speed_demons_name
+      text: Iblis Kecepatan
+    - key: mutator_starvation_desc
+      text: Stamina terkuras dua kali lebih cepat dan pulih dua kali lebih lambat
+    - key: mutator_starvation_name
+      text: Kelaparan
+    - key: mutator_swarm_desc
+      text: Musuh +50%, tapi masing-masing 40% lebih lemah
+    - key: mutator_swarm_name
+      text: Kawanan
+    - key: mutator_thick_hide_desc
+      text: HP musuh +50%
+    - key: mutator_thick_hide_name
+      text: Kulit Tebal
+    - key: mutator_toxic_sludge_desc
+      text: Regenerasi perisai bangunan 3x lebih lambat
+    - key: mutator_toxic_sludge_name
+      text: Lumpur Beracun
+    - key: mutator_venom_fangs_desc
+      text: Serangan musuh mengabaikan perisai bangunan
+    - key: mutator_venom_fangs_name
+      text: Taring Bisa
+    - key: mutator_warlord_desc
+      text: HP bos +100%
+    - key: mutator_warlord_name
+      text: Panglima Perang
+    - key: ore_amethyst
+      text: Ametis
+    - key: ore_calcite
+      text: Kalsit
+    - key: ore_lapis
+      text: Lapis Lazuli
+    - key: ore_malachite
+      text: Malakit
+    - key: ore_none
+      text: Tidak ada
+    - key: ore_ruby
+      text: Rubi
+    - key: ore_sulfur
+      text: Belerang
+    - key: tutorial_step_0
+      text: "Shift-mu telah dimulai, penambang. Selama masih terang \u2014 gali dan
+        bangun.\nSaat gelap datang \u2014 bertahanlah."
+    - key: tutorial_step_1
+      text: "Bergerak \u2014 WASD atau tombol panah."
+    - key: tutorial_step_2
+      text: 'Tahan tombol kiri mouse di atas batuan untuk menambangnya.
+
+        Bijih
+        adalah kekayaanmu.'
+    - key: tutorial_step_3
+      text: Hasil tambang terkumpul di panel sumber daya.
+    - key: tutorial_step_4
+      text: "Buka menu bangun dan tempatkan satu bangunan.\nMembongkarnya akan mengembalikan
+        setengah sumber daya \u2014 jangan takut salah."
+    - key: tutorial_step_5
+      text: "Waktu terus berjalan. Jangan lupa menyiapkan pertahanan \u2014 gelap
+        akan segera tiba. Jebakan memberi kerusakan saat diinjak. Meriam dan penyembuh
+        membutuhkan energi dari generator."
+    - key: tutorial_step_6
+      text: "Malam tiba! Musuh mendekat. Meriam menembak sendiri \u2014\ntugasmu
+        mencegah mereka mencapaimu."
+    - key: tutorial_step_7
+      text: 'Fajar! Tambang menghasilkan pendapatan setiap 24 jam.
+
+        Tempatkan
+        tambang dan pilih sumber daya.'
+    - key: tutorial_step_8
+      text: "Ada juga menara khusus \u2014 aura: menara perisai memperbaiki perisai
+        bangunan terdekat, menara tempur memperkuat meriam, dan menara pelambat menghambat
+        musuh.\nArahkan kursor ke ikon untuk detail lebih lanjut."
+    - key: tutorial_step_9
+      text: "Dasar-dasarnya sudah dikuasai \u2014 mulai sekarang terserahmu.\nTiap
+        malam makin intens. Semoga berhasil shift-mu, penambang!"
+    - key: ui_audio_settings
+      text: Pengaturan Audio
+    - key: ui_build
+      text: Bangun
+    - key: ui_cost_prefix
+      text: 'Biaya: '
+    - key: ui_free
+      text: Gratis
+    - key: ui_language
+      text: Bahasa
+    - key: ui_level
+      text: Level {0} / {1}
+    - key: ui_max
+      text: Maks
+    - key: ui_mine
+      text: Tambang
+    - key: ui_mines_count
+      text: 'Tambang: {0}/{1}'
+    - key: ui_mutator_title
+      text: 'Mutator malam ini:'
+    - key: ui_pause
+      text: Jeda
+    - key: ui_quit_game
+      text: Keluar dari Permainan
+    - key: ui_quit_to_menu
+      text: Keluar ke Menu Utama
+    - key: ui_reset_tutorial
+      text: Atur Ulang Tutorial
+    - key: ui_reset_tutorial_done
+      text: 'Diatur ulang!
+
+        Mulai ulang permainan
+
+        untuk memainkannya
+        lagi'
+    - key: ui_restart
+      text: Mulai Ulang
+    - key: ui_resume
+      text: Lanjutkan
+    - key: ui_skip_day
+      text: Lewati Siang
+    - key: ui_skip_tutorial
+      text: Lewati Tutorial
+    - key: ui_start_game
+      text: Mulai Permainan
+    - key: ui_upgrade_btn
+      text: Tingkatkan
+    - key: ui_upgrade_title
+      text: Peningkatan
+    - key: upgrade_bonus_damage
+      text: '+kerusakan: {0}'
+    - key: upgrade_bonus_energy
+      text: '+energi: {0}'
+    - key: upgrade_bonus_fire_rate
+      text: 'kecepatan serangan: x{0}'
+    - key: upgrade_bonus_hp
+      text: '+HP: {0}'
+    - key: upgrade_bonus_range
+      text: '+jangkauan: {0}'
+    - key: upgrade_bonus_shield
+      text: '+perisai: {0}'
+  - languageKey: vietnamese
+    entries:
+    - key: building_cannon
+      text: "Ph\xE1o"
+    - key: building_damage_aura_tower
+      text: "Th\xE1p chi\u1EBFn \u0111\u1EA5u"
+    - key: building_gate
+      text: "C\u1ED5ng"
+    - key: building_generator
+      text: "M\xE1y ph\xE1t \u0111i\u1EC7n"
+    - key: building_healer
+      text: "Ng\u01B0\u1EDDi ch\u1EEFa tr\u1ECB"
+    - key: building_mine
+      text: "M\u1ECF"
+    - key: building_shield_aura_tower
+      text: "Th\xE1p khi\xEAn"
+    - key: building_slowness_aura_tower
+      text: "Th\xE1p l\xE0m ch\u1EADm"
+    - key: building_spikes_trap
+      text: "B\u1EABy gai"
+    - key: building_storage
+      text: Kho
+    - key: building_wall
+      text: "T\u01B0\u1EDDng"
+    - key: gameover_lose_title
+      text: "TH\u1EA4T B\u1EA0I"
+    - key: gameover_stat_blocks
+      text: "Kh\u1ED1i \u0111\xE3 khai th\xE1c: {0}"
+    - key: gameover_stat_kills
+      text: "K\u1EBB \u0111\u1ECBch \u0111\xE3 ti\xEAu di\u1EC7t: {0}"
+    - key: gameover_stat_nights
+      text: "\u0110\xEAm \u0111\xE3 s\u1ED1ng s\xF3t: {0}"
+    - key: gameover_stat_resources
+      text: "T\xE0i nguy\xEAn \u0111\xE3 thu th\u1EADp:"
+    - key: gameover_subtitle_lose
+      text: "\u0110\xEAm qu\xE1 t\u1ED1i t\u0103m."
+    - key: gameover_subtitle_win
+      text: "B\u1EA1n \u0111\xE3 s\u1ED1ng s\xF3t qua \u0111\xEAm."
+    - key: gameover_win_title
+      text: "CHI\u1EBEN TH\u1EAENG"
+    - key: hint_mine_limit
+      text: "\u0110\xE3 \u0111\u1EA1t gi\u1EDBi h\u1EA1n m\u1ECF!"
+    - key: hud_day
+      text: "NG\xC0Y {0}"
+    - key: hud_night
+      text: "\u0110\xCAM {0}"
+    - key: hud_nights
+      text: "\u0110\xEAm: {0}/{1}"
+    - key: income_title
+      text: "Thu nh\u1EADp t\u1EEB m\u1ECF:"
+    - key: language_names
+      text: "Ti\u1EBFng Vi\u1EC7t"
+    - key: mine_cost
+      text: "Gi\xE1: {0} {1} v\xE0 {2} Canxit"
+    - key: mine_cost_calcite
+      text: "Gi\xE1: {0} Canxit"
+    - key: mine_cost_l1
+      text: "Gi\xE1 c\u1EA5p 1: {0} t\xE0i nguy\xEAn v\xE0 {1} Canxit"
+    - key: mine_cost_l1_calcite
+      text: "Gi\xE1 c\u1EA5p 1: {0} Canxit"
+    - key: mine_level
+      text: "C\u1EA5p m\u1ECF: {0}"
+    - key: mine_produces
+      text: "S\u1EA3n xu\u1EA5t: {0} ({1} m\u1ED7i \u0111\xEAm)"
+    - key: mine_produces_max
+      text: "S\u1EA3n xu\u1EA5t: {0} ({1} m\u1ED7i \u0111\xEAm)\n(T\u1ED1i \u0111a)"
+    - key: mine_select
+      text: "Ch\u1ECDn t\xE0i nguy\xEAn \u0111\u1EC3 khai th\xE1c:"
+    - key: mine_selected
+      text: "\u0110\xE3 ch\u1ECDn: {0}"
+    - key: mutator_avenger_desc
+      text: "M\u1ED7i k\u1EBB \u0111\u1ECBch b\u1ECB ti\xEAu di\u1EC7t gi\xFAp \u0111\u1ED3ng
+        lo\u1EA1i nhanh h\u01A1n 5% (t\u1ED1i \u0111a +100%)"
+    - key: mutator_avenger_name
+      text: "K\u1EBB b\xE1o th\xF9"
+    - key: mutator_blackout_desc
+      text: "\u0110\xEAm t\u1ED1i h\u01A1n b\xECnh th\u01B0\u1EDDng"
+    - key: mutator_blackout_name
+      text: "B\xF3ng t\u1ED1i"
+    - key: mutator_blitz_desc
+      text: "K\u1EBB \u0111\u1ECBch xu\u1EA5t hi\u1EC7n nhanh g\u1EA5p \u0111\xF4i"
+    - key: mutator_blitz_name
+      text: "Ch\u1EDBp nho\xE1ng"
+    - key: mutator_bloodlust_desc
+      text: "S\xE1t th\u01B0\u01A1ng k\u1EBB \u0111\u1ECBch +30%"
+    - key: mutator_bloodlust_name
+      text: "Kh\xE1t m\xE1u"
+    - key: mutator_colossus_desc
+      text: "K\u1EBB \u0111\u1ECBch l\u1EDBn h\u01A1n 30% v\xE0 tr\xE2u h\u01A1n
+        30%"
+    - key: mutator_colossus_name
+      text: "Kh\u1ED5ng l\u1ED3"
+    - key: mutator_erosion_desc
+      text: "C\xF4ng tr\xECnh m\u1EA5t 3 m\xE1u m\u1ED7i gi\xE2y v\xE0o ban \u0111\xEAm"
+    - key: mutator_erosion_name
+      text: "X\xF3i m\xF2n"
+    - key: mutator_fortified_desc
+      text: "K\u1EBB \u0111\u1ECBch nh\u1EADn \xEDt s\xE1t th\u01B0\u01A1ng h\u01A1n
+        25%"
+    - key: mutator_fortified_name
+      text: "C\u1EE7ng c\u1ED1"
+    - key: mutator_ghost_blast_desc
+      text: "K\u1EBB \u0111\u1ECBch b\u1ECB ti\xEAu di\u1EC7t s\u1EBD n\u1ED5 tung,
+        g\xE2y h\u1EA1i c\xF4ng tr\xECnh g\u1EA7n \u0111\xF3"
+    - key: mutator_ghost_blast_name
+      text: "V\u1EE5 n\u1ED5 ma"
+    - key: mutator_greed_desc
+      text: "Gi\xE1 x\xE2y d\u1EF1ng v\xE0 n\xE2ng c\u1EA5p +25%"
+    - key: mutator_greed_name
+      text: Tham lam
+    - key: mutator_hardened_rock_desc
+      text: "\u0110\xE0o ch\u1EADm h\u01A1n 25%"
+    - key: mutator_hardened_rock_name
+      text: "\u0110\xE1 c\u1EE9ng h\xF3a"
+    - key: mutator_life_steal_desc
+      text: "K\u1EBB \u0111\u1ECBch h\u1ED3i m\xE1u b\u1EB1ng 50% s\xE1t th\u01B0\u01A1ng
+        g\xE2y ra"
+    - key: mutator_life_steal_name
+      text: "H\xFAt m\xE1u"
+    - key: mutator_null_fields_desc
+      text: "H\xE0o quang b\u1ECB v\xF4 hi\u1EC7u trong \u0111\xEAm nay"
+    - key: mutator_null_fields_name
+      text: "Tr\u01B0\u1EDDng v\xF4 hi\u1EC7u"
+    - key: mutator_overwhelm_desc
+      text: "K\u1EBB \u0111\u1ECBch m\u1ED7i \u0111\u1EE3t +30%"
+    - key: mutator_overwhelm_name
+      text: "\xC1p \u0111\u1EA3o"
+    - key: mutator_polarity_shift_desc
+      text: "Ph\xE1o ti\xEAu t\u1ED1n g\u1EA5p \u0111\xF4i n\u0103ng l\u01B0\u1EE3ng"
+    - key: mutator_polarity_shift_name
+      text: "\u0110\u1EA3o c\u1EF1c"
+    - key: mutator_power_failure_desc
+      text: "M\xE1y ph\xE1t ch\u1EC9 t\u1EA1o ra m\u1ED9t n\u1EEDa n\u0103ng l\u01B0\u1EE3ng"
+    - key: mutator_power_failure_name
+      text: "M\u1EA5t \u0111i\u1EC7n"
+    - key: mutator_regeneration_desc
+      text: "K\u1EBB \u0111\u1ECBch h\u1ED3i 1% m\xE1u t\u1ED1i \u0111a m\u1ED7i
+        gi\xE2y"
+    - key: mutator_regeneration_name
+      text: "T\xE1i t\u1EA1o"
+    - key: mutator_sandstorm_desc
+      text: "T\u1ED1c \u0111\u1ED9 ng\u01B0\u1EDDi ch\u01A1i -30%"
+    - key: mutator_sandstorm_name
+      text: "B\xE3o c\xE1t"
+    - key: mutator_short_sighted_desc
+      text: "T\u1EA7m b\u1EAFn ph\xE1o -25%"
+    - key: mutator_short_sighted_name
+      text: "C\u1EADn th\u1ECB"
+    - key: mutator_speed_demons_desc
+      text: "T\u1ED1c \u0111\u1ED9 k\u1EBB \u0111\u1ECBch +40%"
+    - key: mutator_speed_demons_name
+      text: "Qu\u1EF7 t\u1ED1c \u0111\u1ED9"
+    - key: mutator_starvation_desc
+      text: "Th\u1EC3 l\u1EF1c hao h\u1EE5t nhanh g\u1EA5p \u0111\xF4i v\xE0 h\u1ED3i
+        ph\u1EE5c ch\u1EADm g\u1EA5p \u0111\xF4i"
+    - key: mutator_starvation_name
+      text: "\u0110\xF3i k\xE9m"
+    - key: mutator_swarm_desc
+      text: "K\u1EBB \u0111\u1ECBch +50%, nh\u01B0ng m\u1ED7i con y\u1EBFu h\u01A1n
+        40%"
+    - key: mutator_swarm_name
+      text: "B\u1EA7y \u0111\xE0n"
+    - key: mutator_thick_hide_desc
+      text: "M\xE1u k\u1EBB \u0111\u1ECBch +50%"
+    - key: mutator_thick_hide_name
+      text: "Da d\xE0y"
+    - key: mutator_toxic_sludge_desc
+      text: "Khi\xEAn c\xF4ng tr\xECnh h\u1ED3i ch\u1EADm h\u01A1n 3 l\u1EA7n"
+    - key: mutator_toxic_sludge_name
+      text: "B\xF9n \u0111\u1ED9c"
+    - key: mutator_venom_fangs_desc
+      text: "\u0110\xF2n t\u1EA5n c\xF4ng c\u1EE7a k\u1EBB \u0111\u1ECBch b\u1ECF
+        qua khi\xEAn c\xF4ng tr\xECnh"
+    - key: mutator_venom_fangs_name
+      text: "Nan \u0111\u1ED9c"
+    - key: mutator_warlord_desc
+      text: "M\xE1u tr\xF9m +100%"
+    - key: mutator_warlord_name
+      text: "Th\u1EE7 l\u0129nh chi\u1EBFn tranh"
+    - key: ore_amethyst
+      text: Ametist
+    - key: ore_calcite
+      text: Canxit
+    - key: ore_lapis
+      text: Lapis Lazuli
+    - key: ore_malachite
+      text: Malachite
+    - key: ore_none
+      text: "Kh\xF4ng c\xF3"
+    - key: ore_ruby
+      text: "H\u1ED3ng ng\u1ECDc"
+    - key: ore_sulfur
+      text: "L\u01B0u hu\u1EF3nh"
+    - key: tutorial_step_0
+      text: "Ca l\xE0m vi\u1EC7c c\u1EE7a b\u1EA1n \u0111\xE3 b\u1EAFt \u0111\u1EA7u,
+        th\u1EE3 m\u1ECF. Trong l\xFAc c\xF2n s\xE1ng \u2014 h\xE3y \u0111\xE0o v\xE0
+        x\xE2y d\u1EF1ng.\nKhi b\xF3ng t\u1ED1i bu\xF4ng xu\u1ED1ng \u2014 h\xE3y
+        gi\u1EEF v\u1EEFng tr\u1EADn \u0111\u1ECBa."
+    - key: tutorial_step_1
+      text: "Di chuy\u1EC3n \u2014 WASD ho\u1EB7c c\xE1c ph\xEDm m\u0169i t\xEAn."
+    - key: tutorial_step_2
+      text: "Gi\u1EEF n\xFAt chu\u1ED9t tr\xE1i l\xEAn m\u1ECF \u0111\xE1 \u0111\u1EC3
+        khai th\xE1c.\nQu\u1EB7ng l\xE0 t\xE0i s\u1EA3n c\u1EE7a b\u1EA1n."
+    - key: tutorial_step_3
+      text: "Chi\u1EBFn l\u1EE3i ph\u1EA9m t\xEDch l\u0169y tr\xEAn b\u1EA3ng t\xE0i
+        nguy\xEAn."
+    - key: tutorial_step_4
+      text: "M\u1EDF menu x\xE2y d\u1EF1ng v\xE0 \u0111\u1EB7t m\u1ED9t c\xF4ng tr\xECnh.\nPh\xE1
+        d\u1EE1 s\u1EBD tr\u1EA3 l\u1EA1i m\u1ED9t n\u1EEDa t\xE0i nguy\xEAn \u2014
+        \u0111\u1EEBng s\u1EE3 sai."
+    - key: tutorial_step_5
+      text: "Th\u1EDDi gian tr\xF4i qua. \u0110\u1EEBng qu\xEAn chu\u1EA9n b\u1ECB
+        ph\xF2ng th\u1EE7 \u2014 tr\u1EDDi s\u1EAFp t\u1ED1i. B\u1EABy g\xE2y s\xE1t
+        th\u01B0\u01A1ng khi ai \u0111\xF3 gi\u1EABm l\xEAn. Ph\xE1o v\xE0 nh\xE2n
+        v\u1EADt ch\u1EEFa tr\u1ECB c\u1EA7n n\u0103ng l\u01B0\u1EE3ng t\u1EEB m\xE1y
+        ph\xE1t."
+    - key: tutorial_step_6
+      text: "Tr\u1EDDi t\u1ED1i r\u1ED3i! K\u1EBB \u0111\u1ECBch \u0111ang t\u1EDBi
+        g\u1EA7n. Ph\xE1o t\u1EF1 b\u1EAFn \u2014\nnhi\u1EC7m v\u1EE5 c\u1EE7a b\u1EA1n
+        l\xE0 kh\xF4ng cho ch\xFAng ti\u1EBFp c\u1EADn b\u1EA1n."
+    - key: tutorial_step_7
+      text: "B\xECnh minh! M\u1ECF t\u1EA1o thu nh\u1EADp m\u1ED7i 24 gi\u1EDD m\u1ED9t
+        l\u1EA7n.\n\u0110\u1EB7t m\u1ED9t m\u1ECF v\xE0 ch\u1ECDn t\xE0i nguy\xEAn."
+    - key: tutorial_step_8
+      text: "C\xF2n c\xF3 c\xE1c th\xE1p \u0111\u1EB7c bi\u1EC7t \u2014 h\xE0o quang:
+        th\xE1p khi\xEAn s\u1EEDa ch\u1EEFa khi\xEAn c\u1EE7a c\xF4ng tr\xECnh g\u1EA7n
+        \u0111\xF3, th\xE1p chi\u1EBFn \u0111\u1EA5u t\u0103ng s\u1EE9c m\u1EA1nh
+        ph\xE1o, c\xF2n th\xE1p l\xE0m ch\u1EADm c\u1EA3n tr\u1EDF k\u1EBB \u0111\u1ECBch.\nR\xEA
+        chu\u1ED9t l\xEAn bi\u1EC3u t\u01B0\u1EE3ng \u0111\u1EC3 xem chi ti\u1EBFt."
+    - key: tutorial_step_9
+      text: "B\u1EA1n \u0111\xE3 n\u1EAFm \u0111\u01B0\u1EE3c c\u01A1 b\u1EA3n \u2014
+        t\u1EEB gi\u1EDD l\xE0 t\u1EF1 th\xE2n.\nM\u1ED7i \u0111\xEAm s\u1EBD d\u1EEF
+        d\u1ED9i h\u01A1n. Ch\xFAc ca l\xE0m vi\u1EC7c may m\u1EAFn, th\u1EE3 m\u1ECF!"
+    - key: ui_audio_settings
+      text: "C\xE0i \u0111\u1EB7t \xE2m thanh"
+    - key: ui_build
+      text: "X\xE2y d\u1EF1ng"
+    - key: ui_cost_prefix
+      text: "Gi\xE1: "
+    - key: ui_free
+      text: "Mi\u1EC5n ph\xED"
+    - key: ui_language
+      text: "Ng\xF4n ng\u1EEF"
+    - key: ui_level
+      text: "C\u1EA5p {0} / {1}"
+    - key: ui_max
+      text: "T\u1ED1i \u0111a"
+    - key: ui_mine
+      text: "M\u1ECF"
+    - key: ui_mines_count
+      text: "M\u1ECF: {0}/{1}"
+    - key: ui_mutator_title
+      text: "Bi\u1EBFn th\u1EC3 \u0111\xEAm nay:"
+    - key: ui_pause
+      text: "T\u1EA1m d\u1EEBng"
+    - key: ui_quit_game
+      text: "Tho\xE1t tr\xF2 ch\u01A1i"
+    - key: ui_quit_to_menu
+      text: "V\u1EC1 menu ch\xEDnh"
+    - key: ui_reset_tutorial
+      text: "\u0110\u1EB7t l\u1EA1i h\u01B0\u1EDBng d\u1EABn"
+    - key: ui_reset_tutorial_done
+      text: "\u0110\xE3 \u0111\u1EB7t l\u1EA1i!\nKh\u1EDFi \u0111\u1ED9ng l\u1EA1i
+        tr\xF2 ch\u01A1i\n\u0111\u1EC3 ch\u01A1i l\u1EA1i"
+    - key: ui_restart
+      text: "Ch\u01A1i l\u1EA1i"
+    - key: ui_resume
+      text: "Ti\u1EBFp t\u1EE5c"
+    - key: ui_skip_day
+      text: "B\u1ECF qua ban ng\xE0y"
+    - key: ui_skip_tutorial
+      text: "B\u1ECF qua h\u01B0\u1EDBng d\u1EABn"
+    - key: ui_start_game
+      text: "B\u1EAFt \u0111\u1EA7u tr\xF2 ch\u01A1i"
+    - key: ui_upgrade_btn
+      text: "N\xE2ng c\u1EA5p"
+    - key: ui_upgrade_title
+      text: "N\xE2ng c\u1EA5p"
+    - key: upgrade_bonus_damage
+      text: "+s\xE1t th\u01B0\u01A1ng: {0}"
+    - key: upgrade_bonus_energy
+      text: "+n\u0103ng l\u01B0\u1EE3ng: {0}"
+    - key: upgrade_bonus_fire_rate
+      text: "t\u1ED1c \u0111\u1ED9 t\u1EA5n c\xF4ng: x{0}"
+    - key: upgrade_bonus_hp
+      text: "+m\xE1u: {0}"
+    - key: upgrade_bonus_range
+      text: "+t\u1EA7m b\u1EAFn: {0}"
+    - key: upgrade_bonus_shield
+      text: "+khi\xEAn: {0}"
+  - languageKey: serbian
+    entries:
+    - key: building_cannon
+      text: "\u0422\u043E\u043F"
+    - key: building_damage_aura_tower
+      text: "\u0411\u043E\u0440\u0431\u0435\u043D\u0430 \u043A\u0443\u043B\u0430"
+    - key: building_gate
+      text: "\u041A\u0430\u043F\u0438\u0458\u0430"
+    - key: building_generator
+      text: "\u0413\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440"
+    - key: building_healer
+      text: "\u0418\u0441\u043A\u0435\u043B\u0438\u0442\u0435\u0459"
+    - key: building_mine
+      text: "\u0420\u0443\u0434\u043D\u0438\u043A"
+    - key: building_shield_aura_tower
+      text: "\u041A\u0443\u043B\u0430 \u0448\u0442\u0438\u0442\u0430"
+    - key: building_slowness_aura_tower
+      text: "\u041A\u0443\u043B\u0430 \u0443\u0441\u043F\u043E\u0440\u0430\u0432\u0430\u045A\u0430"
+    - key: building_spikes_trap
+      text: "\u0417\u0430\u043C\u043A\u0430 \u043E\u0434 \u0448\u0438\u0459\u0430\u043A\u0430"
+    - key: building_storage
+      text: "\u0421\u043A\u043B\u0430\u0434\u0438\u0448\u0442\u0435"
+    - key: building_wall
+      text: "\u0417\u0438\u0434"
+    - key: gameover_lose_title
+      text: "\u041F\u041E\u0420\u0410\u0417"
+    - key: gameover_stat_blocks
+      text: "\u0418\u0441\u043A\u043E\u043F\u0430\u043D\u0438 \u0431\u043B\u043E\u043A\u043E\u0432\u0438:
+        {0}"
+    - key: gameover_stat_kills
+      text: "\u041F\u043E\u0431\u0435\u0452\u0435\u043D\u0438 \u043D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438:
+        {0}"
+    - key: gameover_stat_nights
+      text: "\u041F\u0440\u0435\u0436\u0438\u0432\u0459\u0435\u043D\u0435 \u043D\u043E\u045B\u0438:
+        {0}"
+    - key: gameover_stat_resources
+      text: "\u041F\u0440\u0438\u043A\u0443\u043F\u0459\u0435\u043D\u0438 \u0440\u0435\u0441\u0443\u0440\u0441\u0438:"
+    - key: gameover_subtitle_lose
+      text: "\u041D\u043E\u045B \u0458\u0435 \u0431\u0438\u043B\u0430 \u0441\u0443\u0432\u0438\u0448\u0435
+        \u0442\u0430\u043C\u043D\u0430."
+    - key: gameover_subtitle_win
+      text: "\u041F\u0440\u0435\u0436\u0438\u0432\u0435\u043E \u0441\u0438 \u043D\u043E\u045B."
+    - key: gameover_win_title
+      text: "\u041F\u041E\u0411\u0415\u0414\u0410"
+    - key: hint_mine_limit
+      text: "\u0414\u043E\u0441\u0442\u0438\u0433\u043D\u0443\u0442 \u043B\u0438\u043C\u0438\u0442
+        \u0440\u0443\u0434\u043D\u0438\u043A\u0430!"
+    - key: hud_day
+      text: DAN {0}
+    - key: hud_night
+      text: "NO\u0106 {0}"
+    - key: hud_nights
+      text: "No\u0107i: {0}/{1}"
+    - key: income_title
+      text: "\u041F\u0440\u0438\u0445\u043E\u0434 \u0440\u0443\u0434\u043D\u0438\u043A\u0430:"
+    - key: language_names
+      text: Srpski
+    - key: mine_cost
+      text: "\u0426\u0435\u043D\u0430: {0} {1} \u0438 {2} \u043A\u0430\u043B\u0446\u0438\u0442\u0430"
+    - key: mine_cost_calcite
+      text: "\u0426\u0435\u043D\u0430: {0} \u043A\u0430\u043B\u0446\u0438\u0442\u0430"
+    - key: mine_cost_l1
+      text: "\u0426\u0435\u043D\u0430 1. \u043D\u0438\u0432\u043E\u0430: {0} \u0440\u0435\u0441\u0443\u0440\u0441\u0430
+        \u0438 {1} \u043A\u0430\u043B\u0446\u0438\u0442\u0430"
+    - key: mine_cost_l1_calcite
+      text: "\u0426\u0435\u043D\u0430 1. \u043D\u0438\u0432\u043E\u0430: {0} \u043A\u0430\u043B\u0446\u0438\u0442\u0430"
+    - key: mine_level
+      text: "\u041D\u0438\u0432\u043E \u0440\u0443\u0434\u043D\u0438\u043A\u0430:
+        {0}"
+    - key: mine_produces
+      text: "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438: {0} ({1} \u043F\u043E
+        \u043D\u043E\u045B\u0438)"
+    - key: mine_produces_max
+      text: "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438: {0} ({1} \u043F\u043E
+        \u043D\u043E\u045B\u0438)\n(\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C)"
+    - key: mine_select
+      text: "\u0418\u0437\u0430\u0431\u0435\u0440\u0438 \u0440\u0435\u0441\u0443\u0440\u0441
+        \u0437\u0430 \u0438\u0441\u043A\u043E\u043F\u0430\u0432\u0430\u045A\u0435:"
+    - key: mine_selected
+      text: "\u0418\u0437\u0430\u0431\u0440\u0430\u043D\u043E: {0}"
+    - key: mutator_avenger_desc
+      text: "\u0421\u0432\u0430\u043A\u0438 \u0443\u0431\u0438\u0458\u0435\u043D\u0438
+        \u043D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459 \u0443\u0431\u0440\u0437\u0430\u0432\u0430
+        \u043E\u0441\u0442\u0430\u043B\u0435 \u0437\u0430 5% (\u043C\u0430\u043A\u0441.
+        +100%)"
+    - key: mutator_avenger_name
+      text: "\u041E\u0441\u0432\u0435\u0442\u043D\u0438\u043A"
+    - key: mutator_blackout_desc
+      text: "\u041D\u043E\u045B \u0458\u0435 \u0442\u0430\u043C\u043D\u0438\u0458\u0430
+        \u043D\u0435\u0433\u043E \u043E\u0431\u0438\u0447\u043D\u043E"
+    - key: mutator_blackout_name
+      text: "\u041F\u043E\u043C\u0440\u0430\u0447\u0435\u045A\u0435"
+    - key: mutator_blitz_desc
+      text: "\u041D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438 \u0441\u0435
+        \u043F\u043E\u0458\u0430\u0432\u0459\u0443\u0458\u0443 \u0434\u0432\u043E\u0441\u0442\u0440\u0443\u043A\u043E
+        \u0431\u0440\u0436\u0435"
+    - key: mutator_blitz_name
+      text: "\u0411\u043B\u0438\u0446"
+    - key: mutator_bloodlust_desc
+      text: "\u0428\u0442\u0435\u0442\u0430 \u043D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0430
+        +30%"
+    - key: mutator_bloodlust_name
+      text: "\u041A\u0440\u0432\u043E\u0436\u0435\u0434\u043D\u043E\u0441\u0442"
+    - key: mutator_colossus_desc
+      text: "\u041D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438 \u0441\u0443
+        30% \u0432\u0435\u045B\u0438 \u0438 30% \u0438\u0437\u0434\u0440\u0436\u0459\u0438\u0432\u0438\u0458\u0438"
+    - key: mutator_colossus_name
+      text: "\u041A\u043E\u043B\u043E\u0441"
+    - key: mutator_erosion_desc
+      text: "\u041E\u0431\u0458\u0435\u043A\u0442\u0438 \u0433\u0443\u0431\u0435
+        3 \u0447\u0432\u0440\u0441\u0442\u043E\u045B\u0435 \u0443 \u0441\u0435\u043A\u0443\u043D\u0434\u0438
+        \u043D\u043E\u045B\u0443"
+    - key: mutator_erosion_name
+      text: "\u0415\u0440\u043E\u0437\u0438\u0458\u0430"
+    - key: mutator_fortified_desc
+      text: "\u041D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438 \u043F\u0440\u0438\u043C\u0430\u0458\u0443
+        25% \u043C\u0430\u045A\u0435 \u0448\u0442\u0435\u0442\u0435"
+    - key: mutator_fortified_name
+      text: "\u0423\u0442\u0432\u0440\u0452\u0435\u043D\u0438"
+    - key: mutator_ghost_blast_desc
+      text: "\u0423\u0431\u0438\u0458\u0435\u043D\u0438 \u043D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438
+        \u0435\u043A\u0441\u043F\u043B\u043E\u0434\u0438\u0440\u0430\u0458\u0443,
+        \u043E\u0448\u0442\u0435\u045B\u0443\u0458\u0443\u045B\u0438 \u043E\u0431\u043B\u0438\u0436\u045A\u0435
+        \u043E\u0431\u0458\u0435\u043A\u0442\u0435"
+    - key: mutator_ghost_blast_name
+      text: "\u041F\u0440\u0438\u0437\u0440\u0430\u0447\u043D\u0430 \u0435\u043A\u0441\u043F\u043B\u043E\u0437\u0438\u0458\u0430"
+    - key: mutator_greed_desc
+      text: "\u0426\u0435\u043D\u0435 \u0433\u0440\u0430\u0434\u045A\u0435 \u0438
+        \u0443\u043D\u0430\u043F\u0440\u0435\u0452\u0435\u045A\u0430 +25%"
+    - key: mutator_greed_name
+      text: "\u041F\u043E\u0445\u043B\u0435\u043F\u0430"
+    - key: mutator_hardened_rock_desc
+      text: "\u041A\u043E\u043F\u0430\u045A\u0435 \u0458\u0435 25% \u0441\u043F\u043E\u0440\u0438\u0458\u0435"
+    - key: mutator_hardened_rock_name
+      text: "\u041E\u0458\u0430\u0447\u0430\u043D\u0430 \u0441\u0442\u0435\u043D\u0430"
+    - key: mutator_life_steal_desc
+      text: "\u041D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438 \u0441\u0435
+        \u043B\u0435\u0447\u0435 \u0437\u0430 50% \u043D\u0430\u043D\u0435\u0442\u0435
+        \u0448\u0442\u0435\u0442\u0435"
+    - key: mutator_life_steal_name
+      text: "\u041A\u0440\u0430\u0452\u0430 \u0436\u0438\u0432\u043E\u0442\u0430"
+    - key: mutator_null_fields_desc
+      text: "\u0410\u0443\u0440\u0435 \u0441\u0443 \u0438\u0441\u043A\u0459\u0443\u0447\u0435\u043D\u0435
+        \u043E\u0432\u0435 \u043D\u043E\u045B\u0438"
+    - key: mutator_null_fields_name
+      text: "\u041D\u0443\u043B\u0442\u0430 \u043F\u043E\u0459\u0430"
+    - key: mutator_overwhelm_desc
+      text: "\u041D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0430 \u043F\u043E
+        \u0442\u0430\u043B\u0430\u0441\u0443 +30%"
+    - key: mutator_overwhelm_name
+      text: "\u041F\u0440\u0435\u0432\u043B\u0430\u0441\u0442"
+    - key: mutator_polarity_shift_desc
+      text: "\u0422\u043E\u043F\u043E\u0432\u0438 \u0442\u0440\u043E\u0448\u0435
+        \u0434\u0432\u043E\u0441\u0442\u0440\u0443\u043A\u043E \u0432\u0438\u0448\u0435
+        \u0435\u043D\u0435\u0440\u0433\u0438\u0458\u0435"
+    - key: mutator_polarity_shift_name
+      text: "\u041F\u0440\u043E\u043C\u0435\u043D\u0430 \u043F\u043E\u043B\u0430\u0440\u0438\u0442\u0435\u0442\u0430"
+    - key: mutator_power_failure_desc
+      text: "\u0413\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440\u0438 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0435
+        \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0443 \u0435\u043D\u0435\u0440\u0433\u0438\u0458\u0435"
+    - key: mutator_power_failure_name
+      text: "\u0413\u0443\u0431\u0438\u0442\u0430\u043A \u0441\u0442\u0440\u0443\u0458\u0435"
+    - key: mutator_regeneration_desc
+      text: "\u041D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438 \u043E\u0431\u043D\u0430\u0432\u0459\u0430\u0458\u0443
+        1% \u0447\u0432\u0440\u0441\u0442\u043E\u045B\u0435 \u0443 \u0441\u0435\u043A\u0443\u043D\u0434\u0438"
+    - key: mutator_regeneration_name
+      text: "\u0420\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u0458\u0430"
+    - key: mutator_sandstorm_desc
+      text: "\u0411\u0440\u0437\u0438\u043D\u0430 \u0438\u0433\u0440\u0430\u0447\u0430
+        -30%"
+    - key: mutator_sandstorm_name
+      text: "\u041F\u0435\u0448\u0447\u0430\u043D\u0430 \u043E\u043B\u0443\u0458\u0430"
+    - key: mutator_short_sighted_desc
+      text: "\u0414\u043E\u043C\u0435\u0442 \u0442\u043E\u043F\u043E\u0432\u0430
+        -25%"
+    - key: mutator_short_sighted_name
+      text: "\u041A\u0440\u0430\u0442\u043A\u043E\u0432\u0438\u0434\u0438"
+    - key: mutator_speed_demons_desc
+      text: "\u0411\u0440\u0437\u0438\u043D\u0430 \u043D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0430
+        +40%"
+    - key: mutator_speed_demons_name
+      text: "\u0414\u0435\u043C\u043E\u043D\u0438 \u0431\u0440\u0437\u0438\u043D\u0435"
+    - key: mutator_starvation_desc
+      text: "\u0418\u0437\u0434\u0440\u0436\u0459\u0438\u0432\u043E\u0441\u0442 \u0441\u0435
+        \u0442\u0440\u043E\u0448\u0438 \u0434\u0432\u043E\u0441\u0442\u0440\u0443\u043A\u043E
+        \u0431\u0440\u0436\u0435 \u0438 \u0434\u0432\u043E\u0441\u0442\u0440\u0443\u043A\u043E
+        \u0441\u043F\u043E\u0440\u0438\u0458\u0435 \u043E\u0431\u043D\u0430\u0432\u0459\u0430"
+    - key: mutator_starvation_name
+      text: "\u0418\u0437\u0433\u043B\u0430\u0434\u043D\u0435\u043D\u043E\u0441\u0442"
+    - key: mutator_swarm_desc
+      text: "\u041D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0430 +50%,
+        \u0430\u043B\u0438 \u0441\u0432\u0430\u043A\u0438 \u0458\u0435 40% \u0441\u043B\u0430\u0431\u0438\u0458\u0438"
+    - key: mutator_swarm_name
+      text: "\u0420\u043E\u0458"
+    - key: mutator_thick_hide_desc
+      text: "\u0427\u0432\u0440\u0441\u0442\u043E\u045B\u0430 \u043D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0430
+        +50%"
+    - key: mutator_thick_hide_name
+      text: "\u0414\u0435\u0431\u0435\u043B\u0430 \u043A\u043E\u0436\u0430"
+    - key: mutator_toxic_sludge_desc
+      text: "\u0428\u0442\u0438\u0442\u043E\u0432\u0438 \u043E\u0431\u0458\u0435\u043A\u0430\u0442\u0430
+        \u0441\u0435 \u043E\u0431\u043D\u0430\u0432\u0459\u0430\u0458\u0443 \u0442\u0440\u0438
+        \u043F\u0443\u0442\u0430 \u0441\u043F\u043E\u0440\u0438\u0458\u0435"
+    - key: mutator_toxic_sludge_name
+      text: "\u0422\u043E\u043A\u0441\u0438\u0447\u043D\u0438 \u043C\u0443\u0459"
+    - key: mutator_venom_fangs_desc
+      text: "\u041D\u0430\u043F\u0430\u0434\u0438 \u043D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0430
+        \u0437\u0430\u043D\u0435\u043C\u0430\u0440\u0443\u0458\u0443 \u0448\u0442\u0438\u0442\u043E\u0432\u0435
+        \u043E\u0431\u0458\u0435\u043A\u0430\u0442\u0430"
+    - key: mutator_venom_fangs_name
+      text: "\u041E\u0442\u0440\u043E\u0432\u043D\u0438 \u043E\u0447\u045A\u0430\u0446\u0438"
+    - key: mutator_warlord_desc
+      text: "\u0427\u0432\u0440\u0441\u0442\u043E\u045B\u0430 \u0431\u043E\u0441\u0430
+        +100%"
+    - key: mutator_warlord_name
+      text: "\u0420\u0430\u0442\u043D\u0438 \u0433\u043E\u0441\u043F\u043E\u0434\u0430\u0440"
+    - key: ore_amethyst
+      text: "\u0410\u043C\u0435\u0442\u0438\u0441\u0442"
+    - key: ore_calcite
+      text: "\u041A\u0430\u043B\u0446\u0438\u0442"
+    - key: ore_lapis
+      text: "\u041B\u0430\u043F\u0438\u0441 \u043B\u0430\u0437\u0443\u043B\u0438"
+    - key: ore_malachite
+      text: "\u041C\u0430\u043B\u0430\u0445\u0438\u0442"
+    - key: ore_none
+      text: "\u041D\u0438\u0448\u0442\u0430"
+    - key: ore_ruby
+      text: "\u0420\u0443\u0431\u0438\u043D"
+    - key: ore_sulfur
+      text: "\u0421\u0443\u043C\u043F\u043E\u0440"
+    - key: tutorial_step_0
+      text: "\u0422\u0432\u043E\u0458\u0430 \u0441\u043C\u0435\u043D\u0430 \u0458\u0435
+        \u043F\u043E\u0447\u0435\u043B\u0430, \u0440\u0443\u0434\u043D\u0438\u0447\u0435.
+        \u0414\u043E\u043A \u0458\u0435 \u0441\u0432\u0435\u0442\u043B\u043E \u2014
+        \u043A\u043E\u043F\u0430\u0458 \u0438 \u0433\u0440\u0430\u0434\u0438.\n\u041A\u0430\u0434\u0430
+        \u043F\u0430\u0434\u043D\u0435 \u043C\u0440\u0430\u043A \u2014 \u0438\u0437\u0434\u0440\u0436\u0438."
+    - key: tutorial_step_1
+      text: "\u041A\u0440\u0435\u045B\u0438 \u0441\u0435 \u2014 WASD \u0438\u043B\u0438
+        \u0441\u0442\u0440\u0435\u043B\u0438\u0446\u0435."
+    - key: tutorial_step_2
+      text: "\u0414\u0440\u0436\u0438 \u043B\u0435\u0432\u043E \u0434\u0443\u0433\u043C\u0435
+        \u043C\u0438\u0448\u0430 \u043D\u0430 \u0441\u0442\u0435\u043D\u0430\u043C\u0430
+        \u0434\u0430 \u0431\u0438 \u0438\u0445 \u0438\u0441\u043A\u043E\u043F\u0430\u043E.\n\u0420\u0443\u0434\u0435
+        \u0441\u0443 \u0442\u0432\u043E\u0458\u0435 \u0431\u043E\u0433\u0430\u0442\u0441\u0442\u0432\u043E."
+    - key: tutorial_step_3
+      text: "\u041F\u043B\u0435\u043D \u0441\u0435 \u043D\u0430\u043A\u0443\u043F\u0459\u0430
+        \u043D\u0430 \u0442\u0430\u0431\u043B\u0438 \u0440\u0435\u0441\u0443\u0440\u0441\u0430."
+    - key: tutorial_step_4
+      text: "\u041E\u0442\u0432\u043E\u0440\u0438 \u043C\u0435\u043D\u0438 \u0437\u0430
+        \u0433\u0440\u0430\u0434\u045A\u0443 \u0438 \u043F\u043E\u0441\u0442\u0430\u0432\u0438
+        \u043E\u0431\u0458\u0435\u043A\u0430\u0442.\n\u0420\u0443\u0448\u0435\u045A\u0435
+        \u0432\u0440\u0430\u045B\u0430 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0443
+        \u0440\u0435\u0441\u0443\u0440\u0441\u0430 \u2014 \u043D\u0435 \u0431\u043E\u0458
+        \u0441\u0435 \u0433\u0440\u0435\u0448\u0430\u043A\u0430."
+    - key: tutorial_step_5
+      text: "\u0412\u0440\u0435\u043C\u0435 \u0442\u0435\u0447\u0435. \u041D\u0435
+        \u0437\u0430\u0431\u043E\u0440\u0430\u0432\u0438 \u0434\u0430 \u043F\u0440\u0438\u043F\u0440\u0435\u043C\u0438\u0448
+        \u043E\u0434\u0431\u0440\u0430\u043D\u0443 \u2014 \u0443\u0441\u043A\u043E\u0440\u043E
+        \u045B\u0435 \u0441\u0435 \u0441\u043C\u0440\u043A\u043D\u0443\u0442\u0438.
+        \u0417\u0430\u043C\u043A\u0435 \u043D\u0430\u043D\u043E\u0441\u0435 \u0448\u0442\u0435\u0442\u0443
+        \u043A\u0430\u0434\u0430 \u0441\u0435 \u043D\u0430 \u045A\u0438\u0445 \u0441\u0442\u0443\u043F\u0438.
+        \u0422\u043E\u043F\u043E\u0432\u0438\u043C\u0430 \u0438 \u0438\u0441\u0446\u0435\u043B\u0438\u0442\u0435\u0459\u0438\u043C\u0430
+        \u0442\u0440\u0435\u0431\u0430 \u0435\u043D\u0435\u0440\u0433\u0438\u0458\u0430
+        \u0438\u0437 \u0433\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440\u0430."
+    - key: tutorial_step_6
+      text: "\u041D\u043E\u045B! \u041D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459
+        \u0441\u0435 \u043F\u0440\u0438\u0431\u043B\u0438\u0436\u0430\u0432\u0430.
+        \u0422\u043E\u043F\u043E\u0432\u0438 \u0433\u0430\u0452\u0430\u0458\u0443
+        \u0441\u0430\u043C\u0438 \u2014\n\u0442\u0432\u043E\u0458 \u0458\u0435 \u0437\u0430\u0434\u0430\u0442\u0430\u043A
+        \u0434\u0430 \u043C\u0443 \u043D\u0435 \u0434\u043E\u0437\u0432\u043E\u043B\u0438\u0448
+        \u0434\u0430 \u0434\u043E\u0452\u0435 \u0434\u043E \u0442\u0435\u0431\u0435."
+    - key: tutorial_step_7
+      text: "\u0421\u0432\u0438\u0442\u0430\u045A\u0435! \u0420\u0443\u0434\u043D\u0438\u0446\u0438
+        \u0434\u043E\u043D\u043E\u0441\u0435 \u043F\u0440\u0438\u0445\u043E\u0434
+        \u0458\u0435\u0434\u043D\u043E\u043C \u043D\u0430 24 \u0441\u0430\u0442\u0430.\n\u041F\u043E\u0441\u0442\u0430\u0432\u0438
+        \u0440\u0443\u0434\u043D\u0438\u043A \u0438 \u0438\u0437\u0430\u0431\u0435\u0440\u0438
+        \u0440\u0435\u0441\u0443\u0440\u0441."
+    - key: tutorial_step_8
+      text: "\u0418\u043C\u0430 \u0438 \u043F\u043E\u0441\u0435\u0431\u043D\u0438\u0445
+        \u043A\u0443\u043B\u0430 \u2014 \u0430\u0443\u0440\u0438: \u043A\u0443\u043B\u0430
+        \u0448\u0442\u0438\u0442\u0430 \u043A\u0440\u043F\u0438 \u0448\u0442\u0438\u0442\u043E\u0432\u0435
+        \u043E\u043A\u043E\u043B\u043D\u0438\u0445 \u043E\u0431\u0458\u0435\u043A\u0430\u0442\u0430,
+        \u0431\u043E\u0440\u0431\u0435\u043D\u0430 \u043F\u043E\u0458\u0430\u0447\u0430\u0432\u0430
+        \u0442\u043E\u043F\u043E\u0432\u0435, \u0430 \u0443\u0441\u043F\u043E\u0440\u0430\u0432\u0430\u0458\u0443\u045B\u0438
+        \u0441\u043C\u0435\u0442\u0430 \u043D\u0435\u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438\u043C\u0430.\n\u041F\u0440\u0435\u0452\u0438
+        \u043A\u0443\u0440\u0441\u043E\u0440\u043E\u043C \u043F\u0440\u0435\u043A\u043E
+        \u0438\u043A\u043E\u043D\u0435 \u0437\u0430 \u0432\u0438\u0448\u0435 \u0434\u0435\u0442\u0430\u0459\u0430."
+    - key: tutorial_step_9
+      text: "\u041E\u0441\u043D\u043E\u0432\u0435 \u0441\u0443 \u0441\u0430\u0432\u043B\u0430\u0434\u0430\u043D\u0435
+        \u2014 \u043E\u0434 \u0441\u0430\u0434\u0430 \u0441\u0438 \u0441\u0430\u043C.\n\u0421\u0432\u0430\u043A\u0430
+        \u043D\u043E\u045B \u0458\u0435 \u0441\u0432\u0435 \u0436\u0443\u0441\u0442\u0438\u0458\u0430.
+        \u0421\u0440\u0435\u045B\u043D\u043E \u043D\u0430 \u0441\u043C\u0435\u043D\u0438,
+        \u0440\u0443\u0434\u043D\u0438\u0447\u0435!"
+    - key: ui_audio_settings
+      text: "Pode\u0161avanja zvuka"
+    - key: ui_build
+      text: Izgradi
+    - key: ui_cost_prefix
+      text: "\u0426\u0435\u043D\u0430: "
+    - key: ui_free
+      text: "\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E"
+    - key: ui_language
+      text: "\u0408\u0435\u0437\u0438\u043A"
+    - key: ui_level
+      text: "\u041D\u0438\u0432\u043E {0} / {1}"
+    - key: ui_max
+      text: "\u041C\u0430\u043A\u0441"
+    - key: ui_mine
+      text: Rudnik
+    - key: ui_mines_count
+      text: "\u0420\u0443\u0434\u043D\u0438\u0446\u0438: {0}/{1}"
+    - key: ui_mutator_title
+      text: "\u041C\u0443\u0442\u0430\u0442\u043E\u0440\u0438 \u043E\u0432\u0435
+        \u043D\u043E\u045B\u0438:"
+    - key: ui_pause
+      text: Pauza
+    - key: ui_quit_game
+      text: "Iza\u0111i iz igre"
+    - key: ui_quit_to_menu
+      text: Izlaz u glavni meni
+    - key: ui_reset_tutorial
+      text: "Resetuj vodi\u010D"
+    - key: ui_reset_tutorial_done
+      text: "Resetovano!\nPokreni igru ponovo,\nda bi je pro\u0161ao iznova"
+    - key: ui_restart
+      text: "\u041F\u043E\u043D\u043E\u0432\u043E"
+    - key: ui_resume
+      text: Nastavi
+    - key: ui_skip_day
+      text: "Presko\u010Di dan"
+    - key: ui_skip_tutorial
+      text: "Presko\u010Di vodi\u010D"
+    - key: ui_start_game
+      text: "Po\u010Dni igru"
+    - key: ui_upgrade_btn
+      text: "\u0423\u043D\u0430\u043F\u0440\u0435\u0434\u0438"
+    - key: ui_upgrade_title
+      text: "\u0423\u043D\u0430\u043F\u0440\u0435\u0452\u0435\u045A\u0435"
+    - key: upgrade_bonus_damage
+      text: "+\u0448\u0442\u0435\u0442\u0430: {0}"
+    - key: upgrade_bonus_energy
+      text: "+\u0435\u043D\u0435\u0440\u0433\u0438\u0458\u0430: {0}"
+    - key: upgrade_bonus_fire_rate
+      text: "\u0431\u0440\u0437\u0438\u043D\u0430 \u043D\u0430\u043F\u0430\u0434\u0430:
+        x{0}"
+    - key: upgrade_bonus_hp
+      text: "+\u0447\u0432\u0440\u0441\u0442\u043E\u045B\u0430: {0}"
+    - key: upgrade_bonus_range
+      text: "+\u0434\u043E\u043C\u0435\u0442: {0}"
+    - key: upgrade_bonus_shield
+      text: "+\u0448\u0442\u0438\u0442: {0}"
